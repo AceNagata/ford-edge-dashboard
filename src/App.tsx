@@ -35,7 +35,7 @@ type Tab = "live" | "codes" | "comfort" | "adapter" | "style";
 const TABS: { id: Tab; label: string; short: string; icon: IconName }[] = [
   { id: "live", label: "Live data", short: "Live", icon: "gauge" },
   { id: "codes", label: "Trouble codes", short: "Codes", icon: "engine" },
-  { id: "comfort", label: "Climate (beta)", short: "Climate", icon: "climate" },
+  { id: "comfort", label: "Climate (beta)", short: "Climate", icon: "fan" },
   { id: "adapter", label: "Adapter", short: "Adapter", icon: "obd" },
   { id: "style", label: "Customize", short: "Style", icon: "palette" },
 ];

@@ -34,7 +34,7 @@ const SCREENS: { id: Screen; label: string; icon: IconName }[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "car", label: "Car", icon: "gauge" },
   { id: "codes", label: "Codes", icon: "engine" },
-  { id: "climate", label: "Climate", icon: "climate" },
+  { id: "climate", label: "Climate", icon: "fan" },
   { id: "media", label: "Media", icon: "music" },
   { id: "phone", label: "Phone", icon: "phone" },
   { id: "wheel", label: "Wheel", icon: "wheel" },
@@ -357,7 +357,7 @@ function Home({
           CarPlay / AA
         </button>
         <button className="hu-tile hu-launch" onClick={() => go("climate")}>
-          <Icon name="climate" size={28} className="hu-icon-lg" />
+          <Icon name="fan" size={28} className="hu-icon-lg" />
           Climate
         </button>
         <button className="hu-tile hu-launch" onClick={() => go("codes")}>

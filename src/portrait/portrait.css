@@ -10,7 +10,7 @@
 .pu-nav { flex: none; display: flex; overflow-x: auto; border-top: 1px solid var(--hu-line); border-bottom: 1px solid var(--hu-line); background: var(--hu-panel); scrollbar-width: none; }
 .pu-tab { flex: 1 0 76px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: transparent; color: var(--hu-muted); font: inherit; font-size: 0.78rem; }
 .pu-tab.on { color: var(--hu-accent); box-shadow: inset 0 -3px 0 var(--hu-accent); }
-.pu-layout-feed .pu-tab.on, .pu-layout-phone-top .pu-tab.on { box-shadow: inset 0 3px 0 var(--hu-accent); }
+.pu-layout-feed .pu-tab.on, .pu-layout-phone-top .pu-tab.on, .pu-layout-phone-feed .pu-tab.on { box-shadow: inset 0 3px 0 var(--hu-accent); }
 
 /* A: car on top */
 .pu-hero { position: relative; flex: none; height: 34vh; min-height: 220px; background: var(--hu-panel); }
@@ -57,6 +57,22 @@
 .pu-fact.warn { color: var(--hu-warn); font-weight: 600; }
 .pu-fact.ok { color: var(--hu-good); }
 
+/* Phone + cards: phone area on top, card feed below */
+.pu-phone-pane { flex: 1; min-height: 120px; padding: 12px 14px 0; }
+.pu-cards { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 150px 68px; gap: 10px; padding: 10px 14px 12px; overflow: hidden; }
+.pu-cards .hu-tile { padding: 12px 14px; cursor: pointer; }
+.pu-cards-speed { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: inherit; }
+.pu-cards-speed .hu-big { font-size: 3.4rem; }
+.pu-cards-speed .pu-mini-stats { gap: 6px 18px; }
+.pu-cards-speed .pu-mini-val { font-size: 1.15rem; }
+.pu-cards-car { position: relative; padding: 0 !important; overflow: hidden; cursor: default; }
+.pu-cards-car .pu-scene { position: absolute; inset: 0; }
+.pu-cards-alerts { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 80%; }
+.pu-cards-small { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; color: inherit; }
+.pu-cards-line { font-size: 1.05rem; font-weight: 600; }
+.pu-projection.compact { gap: 8px; padding: 16px; }
+.pu-projection.compact p { font-size: 0.9rem; }
+
 /* Climate strip, always at the bottom */
 .pc { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px 10px; background: var(--hu-bg); border-top: 1px solid var(--hu-line); }
 .pc button { font: inherit; cursor: pointer; }
@@ -98,4 +114,10 @@
   .pu-summary { grid-template-columns: auto minmax(0, 1fr); }
   .pu-summary-car { display: none; }
   .pu-speed-card { flex-direction: column; align-items: flex-start; }
+  .pu-cards { grid-template-rows: auto 66px; }
+  .pu-cards .pu-cards-small { padding: 8px 12px; }
+  .pu-cards-speed { grid-column: 1 / -1; }
+  .pu-cards-car { display: none; }
+  .pu-cards-speed .hu-big { font-size: 2.6rem; }
+  .pu-projection.compact p { display: none; }
 }

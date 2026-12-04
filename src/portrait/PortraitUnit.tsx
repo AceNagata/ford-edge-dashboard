@@ -80,7 +80,7 @@ function useWheelInput(handle: (a: WheelAction, via: string) => void) {
 
 /**
  * Full-screen layout for a tall (portrait) screen: a vertical head unit
- * (768×1024, 800×1280) or a phone held upright. Three arrangements, picked in
+ * (768×1024, 800×1280) or a phone held upright. Four arrangements, picked in
  * Customize. The climate strip stays at the bottom of every screen.
  */
 export function PortraitUnit({ layout, onExit }: { layout: PortraitLayout; onExit: () => void }) {
@@ -196,6 +196,22 @@ export function PortraitUnit({ layout, onExit }: { layout: PortraitLayout; onExi
       {layout === "feed" && (
         <>
           <main className="pu-main">{screen === "home" ? <Feed {...shared} /> : page(screen)}</main>
+          {nav}
+        </>
+      )}
+
+      {layout === "phone-feed" && (
+        <>
+          {screen === "home" ? (
+            <>
+              <div className="pu-phone-pane">
+                <Projection compact />
+              </div>
+              <HomeCards {...shared} />
+            </>
+          ) : (
+            <main className="pu-main">{page(screen)}</main>
+          )}
           {nav}
         </>
       )}
@@ -419,13 +435,59 @@ function Feed({ values, connected, body, b, player, go }: Shared) {
   );
 }
 
+// ---------------------------------------------------------------- Phone + cards (no scrolling)
+
+/** B's cards, condensed to fit under the phone area without scrolling. */
+function HomeCards({ values, connected, b, player, go }: Shared) {
+  const { settings: st } = useSettings();
+  const alerts = useAlerts(b);
+  const t = player.state.tracks[player.state.index];
+  return (
+    <section className="pu-cards" aria-label="Car">
+      <button className="hu-tile pu-cards-speed" onClick={() => go("car")} aria-label="Open gauges">
+        <SpeedReadout kmh={values["010D"]} units={st.units} style="digital" />
+        <div className="pu-mini-stats">
+          {stats(values, st.units).map((s) => (
+            <div key={s.label}>
+              <span className="hu-label">{s.label}</span>
+              <span className="pu-mini-val">{s.value}</span>
+            </div>
+          ))}
+        </div>
+      </button>
+      <div className="hu-tile pu-cards-car">
+        <div className="pu-scene">
+          <Scene b={b} speed={values["010D"]} />
+        </div>
+        {alerts.length > 0 && (
+          <div className="pu-cards-alerts">
+            {alerts.map((a) => (
+              <span key={a.text} className={`hu-alert ${a.tone}`}>
+                {a.text}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+      <button className="hu-tile pu-cards-small" onClick={() => go("codes")}>
+        <span className="hu-label">Trouble codes</span>
+        <span className="pu-cards-line">{connected ? "Scan for codes" : "Connect to scan"}</span>
+      </button>
+      <button className="hu-tile pu-cards-small" onClick={t ? player.playPause : () => go("media")}>
+        <span className="hu-label">{t ? (player.state.playing ? "Playing · tap to pause" : "Paused · tap to play") : "Music"}</span>
+        <span className="pu-cards-line hu-ellipsis">{t ? trackTitle(t.name) : "Add music"}</span>
+      </button>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- C: phone on top
 
-function Projection() {
+function Projection({ compact = false }: { compact?: boolean }) {
   const url = intentUrl(DEFAULT_PROJECTION_PACKAGE);
   const android = isAndroid();
   return (
-    <section className="pu-projection">
+    <section className={compact ? "pu-projection compact" : "pu-projection"}>
       <h2>Android Auto / CarPlay</h2>
       <p>
         Maps and music from the phone run in the head unit's own phone-link app. Many Android units can show it here in split screen, with this app below.

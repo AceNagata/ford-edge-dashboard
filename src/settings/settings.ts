@@ -13,8 +13,8 @@ export type CarSide = "left" | "right";
 export type CarSize = "large" | "balanced";
 /** In-dash screen shape. Auto picks portrait when the screen is taller than it is wide. */
 export type ScreenShape = "auto" | "landscape" | "portrait";
-/** Portrait in-dash layouts: car on top, scrolling cards, or phone (CarPlay / Android Auto) on top. */
-export type PortraitLayout = "car-top" | "feed" | "phone-top";
+/** Portrait in-dash layouts: phone area over scrolling cards (default), car on top, scrolling cards, or phone on top. */
+export type PortraitLayout = "phone-feed" | "car-top" | "feed" | "phone-top";
 
 export interface Settings {
   theme: ThemeMode;
@@ -82,7 +82,7 @@ export const DEFAULTS: Settings = {
   carSize: "balanced",
   showCarOnPhone: true,
   screenShape: "auto",
-  portraitLayout: "feed",
+  portraitLayout: "phone-feed",
 };
 
 const KEY = "ui.settings";
@@ -111,7 +111,7 @@ export function sanitize(raw: unknown): Settings {
     carSize: oneOf(r.carSize, ["large", "balanced"], DEFAULTS.carSize),
     showCarOnPhone: bool(r.showCarOnPhone, DEFAULTS.showCarOnPhone),
     screenShape: oneOf(r.screenShape, ["auto", "landscape", "portrait"], DEFAULTS.screenShape),
-    portraitLayout: oneOf(r.portraitLayout, ["car-top", "feed", "phone-top"], DEFAULTS.portraitLayout),
+    portraitLayout: oneOf(r.portraitLayout, ["phone-feed", "car-top", "feed", "phone-top"], DEFAULTS.portraitLayout),
   };
 }
 

@@ -19,7 +19,7 @@ describe("settings", () => {
 
   it("keeps the screen shape and tall layout choices", () => {
     expect(sanitize({ screenShape: "portrait", portraitLayout: "feed" })).toMatchObject({ screenShape: "portrait", portraitLayout: "feed" });
-    expect(sanitize({ screenShape: "round", portraitLayout: "x" })).toMatchObject({ screenShape: "auto", portraitLayout: "feed" });
+    expect(sanitize({ screenShape: "round", portraitLayout: "x" })).toMatchObject({ screenShape: "auto", portraitLayout: "phone-feed" });
   });
 
   it("round-trips through storage and shares units with the gauge dashboard", () => {

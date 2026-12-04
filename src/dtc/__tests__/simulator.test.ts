@@ -43,6 +43,11 @@ describe('DtcService against the simulated Edge', () => {
     await expect((await connect('ignitionOff')).readStored()).rejects.toThrow();
   });
 
+  it('cat scenario', async () => {
+    const r = await (await connect('cat')).readAll();
+    expect(codes(r.stored)).toEqual(['P0420']);
+  });
+
   it('evap scenario has only a pending code', async () => {
     const r = await (await connect('evap')).readAll();
     expect(r.stored).toEqual([]);

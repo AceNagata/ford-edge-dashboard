@@ -4,6 +4,24 @@ import { StatusBar } from "./components/StatusBar";
 import { LiveDashboard } from "./dashboard/Dashboard";
 import { AdapterConsole } from "./components/AdapterConsole";
 import { useObd } from "./obd/ObdProvider";
+import { HeadUnit } from "./headunit/HeadUnit";
+
+function initialHeadUnit(): boolean {
+  if (new URLSearchParams(location.search).has("headunit")) return true;
+  try {
+    return localStorage.getItem("hu.on") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberHeadUnit(on: boolean) {
+  try {
+    localStorage.setItem("hu.on", on ? "1" : "0");
+  } catch {
+    /* storage blocked */
+  }
+}
 
 type Tab = "live" | "codes" | "adapter";
 
@@ -15,12 +33,22 @@ export function App() {
   const { snapshot } = useObd();
   const [tab, setTab] = useState<Tab>("live");
   const connected = snapshot.state === "connected";
+  const [headUnit, setHeadUnit] = useState(initialHeadUnit);
+  const toggleHeadUnit = (on: boolean) => {
+    setHeadUnit(on);
+    rememberHeadUnit(on);
+  };
+
+  if (headUnit) return <HeadUnit onExit={() => toggleHeadUnit(false)} />;
 
   return (
     <div className="app">
       <header className="top">
         <h1>Edge Reader</h1>
         <span className="sub">2009 Ford Edge SEL</span>
+        <button className="small head-unit-toggle" onClick={() => toggleHeadUnit(true)}>
+          In-dash screen mode
+        </button>
       </header>
 
       <ConnectPanel />

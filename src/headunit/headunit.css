@@ -1,0 +1,162 @@
+/* Head unit layout: dark, landscape, big touch targets (min 56px). */
+.hu {
+  --hu-bg: #0b0e12;
+  --hu-panel: #151a21;
+  --hu-panel-2: #1d242d;
+  --hu-text: #eef1f5;
+  --hu-muted: #8e99a8;
+  --hu-line: #29313c;
+  --hu-accent: #4d8cff;
+  --hu-accent-text: #07101f;
+  --hu-good: #4cc274;
+  --hu-warn: #f0b44c;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: var(--hu-bg);
+  color: var(--hu-text);
+  font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+  user-select: none;
+  /* Inside the head unit the app's own cards/buttons should match. */
+  --bg: var(--hu-bg);
+  --card: var(--hu-panel);
+  --text: var(--hu-text);
+  --muted: var(--hu-muted);
+  --line: var(--hu-line);
+  --accent: var(--hu-accent);
+  --accent-text: var(--hu-accent-text);
+}
+.hu-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 6px;
+  width: 96px;
+  flex: none;
+  background: var(--hu-panel);
+  border-right: 1px solid var(--hu-line);
+  overflow-y: auto;
+}
+.hu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--hu-muted);
+  font-size: 0.8rem;
+}
+.hu-nav.on { background: var(--hu-panel-2); color: var(--hu-text); box-shadow: inset 3px 0 0 var(--hu-accent); }
+.hu-icon { font-size: 1.6rem; line-height: 1; }
+.hu-exit { margin-top: auto; }
+.hu-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.hu-top { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--hu-line); min-height: 52px; }
+.hu-clock { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hu-spacer { flex: 1; }
+.hu-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--hu-panel-2); color: var(--hu-muted); font-size: 0.85rem; max-width: 40%; }
+.hu-chip.ok { color: var(--hu-good); }
+.hu-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.hu-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hu-main { flex: 1; min-height: 0; padding: 14px; overflow: hidden; }
+.hu-scroll { height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.hu-scroll > * { flex: none; }
+.hu-scroll .dash, .hu-scroll .card { margin-bottom: 0; }
+
+.hu-tile { background: var(--hu-panel); border: 1px solid var(--hu-line); border-radius: 16px; padding: 16px; color: var(--hu-text); text-align: left; font: inherit; }
+.hu-tile h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.hu-tile p { margin: 6px 0; }
+.hu-label { color: var(--hu-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.hu-title { font-size: 1.4rem; font-weight: 600; margin: 4px 0 12px; }
+.hu-big { font-size: 5.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.hu-big.sm { font-size: 2.6rem; min-width: 3.2ch; text-align: center; }
+.hu-muted { color: var(--hu-muted); }
+.hu-note { color: var(--hu-muted); font-size: 0.85rem; }
+.hu-warn { color: var(--hu-warn); font-size: 0.95rem; }
+.hu-hint { color: var(--hu-muted); font-size: 0.9rem; margin-top: 12px; }
+.hu-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.hu-row.spread { justify-content: space-between; }
+.hu-row.center { justify-content: center; }
+.hu-row.wrap { flex-wrap: wrap; gap: 24px; }
+.hu-badge { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--hu-panel-2); color: var(--hu-warn); }
+
+.hu-btn {
+  min-height: 56px;
+  min-width: 56px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--hu-line);
+  background: var(--hu-panel-2);
+  color: var(--hu-text);
+  font: inherit;
+  font-size: 1.15rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hu-btn.primary { background: var(--hu-accent); border-color: var(--hu-accent); color: var(--hu-accent-text); font-weight: 600; }
+.hu-btn.big { min-width: 88px; min-height: 72px; font-size: 1.6rem; }
+.hu-btn.small { min-height: 44px; font-size: 0.95rem; }
+.hu-btn.on { border-color: var(--hu-accent); color: var(--hu-accent); }
+.hu-btn:disabled { opacity: 0.4; }
+.big-link { padding: 0 28px; }
+
+/* Home */
+.hu-home { height: 100%; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr auto auto; gap: 12px; }
+.hu-speed { grid-row: 1 / span 3; display: flex; flex-direction: column; justify-content: center; cursor: pointer; }
+.hu-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin-top: 20px; }
+.hu-stat { display: flex; flex-direction: column; }
+.hu-val { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hu-now { cursor: pointer; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.hu-launch { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 600; min-height: 72px; cursor: pointer; }
+.hu-icon-lg { font-size: 1.8rem; color: var(--hu-accent); }
+
+/* Media */
+.hu-media { height: 100%; display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+.hu-player { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.hu-seek, .hu-vol { width: 100%; accent-color: var(--hu-accent); height: 32px; }
+.hu-vol { flex: 1; }
+.hu-list { overflow-y: auto; min-width: 0; }
+.hu-tracks { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.hu-track { width: 100%; text-align: left; min-height: 52px; padding: 8px 12px; border-radius: 10px; border: 0; background: transparent; color: var(--hu-text); font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hu-track.on { background: var(--hu-panel-2); color: var(--hu-accent); }
+
+/* Phone */
+.hu-field { display: flex; flex-direction: column; gap: 6px; }
+.hu-field input { min-height: 52px; font-size: 1rem; background: var(--hu-panel-2); color: var(--hu-text); border: 1px solid var(--hu-line); border-radius: 12px; padding: 8px 12px; }
+
+/* Climate */
+.hu-climate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.hu-climate-grid.off { opacity: 0.55; }
+.hu-ctrl { background: var(--hu-panel-2); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
+.hu-ctrl.wide { grid-column: 1 / -1; align-items: stretch; }
+.hu-ctrl.wide .hu-row { flex-wrap: wrap; }
+
+/* Wheel */
+.hu-wheel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+.hu-wheel { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; min-height: 88px; border-radius: 14px; border: 1px solid var(--hu-line); background: var(--hu-panel-2); color: var(--hu-muted); font: inherit; font-size: 0.85rem; transition: background 0.15s, color 0.15s; }
+.hu-wheel.on { background: var(--hu-accent); color: var(--hu-accent-text); }
+.hu-wheel-btn { font-weight: 700; font-size: 1.05rem; color: var(--hu-text); }
+.hu-wheel.on .hu-wheel-btn { color: inherit; }
+.hu-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.hu-table th, .hu-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--hu-line); }
+.hu-table th { color: var(--hu-muted); font-weight: 500; }
+kbd { background: var(--hu-panel-2); border: 1px solid var(--hu-line); border-radius: 6px; padding: 1px 7px; font-family: ui-monospace, monospace; }
+
+/* Narrow or portrait screens (e.g. testing on a phone): stack things. */
+@media (max-width: 760px) {
+  .hu { flex-direction: column-reverse; }
+  .hu-rail { flex-direction: row; width: auto; height: auto; overflow-x: auto; border-right: 0; border-top: 1px solid var(--hu-line); }
+  .hu-nav { min-width: 64px; min-height: 60px; }
+  .hu-exit { margin-top: 0; margin-left: auto; }
+  .hu-home, .hu-media { display: flex; flex-direction: column; overflow-y: auto; }
+  .hu-main { overflow-y: auto; }
+  .hu-big { font-size: 4rem; }
+  .hu-wheel-grid { grid-template-columns: repeat(2, 1fr); }
+  .hu-climate-grid { grid-template-columns: 1fr; }
+}

@@ -66,3 +66,11 @@ const stop = live.subscribe((s) => console.log(s.pid, s.value, s.unit));
 - Whether the transmission computer also answers (the simulator assumes it does).
 - BLE service layouts for the specific adapter you buy.
 - Simulator numbers (fuel trims, warm-up, rpm per gear) are plausible, not measured.
+
+## In-dash screen mode
+
+Tap **In-dash screen mode** (or open the app with `?headunit`) for a full-screen, landscape layout meant for a screen mounted in the dash: Home, Media, Phone (CarPlay / Android Auto), Climate, Car and Wheel. Code is in `src/headunit/`.
+
+- The app never sends commands to the car. Climate controls are a simulator preview only; use the dash knobs.
+- CarPlay and Android Auto can't run in a browser. The Phone screen opens the head unit's own phone-link app on Android.
+- Steering wheel buttons arrive as Android media keys once the head unit's steering-wheel setup has learned them.

@@ -24,8 +24,11 @@ function rememberHeadUnit(on: boolean) {
 }
 import { TroubleCodesScreen } from "./dtc/TroubleCodesScreen";
 import { ComfortControl } from "./comfort/ComfortControl";
+import { CustomizePanel } from "./settings/CustomizePanel";
+import { PhoneCarCard } from "./settings/PhoneCarCard";
+import { useSettings } from "./settings/SettingsProvider";
 
-type Tab = "live" | "codes" | "comfort" | "adapter";
+type Tab = "live" | "codes" | "comfort" | "adapter" | "style";
 
 /**
  * App shell. The gauge dashboard (src/dashboard/) and the trouble-code screen
@@ -36,6 +39,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("live");
   const connected = snapshot.state === "connected";
   const [headUnit, setHeadUnit] = useState(initialHeadUnit);
+  const { settings } = useSettings();
   const toggleHeadUnit = (on: boolean) => {
     setHeadUnit(on);
     rememberHeadUnit(on);
@@ -53,6 +57,7 @@ export function App() {
         </button>
       </header>
 
+      {settings.showCarOnPhone && tab !== "style" && <PhoneCarCard />}
       <ConnectPanel />
       {connected && <StatusBar />}
 
@@ -63,6 +68,7 @@ export function App() {
             ["codes", "Trouble codes"],
             ["comfort", "Climate control (beta)"],
             ["adapter", "Adapter"],
+            ["style", "Customize"],
           ] as [Tab, string][]
         ).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "tab active" : "tab"} onClick={() => setTab(id)}>
@@ -78,6 +84,7 @@ export function App() {
         )}
         {tab === "comfort" && <ComfortControl />}
         {tab === "adapter" && <AdapterConsole />}
+        {tab === "style" && <CustomizePanel compact />}
       </main>
     </div>
   );

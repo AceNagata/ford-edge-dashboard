@@ -1,330 +1,387 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { isLow, type BodyState, type Corner, type Door } from "./body";
+import type { CameraView, Quality, ResolvedTheme } from "../settings/settings";
 
 /**
- * A simple, original low-poly mid-size SUV drawn from basic shapes (no Ford
- * model or artwork). Wheels and road markings move with the live speed; doors,
- * liftgate, turn signals and low tires show on the model.
+ * The Edge in 3D, from the model Ace supplied (built into public/models/edge.glb
+ * by scripts/build-car-model.mjs). Wheels and road move with the live speed;
+ * doors, liftgate, turn signals and low tires show on the model. Drag to turn it.
  *
  * Car faces +x, y is up, driver side (left) is -z.
  */
 
-interface Props {
+export interface CarSceneProps {
   /** km/h */
   speed: number;
   body: BodyState;
+  paint?: string;
+  camera?: CameraView;
+  autoRotate?: boolean;
+  showRoad?: boolean;
+  quality?: Quality;
+  theme?: ResolvedTheme;
+  /** "pan-y" lets a phone page scroll vertically over the car; sideways drags still turn it. */
+  touchAction?: "none" | "pan-y";
 }
 
-const WHEEL_R = 0.38;
-const AXLE_X = 1.45;
-const TRACK_Z = 0.93;
-const BODY_COLOR = 0x3a4f6b; // a dark steel blue
+const MODEL_URL = `${import.meta.env.BASE_URL}models/edge.glb`;
+const TARGET = new THREE.Vector3(0, 0.72, 0);
 const DASH_SPACING = 4;
+const CORNERS: Corner[] = ["fl", "fr", "rl", "rr"];
+const DOORS: Door[] = ["fl", "fr", "rl", "rr", "hatch"];
 
-export function CarScene({ speed, body }: Props) {
+/** Camera offsets from the target for each preset view. */
+const VIEWS: Record<CameraView, [number, number, number]> = {
+  front34: [6.4, 2.2, -6.1],
+  side: [0.3, 1.3, -9.4],
+  rear34: [-6.4, 2.4, -6.1],
+  front: [9.2, 1.4, 0],
+  top: [0.6, 11.5, 0],
+};
+
+let modelPromise: Promise<THREE.Object3D> | null = null;
+function loadModel(): Promise<THREE.Object3D> {
+  if (!modelPromise) {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    modelPromise = loader.loadAsync(MODEL_URL).then((g) => g.scene);
+    modelPromise.catch(() => (modelPromise = null));
+  }
+  return modelPromise;
+}
+
+const LOOK: Record<ResolvedTheme, { asphalt: number; edge: number; dash: number; exposure: number; lamps: number }> = {
+  dark: { asphalt: 0x1b2028, edge: 0x59636f, dash: 0xc9ced6, exposure: 1.0, lamps: 0.25 },
+  light: { asphalt: 0xc4cad2, edge: 0xf4f6f8, dash: 0xffffff, exposure: 1.1, lamps: 0.15 },
+  night: { asphalt: 0x0b0d10, edge: 0x2a2f36, dash: 0x5f6670, exposure: 0.75, lamps: 1.4 },
+};
+
+export function CarScene({
+  speed,
+  body,
+  paint = "#1c2b47",
+  camera: view = "front34",
+  autoRotate = false,
+  showRoad = true,
+  quality = "balanced",
+  theme = "dark",
+  touchAction = "none",
+}: CarSceneProps) {
   const host = useRef<HTMLDivElement>(null);
-  const speedRef = useRef(speed);
-  const bodyRef = useRef(body);
-  speedRef.current = speed;
-  bodyRef.current = body;
-  const [failed, setFailed] = useState(false);
+  const live = useRef({ speed, body, paint, view, autoRotate, showRoad, theme });
+  live.current = { speed, body, paint, view, autoRotate, showRoad, theme };
+  /** Lets the effects below poke the running scene. */
+  const api = useRef<{ setView(v: CameraView): void; apply(): void } | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "nogl" | "error">("loading");
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ antialias: quality !== "saver", alpha: true, powerPreference: quality === "high" ? "high-performance" : "low-power" });
     } catch {
-      setFailed(true);
+      setStatus("nogl");
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const dpr = window.devicePixelRatio || 1;
+    renderer.setPixelRatio(quality === "saver" ? 1 : Math.min(dpr, quality === "high" ? 2 : 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x1a1f26, 1.6));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    const hemi = new THREE.HemisphereLight(0xdfe8ff, 0x1a1f26, 0.6);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4);
     sun.position.set(4, 8, -3);
-    scene.add(sun);
+    scene.add(hemi, sun);
 
-    const car = buildCar();
-    scene.add(car.root);
+    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    const controls = new OrbitControls(cam, renderer.domElement);
+    controls.target.copy(TARGET);
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 5;
+    controls.maxDistance = 20;
+    controls.maxPolarAngle = 1.52;
+    controls.autoRotateSpeed = 0.7;
+    renderer.domElement.style.touchAction = touchAction; // OrbitControls sets "none"
+
+    let aspect = 1;
+    let goal: THREE.Vector3 | null = null;
+    const viewPos = (v: CameraView) => {
+      // Narrow screens need the camera further back to fit the car's length.
+      const k = aspect < 1.35 ? Math.min(1.9, 1.35 / aspect) : 1;
+      const [x, y, z] = VIEWS[v];
+      return new THREE.Vector3(x * k, y * (v === "top" ? k : 1), z * k).add(TARGET);
+    };
+    controls.addEventListener("start", () => (goal = null));
+
     const road = buildRoad();
     scene.add(road.root);
+    const shadow = buildShadow();
+    scene.add(shadow);
 
+    let car: ReturnType<typeof rigCar> | null = null;
+    let disposed = false;
+
+    function apply() {
+      const s = live.current;
+      const c = LOOK[s.theme];
+      road.setColors(c.asphalt, c.edge, c.dash);
+      road.root.visible = s.showRoad;
+      renderer.toneMappingExposure = c.exposure;
+      hemi.intensity = s.theme === "night" ? 0.25 : 0.6;
+      sun.intensity = s.theme === "night" ? 0.7 : 1.4;
+      controls.autoRotate = s.autoRotate;
+      car?.setPaint(s.paint);
+      car?.setLamps(c.lamps);
+    }
+    api.current = {
+      setView: (v) => {
+        goal = viewPos(v);
+      },
+      apply,
+    };
+
+    loadModel()
+      .then((template) => {
+        if (disposed) return;
+        car = rigCar(template.clone(true));
+        scene.add(car.root);
+        apply();
+        setStatus("ready");
+      })
+      .catch(() => !disposed && setStatus("error"));
+
+    let first = true;
     const resize = () => {
       const w = el.clientWidth || 1;
       const h = el.clientHeight || 1;
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      aspect = w / h;
+      cam.aspect = aspect;
+      cam.updateProjectionMatrix();
+      if (first) {
+        cam.position.copy(viewPos(live.current.view));
+        first = false;
+      } else if (!controls.autoRotate) goal = viewPos(live.current.view);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
     resize();
 
+    const minFrame = quality === "saver" ? 1000 / 30 : 0;
     let last = performance.now();
+    let lastDraw = 0;
     let distance = 0;
     let raf = 0;
     const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const v = Math.max(0, speedRef.current) / 3.6; // m/s
-      distance += v * dt;
-      car.update(bodyRef.current, distance, now / 1000);
+      distance += (Math.max(0, live.current.speed) / 3.6) * dt; // m
+      if (now - lastDraw < minFrame) return;
+      lastDraw = now;
+      if (goal) {
+        cam.position.lerp(goal, 1 - Math.exp(-dt * 4));
+        if (cam.position.distanceTo(goal) < 0.01) goal = null;
+      }
+      controls.update(dt);
+      car?.update(live.current.body, distance, now / 1000);
       road.update(distance);
-
-      // Slow sway of the camera so the model reads as 3D; further back at speed.
-      const a = -0.75 + Math.sin(now / 6000) * 0.18;
-      const r = 10.5 + Math.min(1.2, v / 30);
-      camera.position.set(Math.cos(a) * r, 3.8, Math.sin(a) * r);
-      camera.lookAt(-0.2, 0.55, 0);
-      renderer.render(scene, camera);
-      raf = requestAnimationFrame(tick);
+      renderer.render(scene, cam);
     };
     raf = requestAnimationFrame(tick);
 
     return () => {
+      disposed = true;
+      api.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      controls.dispose();
+      car?.dispose();
+      road.dispose();
+      const sm = shadow.material as THREE.MeshBasicMaterial;
+      sm.map?.dispose();
+      sm.dispose();
+      shadow.geometry.dispose();
+      envTex.dispose();
+      pmrem.dispose();
       renderer.dispose();
-      scene.traverse((o) => {
-        const m = o as THREE.Mesh;
-        m.geometry?.dispose();
-        const mat = m.material as THREE.Material | THREE.Material[] | undefined;
-        if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
-        else mat?.dispose();
-      });
       renderer.domElement.remove();
     };
-  }, []);
+  }, [quality, touchAction]);
 
-  if (failed) return <div className="hu-scene hu-scene-fallback">3D view not available on this screen.</div>;
-  return <div ref={host} className="hu-scene" aria-label="3D model of the car" role="img" />;
-}
+  useEffect(() => {
+    api.current?.setView(view);
+  }, [view]);
+  useEffect(() => {
+    api.current?.apply();
+  }, [paint, autoRotate, showRoad, theme, status]);
 
-// ---------------------------------------------------------------- model
-
-function mat(color: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.2, ...extra });
-}
-
-function extrudeProfile(points: [number, number][], depth: number, material: THREE.Material) {
-  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
-  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 });
-  g.translate(0, 0, -depth / 2);
-  return new THREE.Mesh(g, material);
-}
-
-function buildCar() {
-  const root = new THREE.Group();
-  const paint = mat(BODY_COLOR, { metalness: 0.45, roughness: 0.35 });
-  const glass = mat(0x0d1219, { metalness: 0.6, roughness: 0.15 });
-  const trim = mat(0x15181c, { roughness: 0.8 });
-  const interior = mat(0x08090b, { roughness: 1 });
-
-  // Side profile of the whole body, extruded across the width.
-  root.add(
-    extrudeProfile(
-      [
-        [2.3, 0.36],
-        [2.4, 0.82],
-        [2.25, 1.06],
-        [1.0, 1.2],
-        [0.15, 1.66],
-        [-1.85, 1.68],
-        [-2.28, 1.18],
-        [-2.36, 0.8],
-        [-2.32, 0.36],
-      ],
-      1.78,
-      paint,
-    ),
+  if (status === "nogl") return <div className="hu-scene hu-scene-fallback">3D view not available on this screen.</div>;
+  return (
+    <div ref={host} className="hu-scene" aria-label="3D model of the car. Drag to turn it." role="img">
+      {status === "loading" && <div className="hu-scene-status">Loading car…</div>}
+      {status === "error" && <div className="hu-scene-status">Couldn't load the 3D car.</div>}
+    </div>
   );
-  // Greenhouse (windows), slightly wider so it shows on the sides.
-  const gh = extrudeProfile(
-    [
-      [0.98, 1.22],
-      [0.2, 1.6],
-      [-1.8, 1.62],
-      [-2.2, 1.18],
-    ],
-    1.8,
-    glass,
-  );
-  root.add(gh);
-  // Black lower cladding and bumpers
-  const clad = new THREE.Mesh(new THREE.BoxGeometry(4.75, 0.2, 1.92), trim);
-  clad.position.set(0, 0.42, 0);
-  root.add(clad);
-  // Grille
-  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.26, 1.1), mat(0x9aa3ad, { metalness: 0.9, roughness: 0.25 }));
-  grille.position.set(2.42, 0.76, 0);
-  root.add(grille);
+}
 
-  // Headlights and taillights
-  const head = mat(0xe8f0ff, { emissive: 0xbfd4ff, emissiveIntensity: 0.6 });
-  const tail = mat(0x5a0b0b, { emissive: 0xc01818, emissiveIntensity: 0.5 });
-  for (const z of [-0.68, 0.68]) {
-    const h = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.16, 0.36), head);
-    h.position.set(2.36, 0.9, z);
-    root.add(h);
-    const t = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.3, 0.26), tail);
-    t.position.set(-2.38, 1.0, z * 1.15);
-    root.add(t);
+// ---------------------------------------------------------------- model rig
+
+type Mat = THREE.MeshStandardMaterial;
+
+/** Finds the moving parts in the loaded model and gives this copy its own materials. */
+function rigCar(root: THREE.Object3D) {
+  const owned: Mat[] = [];
+  const paints: Mat[] = [];
+  const lamps: Mat[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const mat = (m.material as Mat).clone();
+    mat.side = THREE.DoubleSide; // the source model's faces aren't consistently wound
+    m.material = mat;
+    owned.push(mat);
+    if (mat.name === "paint") paints.push(mat);
+    if (mat.name === "lamp") lamps.push(mat);
+  });
+  const matsIn = (o: THREE.Object3D | undefined, name: string) => {
+    const out: Mat[] = [];
+    o?.traverse((x) => {
+      const m = x as THREE.Mesh;
+      if (m.isMesh && (m.material as Mat).name === name) out.push(m.material as Mat);
+    });
+    return out;
+  };
+
+  const wheels = CORNERS.map((c) => root.getObjectByName(`wheel_${c}`)).filter((w): w is THREE.Object3D => !!w);
+  const box = new THREE.Box3();
+  const radius = wheels[0] ? (box.setFromObject(wheels[0]).max.y - box.min.y) / 2 : 0.36;
+
+  const doors = {} as Partial<Record<Door, THREE.Object3D>>;
+  for (const d of DOORS) {
+    const o = root.getObjectByName(d === "hatch" ? "hatch" : `door_${d}`);
+    if (o) doors[d] = o;
   }
+  const blinkers = {
+    left: [...matsIn(root.getObjectByName("blinker_fl"), "blinker"), ...matsIn(root.getObjectByName("blinker_rl"), "blinker")],
+    right: [...matsIn(root.getObjectByName("blinker_fr"), "blinker"), ...matsIn(root.getObjectByName("blinker_rr"), "blinker")],
+  };
+  for (const m of [...blinkers.left, ...blinkers.right]) m.emissiveIntensity = 0;
 
-  // Turn signals: front corners, rear corners and mirrors.
-  const blinkerMats = { left: mat(0x3a2a08, { emissive: 0xffa000, emissiveIntensity: 0 }), right: mat(0x3a2a08, { emissive: 0xffa000, emissiveIntensity: 0 }) };
-  for (const [side, z] of [
-    ["left", -1],
-    ["right", 1],
-  ] as const) {
-    const m = blinkerMats[side];
-    const f = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.18), m);
-    f.position.set(2.34, 0.74, z * 0.86);
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.16), m);
-    r.position.set(-2.4, 0.8, z * 0.82);
-    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.18), paint);
-    mirror.position.set(0.85, 1.22, z * 1.02);
-    const rep = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.04), m);
-    rep.position.set(0.85, 1.15, z * 1.1);
-    root.add(f, r, mirror, rep);
-  }
-
-  // Doors: panels hinged at their front edge, with a dark opening behind.
-  const doors = {} as Record<Door, THREE.Group>;
-  const doorDefs: [Door, number, number][] = [
-    ["fl", 1.05, -1],
-    ["rl", 0.0, -1],
-    ["fr", 1.05, 1],
-    ["rr", 0.0, 1],
-  ];
-  for (const [id, frontX, side] of doorDefs) {
-    const len = 1.05;
-    const hole = new THREE.Mesh(new THREE.BoxGeometry(len - 0.08, 0.95, 0.02), interior);
-    hole.position.set(frontX - len / 2, 1.0, side * 0.93);
-    root.add(hole);
-    const hinge = new THREE.Group();
-    hinge.position.set(frontX, 0, side * 0.96);
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(len - 0.04, 0.62, 0.05), paint);
-    panel.position.set(-len / 2, 0.84, 0);
-    const win = new THREE.Mesh(new THREE.BoxGeometry(len - 0.12, 0.4, 0.04), glass);
-    win.position.set(-len / 2 - 0.02, 1.36, -side * 0.03);
-    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), trim);
-    handle.position.set(-len + 0.25, 1.02, side * 0.03);
-    hinge.add(panel, win, handle);
-    root.add(hinge);
-    doors[id] = hinge;
-  }
-  // Liftgate, hinged at the roof.
-  const hatch = new THREE.Group();
-  hatch.position.set(-1.9, 1.66, 0);
-  const hatchPanel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.1, 1.6), paint);
-  hatchPanel.position.set(-0.44, -0.5, 0);
-  hatchPanel.rotation.z = -0.38;
-  hatch.add(hatchPanel);
-  root.add(hatch);
-  doors.hatch = hatch;
-
-  // Wheels
-  const tireMats = {} as Record<Corner, THREE.MeshStandardMaterial>;
-  const wheels: THREE.Group[] = [];
-  const warnRings = {} as Record<Corner, THREE.Mesh>;
-  const rimMat = mat(0xb8c0c8, { metalness: 0.85, roughness: 0.3 });
-  const corners: [Corner, number, number][] = [
-    ["fl", AXLE_X, -TRACK_Z],
-    ["fr", AXLE_X, TRACK_Z],
-    ["rl", -AXLE_X, -TRACK_Z],
-    ["rr", -AXLE_X, TRACK_Z],
-  ];
-  for (const [c, x, z] of corners) {
-    const tireMat = mat(0x16181b, { roughness: 0.9, emissive: 0xff2a2a, emissiveIntensity: 0 });
-    tireMats[c] = tireMat;
-    const wheel = new THREE.Group();
-    wheel.position.set(x, WHEEL_R, z);
-    const tire = new THREE.Mesh(new THREE.CylinderGeometry(WHEEL_R, WHEEL_R, 0.26, 28), tireMat);
-    tire.rotation.x = Math.PI / 2;
-    const spin = new THREE.Group();
-    spin.add(tire);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.27, 20), rimMat);
-    rim.rotation.x = Math.PI / 2;
-    spin.add(rim);
-    for (let i = 0; i < 5; i++) {
-      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 0.04), trim);
-      spoke.rotation.z = (i / 5) * Math.PI * 2;
-      spoke.position.z = Math.sign(z) * 0.14;
-      spin.add(spoke);
-    }
-    wheel.add(spin);
-    wheel.userData.spin = spin;
-    root.add(wheel);
-    wheels.push(wheel);
-
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 40), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+  const tires = {} as Record<Corner, Mat[]>;
+  const rings = {} as Record<Corner, THREE.Mesh>;
+  for (const c of CORNERS) {
+    const w = root.getObjectByName(`wheel_${c}`);
+    tires[c] = matsIn(w, "tire");
+    for (const t of tires[c]) t.emissive.set(0xff2a2a), (t.emissiveIntensity = 0);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.46, 0.58, 40),
+      new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
+    );
     ring.rotation.x = -Math.PI / 2;
-    ring.position.set(x, 0.012, z);
+    if (w) {
+      w.updateWorldMatrix(true, false);
+      const centre = new THREE.Box3().setFromObject(w).getCenter(new THREE.Vector3());
+      ring.position.set(centre.x, 0.012, centre.z);
+    }
     root.add(ring);
-    warnRings[c] = ring;
+    rings[c] = ring;
   }
 
-  // Soft shadow
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.4), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45 }));
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.005;
-  root.add(shadow);
+  const angle = Object.fromEntries(DOORS.map((d) => [d, 0])) as Record<Door, number>;
 
-  const doorAngle = Object.fromEntries(Object.keys(doors).map((d) => [d, 0])) as Record<Door, number>;
+  return {
+    root,
+    setPaint(hex: string) {
+      for (const m of paints) m.color.set(hex);
+    },
+    setLamps(strength: number) {
+      for (const m of lamps) m.emissiveIntensity = strength;
+    },
+    update(b: BodyState, distance: number, t: number) {
+      const rot = -distance / radius;
+      for (const w of wheels) w.rotation.z = rot;
 
-  function update(b: BodyState, distance: number, t: number) {
-    const rot = -distance / WHEEL_R;
-    for (const w of wheels) (w.userData.spin as THREE.Group).rotation.z = rot;
+      for (const d of DOORS) {
+        const o = doors[d];
+        if (!o) continue;
+        angle[d] += ((b.doors[d] ? 1 : 0) - angle[d]) * 0.12;
+        const k = angle[d];
+        if (d === "hatch") o.rotation.z = -k * 1.2;
+        else o.rotation.y = (d === "fl" || d === "rl" ? -1 : 1) * k * 0.95;
+      }
 
-    // Ease doors toward open/closed.
-    for (const d of Object.keys(doors) as Door[]) {
-      const target = b.doors[d] ? 1 : 0;
-      doorAngle[d] += (target - doorAngle[d]) * 0.12;
-      const k = doorAngle[d];
-      if (d === "hatch") doors[d].rotation.z = -k * 1.15;
-      else doors[d].rotation.y = (d === "fl" || d === "rl" ? -1 : 1) * k * 1.0;
-    }
+      for (const m of blinkers.left) m.emissiveIntensity = b.blinker.left ? 2.5 : 0;
+      for (const m of blinkers.right) m.emissiveIntensity = b.blinker.right ? 2.5 : 0;
 
-    blinkerMats.left.emissiveIntensity = b.blinker.left ? 3 : 0;
-    blinkerMats.right.emissiveIntensity = b.blinker.right ? 3 : 0;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+      for (const c of CORNERS) {
+        const low = isLow(b.tirePsi[c]);
+        for (const m of tires[c]) m.emissiveIntensity = low ? 0.04 + pulse * 0.12 : 0;
+        (rings[c].material as THREE.MeshBasicMaterial).opacity = low ? 0.4 + pulse * 0.5 : 0;
+      }
+    },
+    dispose() {
+      owned.forEach((m) => m.dispose());
+      for (const c of CORNERS) {
+        rings[c].geometry.dispose();
+        (rings[c].material as THREE.Material).dispose();
+      }
+    },
+  };
+}
 
-    const pulse = 0.5 + 0.5 * Math.sin(t * 5);
-    for (const [c] of corners) {
-      const low = isLow(b.tirePsi[c]);
-      tireMats[c].emissiveIntensity = low ? 0.35 + pulse * 0.5 : 0;
-      (warnRings[c].material as THREE.MeshBasicMaterial).opacity = low ? 0.4 + pulse * 0.5 : 0;
-    }
-  }
+// ---------------------------------------------------------------- road
 
-  return { root, update };
+function buildShadow() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  const grad = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grad.addColorStop(0, "rgba(0,0,0,0.7)");
+  grad.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = 0.006;
+  return m;
 }
 
 function buildRoad() {
   const root = new THREE.Group();
-  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(60, 7), new THREE.MeshStandardMaterial({ color: 0x1b2028, roughness: 1 }));
+  const asphaltMat = new THREE.MeshStandardMaterial({ color: 0x1b2028, roughness: 1 });
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(60, 7), asphaltMat);
   asphalt.rotation.x = -Math.PI / 2;
   root.add(asphalt);
   const edgeMat = new THREE.MeshBasicMaterial({ color: 0x59636f });
+  const edgeGeo = new THREE.PlaneGeometry(60, 0.08);
   for (const z of [-3.3, 3.3]) {
-    const e = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.08), edgeMat);
+    const e = new THREE.Mesh(edgeGeo, edgeMat);
     e.rotation.x = -Math.PI / 2;
     e.position.set(0, 0.003, z);
     root.add(e);
   }
   const dashes = new THREE.Group();
   const dashMat = new THREE.MeshBasicMaterial({ color: 0xc9ced6 });
+  const dashGeo = new THREE.PlaneGeometry(1.8, 0.1);
   for (let i = -8; i <= 8; i++) {
     for (const z of [-1.9, 1.9]) {
-      const d = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.1), dashMat);
+      const d = new THREE.Mesh(dashGeo, dashMat);
       d.rotation.x = -Math.PI / 2;
       d.position.set(i * DASH_SPACING, 0.004, z);
       dashes.add(d);
@@ -333,8 +390,19 @@ function buildRoad() {
   root.add(dashes);
   return {
     root,
+    setColors(asphaltC: number, edge: number, dash: number) {
+      asphaltMat.color.set(asphaltC);
+      edgeMat.color.set(edge);
+      dashMat.color.set(dash);
+    },
     update(distance: number) {
       dashes.position.x = -(distance % DASH_SPACING);
+    },
+    dispose() {
+      asphalt.geometry.dispose();
+      edgeGeo.dispose();
+      dashGeo.dispose();
+      [asphaltMat, edgeMat, dashMat].forEach((m) => m.dispose());
     },
   };
 }

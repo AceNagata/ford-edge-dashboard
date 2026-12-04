@@ -4,6 +4,10 @@ import { useObd } from "../obd/ObdProvider";
 import { ConnectPanel } from "../components/ConnectPanel";
 import { LiveDashboard } from "../dashboard/Dashboard";
 import { ComfortControl } from "../comfort/ComfortControl";
+import { CustomizePanel } from "../settings/CustomizePanel";
+import { SpeedReadout } from "../settings/SpeedReadout";
+import { useSettings } from "../settings/SettingsProvider";
+import { tempIn, tempUnit } from "../settings/settings";
 // three.js is big, so the 3D view loads separately.
 const CarScene = lazy(() => import("./CarScene").then((m) => ({ default: m.CarScene })));
 import { DOOR_NAMES, LOW_PSI, TIRE_NAMES, UNKNOWN_BODY, lowTires, openDoors, simulateBody, type BodyState } from "./body";
@@ -20,7 +24,7 @@ import {
   isValidPackage,
 } from "./projection";
 
-type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car";
+type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car" | "style";
 
 const SCREENS: { id: Screen; label: string; icon: string }[] = [
   { id: "home", label: "Home", icon: "⌂" },
@@ -29,6 +33,7 @@ const SCREENS: { id: Screen; label: string; icon: string }[] = [
   { id: "climate", label: "Climate", icon: "❄" },
   { id: "car", label: "Car", icon: "⏱" },
   { id: "wheel", label: "Wheel", icon: "◎" },
+  { id: "style", label: "Style", icon: "✎" },
 ];
 
 /** Screens the MEDIA wheel button cycles through. */
@@ -210,6 +215,7 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
               <LiveDashboard />
             </div>
           )}
+          {screen === "style" && <CustomizePanel />}
           {screen === "wheel" && <Wheel lastPress={lastPress} onPress={(a) => handle(a, "screen")} />}
         </main>
       </div>
@@ -228,17 +234,16 @@ function useClock() {
   return now;
 }
 
-const cToF = (c: number) => (c * 9) / 5 + 32;
-const kmhToMph = (k: number) => k * 0.621371;
 
 function TopBar({ values, connected, simulated, player }: { values: Record<string, number>; connected: boolean; simulated: boolean; player: MediaPlayer }) {
   const now = useClock();
+  const { settings } = useSettings();
   const outside = values["0146"];
   const t = player.state.tracks[player.state.index];
   return (
     <header className="hu-top">
       <span className="hu-clock">{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
-      {outside != null && <span className="hu-chip">Outside {Math.round(cToF(outside))}°F</span>}
+      {outside != null && <span className="hu-chip">Outside {Math.round(tempIn(outside, settings.units))}{tempUnit(settings.units)}</span>}
       {t && player.state.playing && <span className="hu-chip hu-ellipsis">♫ {trackTitle(t.name)}</span>}
       <span className="hu-spacer" />
       <span className={connected ? "hu-chip ok" : "hu-chip"}>
@@ -265,6 +270,7 @@ function Home({
   go: (s: Screen) => void;
 }) {
   const speed = values["010D"];
+  const { settings: st, theme } = useSettings();
   const fmt = (v: number | undefined, f: (x: number) => string) => (v == null ? "—" : f(v));
   const t = player.state.tracks[player.state.index];
   const b = body ?? UNKNOWN_BODY;
@@ -273,14 +279,13 @@ function Home({
     ...openDoors(b).map((d) => ({ text: `${DOOR_NAMES[d]} open`, tone: "warn" as const })),
   ];
   return (
-    <div className="hu-home">
+    <div className={`hu-home car-${st.carSide} car-${st.carSize}`}>
       <section className="hu-tile hu-speed">
         <Suspense fallback={null}>
-          <CarScene speed={speed ?? 0} body={b} />
+          <CarScene speed={speed ?? 0} body={b} paint={st.paint} camera={st.camera} autoRotate={st.autoRotate} showRoad={st.showRoad} quality={st.quality} theme={theme} />
         </Suspense>
         <div className="hu-speed-overlay">
-          <div className="hu-big">{fmt(speed, (v) => String(Math.round(kmhToMph(v))))}</div>
-          <div className="hu-label">mph</div>
+          <SpeedReadout kmh={speed} units={st.units} style={st.gauge} />
           {connected && !body && <div className="hu-scene-note">Doors, signals and tires aren't readable from the car yet</div>}
           {body && <div className="hu-scene-note">Doors, signals and tires are simulated. Low tire means under {LOW_PSI} psi (guess).</div>}
         </div>
@@ -301,7 +306,7 @@ function Home({
         </div>
         <div className="hu-stats" onClick={() => go("car")} role="button" tabIndex={0}>
           <Stat label="RPM" value={fmt(values["010C"], (v) => Math.round(v).toLocaleString())} />
-          <Stat label="Coolant" value={fmt(values["0105"], (v) => `${Math.round(cToF(v))}°F`)} />
+          <Stat label="Coolant" value={fmt(values["0105"], (v) => `${Math.round(tempIn(v, st.units))}${tempUnit(st.units)}`)} />
           <Stat label="Fuel" value={fmt(values["012F"], (v) => `${Math.round(v)}%`)} />
           <Stat label="Battery" value={fmt(values["0142"], (v) => `${v.toFixed(1)} V`)} />
         </div>
@@ -541,6 +546,8 @@ function PackageField({ label, value, onChange }: { label: string; value: string
 function Climate({ values }: { values: Record<string, number> }) {
   const outside = values["0146"];
   const coolant = values["0105"];
+  const { settings } = useSettings();
+  const t = (c: number) => `${Math.round(tempIn(c, settings.units))}${tempUnit(settings.units)}`;
   // Heater output needs warm coolant. 50 °C is a rough guess for "blowing warm".
   const heaterReady = coolant != null ? coolant >= 50 : null;
 
@@ -548,8 +555,8 @@ function Climate({ values }: { values: Record<string, number> }) {
     <div className="hu-scroll">
       <section className="hu-tile">
         <div className="hu-row wrap">
-          <Stat label="Outside" value={outside == null ? "—" : `${Math.round(cToF(outside))}°F`} />
-          <Stat label="Engine coolant" value={coolant == null ? "—" : `${Math.round(cToF(coolant))}°F`} />
+          <Stat label="Outside" value={outside == null ? "—" : t(outside)} />
+          <Stat label="Engine coolant" value={coolant == null ? "—" : t(coolant)} />
           <Stat label="Heater" value={heaterReady == null ? "—" : heaterReady ? "Warm air ready" : "Warming up"} />
         </div>
         <p className="hu-note">Heater ready is estimated from coolant temperature (guess: above 122°F / 50°C).</p>

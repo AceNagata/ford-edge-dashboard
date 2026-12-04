@@ -1,0 +1,58 @@
+/* Customize screen. Uses the app's colour tokens so it fits both layouts. */
+.cz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; height: 100%; min-height: 0; }
+.cz-preview { position: relative; min-height: 260px; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.cz-preview-speed { position: absolute; top: 12px; left: 14px; pointer-events: none; }
+.cz-groups { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.cz-group { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.cz-group h3 { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cz-field { display: flex; flex-direction: column; gap: 6px; }
+.cz-label { font-size: 0.9rem; }
+.cz-hint { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.cz-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.cz-seg button { flex: 1 1 auto; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 500; padding: 6px 10px; }
+.cz-seg button.on { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.cz-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.cz-swatch { position: relative; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--text) 18%, transparent); cursor: pointer; }
+.cz-swatch.on { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cz-custom { display: flex; align-items: center; justify-content: center; background: conic-gradient(#f44, #fd4, #4d4, #4df, #44f, #f4f, #f44); color: #fff; font-size: 1.3rem; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.cz-custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; padding: 0; min-height: 0; }
+.cz-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; background: transparent; border: 0; padding: 4px 0; color: var(--text); text-align: left; }
+.cz-switch { flex: none; width: 50px; height: 30px; border-radius: 15px; background: color-mix(in srgb, var(--text) 20%, transparent); position: relative; transition: background 0.2s; }
+.cz-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: transform 0.2s; }
+.cz-switch.on { background: var(--accent); }
+.cz-switch.on::after { transform: translateX(20px); }
+.cz-reset { align-self: flex-start; }
+.cz-compact { grid-template-columns: 1fr; height: auto; }
+.cz-compact .cz-preview { height: 240px; min-height: 0; }
+.cz-compact .cz-groups { overflow: visible; }
+@media (max-width: 760px) {
+  .cz { grid-template-columns: 1fr; height: auto; }
+  .cz-preview { height: 240px; min-height: 0; }
+  .cz-groups { overflow: visible; }
+}
+
+/* Speed readout styles */
+.speed .hu-big { font-size: 4.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.speed .hu-label { font-size: 0.85rem; color: var(--muted); }
+.speed-bar { margin-top: 8px; width: 180px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text) 18%, transparent); overflow: hidden; }
+.speed-bar > div { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.3s; }
+.speed-dial { position: relative; width: 150px; height: 150px; }
+.speed-dial svg { width: 100%; height: 100%; }
+.speed-dial circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+.speed-track { stroke: color-mix(in srgb, var(--text) 16%, transparent); }
+.speed-fill { stroke: var(--accent); transition: stroke-dasharray 0.3s; }
+.speed-dial-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.speed-dial .hu-big { font-size: 2.8rem; }
+
+.hu-scene-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.95rem; pointer-events: none; }
+
+/* Phone layout car card */
+.phone-car { position: relative; height: clamp(220px, 42vw, 360px); margin-bottom: 12px; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.phone-car .hu-scene { position: absolute; inset: 0; }
+.phone-car-speed { position: absolute; top: 10px; left: 14px; pointer-events: none; }
+.phone-car-speed .speed .hu-big { font-size: 3rem; }
+.phone-car-speed .speed-dial { width: 120px; height: 120px; }
+.phone-car-speed .speed-dial .hu-big { font-size: 2.2rem; }
+.phone-car-note { position: absolute; right: 12px; bottom: 10px; font-size: 0.75rem; color: var(--muted); pointer-events: none; }
+.cz-preview .hu-scene { position: absolute; inset: 0; }
+.phone-car-speed .speed-bar { width: 120px; }

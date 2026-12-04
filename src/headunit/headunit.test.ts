@@ -52,3 +52,11 @@ describe("phone projection launcher", () => {
     expect(isAndroid("Mozilla/5.0 (Macintosh)")).toBe(false);
   });
 });
+
+describe("bluetooth links", () => {
+  it("uses the standard Android Bluetooth settings action", async () => {
+    const m = await import("./projection");
+    expect(m.BLUETOOTH_SETTINGS_URL).toContain("android.settings.BLUETOOTH_SETTINGS");
+    expect(m.intentUrl(m.DEFAULT_BT_PHONE_PACKAGE)).toContain("package=com.syu.bt;end");
+  });
+});

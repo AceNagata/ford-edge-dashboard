@@ -160,3 +160,5 @@ kbd { background: var(--hu-panel-2); border: 1px solid var(--hu-line); border-ra
   .hu-wheel-grid { grid-template-columns: repeat(2, 1fr); }
   .hu-climate-grid { grid-template-columns: 1fr; }
 }
+.hu-row.wrap-tight { flex-wrap: wrap; }
+.hu-field + .hu-field, .hu-note + .hu-field { margin-top: 12px; }

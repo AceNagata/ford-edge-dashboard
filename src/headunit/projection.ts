@@ -29,3 +29,22 @@ export function intentUrl(pkg: string): string | null {
 export function isAndroid(ua: string = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
   return /Android/i.test(ua);
 }
+
+/**
+ * Bluetooth phone calls and music.
+ *
+ * A web page can't be a Bluetooth speaker or hands-free kit: Web Bluetooth only
+ * talks to low-energy gadgets (like our OBD adapter), not the classic profiles
+ * phones use for calls (HFP) and music (A2DP). The head unit's own Bluetooth
+ * does that. These links just open the right Android screens.
+ */
+
+/** Standard Android Bluetooth settings screen, for pairing a phone. Works on any Android. */
+export const BLUETOOTH_SETTINGS_URL = "intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end";
+
+/** Opens the default dialer/phone app. On head units this is usually the Bluetooth phone app (guess). */
+export const DIALER_URL = "tel:";
+
+/** Default package names for the unit's Bluetooth apps. Guesses for FYT-based units; editable in the app. */
+export const DEFAULT_BT_PHONE_PACKAGE = "com.syu.bt";
+export const DEFAULT_BT_MUSIC_PACKAGE = "com.syu.bt";

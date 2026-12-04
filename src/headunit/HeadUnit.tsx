@@ -5,7 +5,16 @@ import { ConnectPanel } from "../components/ConnectPanel";
 import { LiveDashboard } from "../dashboard/Dashboard";
 import { useMediaPlayer, trackTitle, type MediaPlayer } from "./media";
 import { actionForKey, isTypingTarget, MEDIA_SESSION_MAP, TEST_KEYS, WHEEL_ACTIONS, type WheelAction } from "./wheel";
-import { DEFAULT_PROJECTION_PACKAGE, intentUrl, isAndroid, isValidPackage } from "./projection";
+import {
+  BLUETOOTH_SETTINGS_URL,
+  DEFAULT_BT_MUSIC_PACKAGE,
+  DEFAULT_BT_PHONE_PACKAGE,
+  DEFAULT_PROJECTION_PACKAGE,
+  DIALER_URL,
+  intentUrl,
+  isAndroid,
+  isValidPackage,
+} from "./projection";
 
 type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car";
 
@@ -359,7 +368,7 @@ function Media({ player }: { player: MediaPlayer }) {
           />
         </div>
         {state.tracks.length === 0 ? (
-          <p className="hu-muted">Pick songs from a USB stick or the unit's storage. For Spotify, radio or podcasts, use CarPlay / Android Auto or the head unit's own apps.</p>
+          <p className="hu-muted">Pick songs from a USB stick or the unit's storage. To play from your phone (Spotify, podcasts, anything), pair it over Bluetooth on the Phone screen and use Bluetooth music, or use CarPlay / Android Auto.</p>
         ) : (
           <ol className="hu-tracks">
             {state.tracks.map((tr, i) => (
@@ -382,6 +391,8 @@ function Phone() {
   const [pkg, setPkg] = useState(() => load("projectionPkg") ?? DEFAULT_PROJECTION_PACKAGE);
   const url = intentUrl(pkg);
   const android = isAndroid();
+  const [btPhone, setBtPhone] = useState(() => load("btPhonePkg") ?? DEFAULT_BT_PHONE_PACKAGE);
+  const [btMusic, setBtMusic] = useState(() => load("btMusicPkg") ?? DEFAULT_BT_MUSIC_PACKAGE);
   return (
     <div className="hu-scroll">
       <section className="hu-tile">
@@ -404,6 +415,20 @@ function Phone() {
         {!android && <p className="hu-note">Only works on an Android head unit. On this device the button is turned off.</p>}
       </section>
       <section className="hu-tile">
+        <h2>Bluetooth calls and music</h2>
+        <p>
+          The head unit's own Bluetooth does this: pair your phone once and it plays music through the car speakers and handles calls through the speakers and a
+          microphone. Answer or end a call with the steering wheel phone button (once the unit has learned it) or on the unit's call screen. This app can't take calls
+          itself, but these buttons jump straight to the right screen.
+        </p>
+        <div className="hu-row wrap-tight">
+          <LaunchButton href={android ? BLUETOOTH_SETTINGS_URL : null} label="Pair a phone" />
+          <LaunchButton href={android ? (intentUrl(btPhone) ?? DIALER_URL) : null} label="Bluetooth phone" />
+          <LaunchButton href={android ? intentUrl(btMusic) : null} label="Bluetooth music" />
+        </div>
+        {!android && <p className="hu-note">These buttons only work on an Android head unit.</p>}
+      </section>
+      <section className="hu-tile">
         <h2>Head unit's phone app</h2>
         <label className="hu-field">
           <span className="hu-label">Android package name (guess until we know the head unit)</span>
@@ -421,8 +446,32 @@ function Phone() {
         <p className="hu-note">
           Common ones: ZLink (com.zjinnova.zlink), the Android Auto app itself (com.google.android.projection.gearhead). Find the right one under the head unit's Settings → Apps.
         </p>
+        <PackageField label="Bluetooth phone app (guess)" value={btPhone} onChange={(v) => { setBtPhone(v); save("btPhonePkg", v.trim()); }} />
+        <PackageField label="Bluetooth music app (guess)" value={btMusic} onChange={(v) => { setBtMusic(v); save("btMusicPkg", v.trim()); }} />
+        <p className="hu-note">Many Android head units use com.syu.bt for both. If a button opens the wrong thing, look up the app's name under the unit's Settings → Apps.</p>
       </section>
     </div>
+  );
+}
+
+function LaunchButton({ href, label }: { href: string | null; label: string }) {
+  return href ? (
+    <a className="hu-btn" href={href}>
+      {label}
+    </a>
+  ) : (
+    <button className="hu-btn" disabled>
+      {label}
+    </button>
+  );
+}
+
+function PackageField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="hu-field">
+      <span className="hu-label">{label}</span>
+      <input value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} aria-invalid={!isValidPackage(value)} />
+    </label>
   );
 }
 

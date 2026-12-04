@@ -1,0 +1,94 @@
+.dtc {
+  --dtc-bg: #ffffff;
+  --dtc-card: #f6f7f9;
+  --dtc-text: #1b1f24;
+  --dtc-muted: #5c6570;
+  --dtc-border: #d9dde3;
+  --dtc-accent: #1f5fbf;
+  --dtc-critical: #c62828;
+  --dtc-high: #d9480f;
+  --dtc-medium: #b7791f;
+  --dtc-low: #2f7d4f;
+  --dtc-info: #5c6570;
+  --dtc-ok: #2f7d4f;
+  color: var(--dtc-text);
+  background: var(--dtc-bg);
+  padding: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .dtc {
+    --dtc-bg: #121417;
+    --dtc-card: #1c2026;
+    --dtc-text: #e8eaed;
+    --dtc-muted: #9aa3ad;
+    --dtc-border: #2e343c;
+    --dtc-accent: #6ea8ff;
+    --dtc-critical: #ff6b6b;
+    --dtc-high: #ff8f4d;
+    --dtc-medium: #f2c14e;
+    --dtc-low: #5fd08a;
+    --dtc-info: #9aa3ad;
+    --dtc-ok: #5fd08a;
+  }
+}
+
+.dtc-header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; }
+.dtc-header h2 { margin: 0; font-size: 1.5rem; }
+.dtc-sub, .dtc-footnote, .dtc-hint { color: var(--dtc-muted); margin: 4px 0 0; font-size: 0.9rem; }
+.dtc-footnote { margin-top: 24px; }
+.dtc-actions { display: flex; gap: 8px; }
+
+.dtc-btn {
+  min-height: 44px; padding: 0 18px; border-radius: 10px; font: inherit; font-weight: 600;
+  border: 1px solid var(--dtc-border); background: var(--dtc-card); color: var(--dtc-text); cursor: pointer;
+}
+.dtc-btn:disabled { opacity: 0.5; cursor: default; }
+.dtc-btn-primary { background: var(--dtc-accent); border-color: var(--dtc-accent); color: #fff; }
+.dtc-btn-danger { border-color: var(--dtc-critical); color: var(--dtc-critical); }
+.dtc-modal .dtc-btn-danger { background: var(--dtc-critical); color: #fff; }
+
+.dtc-empty, .dtc-error, .dtc-notice, .dtc-summary {
+  margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--dtc-card);
+}
+.dtc-error { border-left: 4px solid var(--dtc-critical); }
+.dtc-notice { border-left: 4px solid var(--dtc-accent); }
+.dtc-summary { border-left: 4px solid var(--sev, var(--dtc-ok)); }
+
+.dtc-sev-critical { --sev: var(--dtc-critical); }
+.dtc-sev-high { --sev: var(--dtc-high); }
+.dtc-sev-medium { --sev: var(--dtc-medium); }
+.dtc-sev-low { --sev: var(--dtc-low); }
+.dtc-sev-info { --sev: var(--dtc-info); }
+.dtc-sev-ok { --sev: var(--dtc-ok); }
+
+.dtc-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.dtc-card { background: var(--dtc-card); border-radius: 12px; padding: 14px 16px; border-left: 4px solid var(--sev); }
+.dtc-card p { margin: 6px 0; }
+.dtc-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dtc-code { font: 700 1.25rem/1 ui-monospace, 'SF Mono', Menlo, monospace; }
+.dtc-pill { background: var(--sev); color: var(--dtc-bg); font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.dtc-kind { border: 1px solid var(--dtc-border); color: var(--dtc-muted); font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; }
+.dtc-title { margin: 8px 0 0; font-size: 1.05rem; }
+.dtc-card details { margin-top: 8px; }
+.dtc-card summary, .dtc-ff summary { cursor: pointer; color: var(--dtc-accent); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.dtc-card h4 { margin: 10px 0 4px; font-size: 0.95rem; }
+.dtc-causes { padding-left: 20px; margin: 6px 0; }
+.dtc-edge { padding: 8px 10px; border-radius: 8px; background: var(--dtc-bg); }
+
+.dtc-conf { font-size: 0.75rem; padding: 0 6px; border-radius: 6px; border: 1px solid var(--dtc-border); color: var(--dtc-muted); white-space: nowrap; }
+.dtc-conf-guess { border-style: dashed; }
+
+.dtc-ff { margin-top: 20px; background: var(--dtc-card); border-radius: 12px; padding: 10px 16px; }
+.dtc-ff table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.dtc-ff th, .dtc-ff td { text-align: left; padding: 6px 0; border-top: 1px solid var(--dtc-border); font-weight: normal; }
+.dtc-ff td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.dtc-modal-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.5); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.dtc-modal { background: var(--dtc-bg); color: var(--dtc-text); border-radius: 14px; padding: 20px; max-width: 480px; width: 100%; }
+.dtc-modal h3 { margin: 0 0 8px; }
+.dtc-modal ul { padding-left: 20px; }
+.dtc-modal li { margin: 6px 0; }
+.dtc-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

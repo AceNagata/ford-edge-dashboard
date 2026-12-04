@@ -162,3 +162,25 @@ kbd { background: var(--hu-panel-2); border: 1px solid var(--hu-line); border-ra
 }
 .hu-row.wrap-tight { flex-wrap: wrap; }
 .hu-field + .hu-field, .hu-note + .hu-field { margin-top: 12px; }
+
+/* 3D car on Home */
+.hu-speed { position: relative; padding: 0; overflow: hidden; display: block; cursor: default; }
+.hu-scene { position: absolute; inset: 0; }
+.hu-scene canvas { display: block; }
+.hu-scene-fallback { display: flex; align-items: center; justify-content: center; color: var(--hu-muted); }
+.hu-speed-overlay { position: absolute; top: 14px; left: 18px; pointer-events: none; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.hu-speed-overlay .hu-big { font-size: 4.2rem; }
+.hu-signals { position: absolute; top: 18px; right: 18px; display: flex; gap: 14px; font-size: 2rem; }
+.hu-arrow { color: #2a313b; }
+.hu-arrow.on { color: #ffa000; text-shadow: 0 0 14px rgba(255, 160, 0, 0.8); }
+.hu-alerts { position: absolute; top: 74px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 55%; }
+.hu-alert { padding: 4px 10px; border-radius: 10px; font-size: 0.82rem; background: rgba(21, 26, 33, 0.85); color: var(--hu-muted); }
+.hu-alert.bad { color: #fff; background: #c0352b; font-weight: 600; }
+.hu-alert.warn { color: #1b1300; background: var(--hu-warn); font-weight: 600; }
+.hu-speed .hu-stats { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 18px; grid-template-columns: repeat(4, 1fr); background: linear-gradient(transparent, rgba(11, 14, 18, 0.9) 40%); cursor: pointer; }
+.hu-speed .hu-val { font-size: 1.25rem; }
+.hu-hint-float { position: absolute; left: 18px; top: 120px; }
+@media (max-width: 760px) {
+  .hu-speed { min-height: 360px; }
+}
+.hu-scene-note { margin-top: 6px; max-width: 240px; font-size: 0.75rem; color: var(--hu-muted); }

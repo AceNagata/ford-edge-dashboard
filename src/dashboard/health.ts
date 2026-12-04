@@ -25,7 +25,7 @@ export function analyze(buf: SampleBuffer): Finding[] {
   const ect = buf.latest('0105');
   if (ect !== undefined) {
     if (ect >= 112) out.push({ id: 'ect', level: 'critical', title: 'Engine is overheating',
-      detail: `Coolant is ${f(ect)}. Pull over and turn the engine off. Check coolant level only once it has cooled down; never open a hot radiator cap.` });
+      detail: `Coolant is ${f(ect)}. Pull over and turn the engine off. Check coolant level only once it has cooled down; never open a hot radiator cap. The Edge's fail-safe cooling may also limit power and switch off the A/C when it overheats (Owner's Guide p.293).` });
     else if (ect >= 106) out.push({ id: 'ect', level: 'warning', title: 'Engine running hot',
       detail: `Coolant is ${f(ect)}, above the usual 90 to 105 °C band. Watch it; check coolant level, radiator fans and for leaks.`, guess: true });
     else if (running && ect < 70) out.push({ id: 'ect', level: 'info', title: 'Engine still warming up',

@@ -352,7 +352,7 @@ function SimPanel({ bus }: { bus: SimComfortBus }) {
       </div>
       <div className="cc-display" aria-live="polite">
         <span className="cc-temp">{c.tempF}°F</span>
-        <span>Fan {c.fan === 0 ? "off" : c.fan}</span>
+        <span className="cc-fan"><Icon name="fan" size={18} />Fan {c.fan === 0 ? "off" : c.fan}</span>
         <span>{SIM_MODES[c.mode]}</span>
         {c.ac && <span>A/C</span>}
         {c.recirc && <span>Recirc</span>}

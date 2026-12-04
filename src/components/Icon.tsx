@@ -12,6 +12,7 @@ export type IconName =
   | "engine"
   | "alert"
   | "fan"
+  | "climate"
   | "obd"
   | "palette"
   | "home"
@@ -71,8 +72,19 @@ const ICONS: Record<IconName, ReactElement> = {
       <circle cx="12" cy="17" r="1.1" {...solid} />
     </>
   ),
-  // Filled in by FanIcon below (it needs a mask for the hub ring).
+  // Filled in by FanShape below (it needs a mask for the hub ring).
   fan: <></>,
+  // Climate: a four-blade fan blowing air (the Climate screen).
+  climate: (
+    <>
+      <g transform="translate(-3 0) scale(.75) translate(4 4)">
+        {[0, 90, 180, 270].map((a) => (
+          <path key={a} transform={`rotate(${a} 12 12)`} d="M12 12c-.3-3.4.8-6.6 3.3-7.3 2.1-.6 3.4 1.4 2.3 3.2-1 1.8-3.2 3.3-5.6 4.1z" />
+        ))}
+      </g>
+      <path d="M16.5 8.5c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5M16.5 12c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5M16.5 15.5c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5" />
+    </>
+  ),
   // The car's OBD-II port: a D-shaped socket with two rows of pins.
   obd: (
     <>
@@ -115,12 +127,15 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M10.5 18.5h3" />
     </>
   ),
-  // Steering wheel: rim, padded hub, three spokes and the top-centre marker.
+  // Steering wheel seen from the seat: rim, hub, and the two button pads on the
+  // side spokes where the audio and cruise switches sit.
   wheel: (
     <>
       <circle cx="12" cy="12" r="9" />
-      <rect x="9" y="9.8" width="6" height="4.4" rx="1.6" />
-      <path d="M3.4 13.6L9 12.6M20.6 13.6L15 12.6M12 14.2V21M12 3v2" />
+      <circle cx="12" cy="12" r="2.4" />
+      <rect x="3.3" y="10.4" width="5.6" height="3.4" rx="1.3" {...solid} />
+      <rect x="15.1" y="10.4" width="5.6" height="3.4" rx="1.3" {...solid} />
+      <path d="M12 14.4V21" />
     </>
   ),
   exit: (
@@ -129,15 +144,14 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M15 8l4 4-4 4M19 12H9.5" />
     </>
   ),
-  // Double-DIN head unit: the screen that goes in the dash, with its four mounting knobs.
+  // In-dash layout: a wide screen holding the big home-screen tiles.
   dash: (
     <>
-      <rect x="2.5" y="6" width="19" height="12" rx="2" />
-      <rect x="6.8" y="8.5" width="10.4" height="7" rx="1" />
-      <circle cx="4.65" cy="9.6" r=".9" {...solid} />
-      <circle cx="4.65" cy="14.4" r=".9" {...solid} />
-      <circle cx="19.35" cy="9.6" r=".9" {...solid} />
-      <circle cx="19.35" cy="14.4" r=".9" {...solid} />
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <rect x="5.4" y="7.4" width="5.9" height="4.1" rx="1" {...solid} />
+      <rect x="12.7" y="7.4" width="5.9" height="4.1" rx="1" {...solid} />
+      <rect x="5.4" y="12.5" width="5.9" height="4.1" rx="1" {...solid} />
+      <rect x="12.7" y="12.5" width="5.9" height="4.1" rx="1" {...solid} />
     </>
   ),
   bluetooth: <path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9" />,

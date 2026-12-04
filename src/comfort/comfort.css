@@ -34,3 +34,9 @@
 .cc .card h3 { font-size: 1rem; }
 .cc .row > input { min-width: 160px; }
 .cc select { width: auto; }
+
+.cc-fan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useId, type ReactElement } from "react";
 
 /**
  * The app's own icon set, drawn for this app on a 24×24 grid with 1.75px
@@ -43,8 +43,8 @@ const solid = { fill: "currentColor", stroke: "none" } as const;
 
 const speaker = <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z" />;
 
-/** Fan blade, rotated three times around the hub. */
-const blade = <path d="M10.9 10.3C9.3 8.6 9.2 5.4 11.4 4.2c2.4-1.3 5.1.5 4.5 3.1-.4 1.7-2 2.8-3.6 3.2" />;
+/** Swept, solid fan blade (the climate panel's fan symbol), rotated three times. */
+const blade = <path d="M12 12C9.9 10.1 9.4 6.6 11.4 4.3c1.7-1.1 4-.4 4.4 1.5.5 2.2-1.4 4.6-3.8 6.2z" />;
 
 const ICONS: Record<IconName, ReactElement> = {
   // Speedometer: the Live data screen.
@@ -71,14 +71,8 @@ const ICONS: Record<IconName, ReactElement> = {
       <circle cx="12" cy="17" r="1.1" {...solid} />
     </>
   ),
-  fan: (
-    <>
-      {blade}
-      <g transform="rotate(120 12 12)">{blade}</g>
-      <g transform="rotate(240 12 12)">{blade}</g>
-      <circle cx="12" cy="12" r="2" />
-    </>
-  ),
+  // Filled in by FanIcon below (it needs a mask for the hub ring).
+  fan: <></>,
   // The car's OBD-II port: a D-shaped socket with two rows of pins.
   obd: (
     <>
@@ -121,12 +115,12 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M10.5 18.5h3" />
     </>
   ),
-  // Steering wheel.
+  // Steering wheel: rim, padded hub, three spokes and the top-centre marker.
   wheel: (
     <>
       <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="2.4" />
-      <path d="M3.4 10.2c2.9-.9 5.6-.9 6.4.4M20.6 10.2c-2.9-.9-5.6-.9-6.4.4M12 14.4V21" />
+      <rect x="9" y="9.8" width="6" height="4.4" rx="1.6" />
+      <path d="M3.4 13.6L9 12.6M20.6 13.6L15 12.6M12 14.2V21M12 3v2" />
     </>
   ),
   exit: (
@@ -135,12 +129,15 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M15 8l4 4-4 4M19 12H9.5" />
     </>
   ),
-  // A landscape dash screen with the in-dash layout's side rail.
+  // Double-DIN head unit: the screen that goes in the dash, with its four mounting knobs.
   dash: (
     <>
-      <rect x="2.5" y="5" width="19" height="12" rx="2" />
-      <path d="M7 5v12M4.6 8.2h.2M4.6 11h.2M4.6 13.8h.2" />
-      <path d="M9 21h6M12 17v4" />
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <rect x="6.8" y="8.5" width="10.4" height="7" rx="1" />
+      <circle cx="4.65" cy="9.6" r=".9" {...solid} />
+      <circle cx="4.65" cy="14.4" r=".9" {...solid} />
+      <circle cx="19.35" cy="9.6" r=".9" {...solid} />
+      <circle cx="19.35" cy="14.4" r=".9" {...solid} />
     </>
   ),
   bluetooth: <path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9" />,
@@ -237,7 +234,26 @@ export function Icon({ name, size = 22, className }: { name: IconName; size?: nu
       aria-hidden
       focusable="false"
     >
-      {ICONS[name]}
+      {name === "fan" ? <FanShape /> : ICONS[name]}
     </svg>
+  );
+}
+
+/** Three solid blades with a ring cut out around the hub, and a hub dot. */
+function FanShape() {
+  const id = useId();
+  return (
+    <>
+      <mask id={id}>
+        <rect width="24" height="24" fill="#fff" />
+        <circle cx="12" cy="12" r="2.3" fill="#000" />
+      </mask>
+      <g mask={`url(#${id})`} {...solid}>
+        {blade}
+        <g transform="rotate(120 12 12)">{blade}</g>
+        <g transform="rotate(240 12 12)">{blade}</g>
+      </g>
+      <circle cx="12" cy="12" r="1.1" {...solid} />
+    </>
   );
 }

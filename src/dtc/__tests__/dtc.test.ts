@@ -37,6 +37,11 @@ describe('decodeDtcResponse', () => {
       { code: 'P0730', kind: 'stored', ecu: '7E9' },
     ]);
   });
+  it('keeps two ECUs apart with headers off (transmission 4300 + engine multi-frame)', () => {
+    const raw = '4300\n008\n0:43030300030201\n1:71AAAAAAAAAAAA';
+    expect(decodeDtcResponse(raw, 'stored').map((d) => d.code)).toEqual(['P0300', 'P0302', 'P0171']);
+    expect(decodeDtcResponse('430201710174\n4300', 'stored').map((d) => d.code)).toEqual(['P0171', 'P0174']);
+  });
   it('ignores an echoed command', () => {
     expect(decodeDtcResponse('07\r4701 0128', 'pending').map((d) => d.code)).toEqual(['P0128']);
   });

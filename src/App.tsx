@@ -22,6 +22,7 @@ function rememberHeadUnit(on: boolean) {
     /* storage blocked */
   }
 }
+import { TroubleCodesScreen } from "./dtc/TroubleCodesScreen";
 
 type Tab = "live" | "codes" | "adapter";
 
@@ -30,7 +31,7 @@ type Tab = "live" | "codes" | "adapter";
  * (src/dtc/) plug into the "Live" and "Trouble codes" tabs.
  */
 export function App() {
-  const { snapshot } = useObd();
+  const { snapshot, connection } = useObd();
   const [tab, setTab] = useState<Tab>("live");
   const connected = snapshot.state === "connected";
   const [headUnit, setHeadUnit] = useState(initialHeadUnit);
@@ -71,9 +72,7 @@ export function App() {
       <main>
         {tab === "live" && <LiveDashboard />}
         {tab === "codes" && (
-          <section className="card muted">
-            <p>The trouble code reader with plain-English explanations is being built separately and will appear here.</p>
-          </section>
+          <TroubleCodesScreen sendCommand={connection && connected ? connection.sendCommand : undefined} />
         )}
         {tab === "adapter" && <AdapterConsole />}
       </main>

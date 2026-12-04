@@ -37,43 +37,46 @@ export function parseFrames(raw: string, expectedMode: number): Frame[] {
   const err = lines.find((l) => ERROR_MARKERS.some((m) => l === m || (m.length > 1 && l.includes(m))));
   if (err) throw new ObdError(`Adapter error: ${err}`);
 
-  const responseId = (0x40 + expectedMode).toString(16).toUpperCase().padStart(2, '0');
-  const frames = new Map<string, number[]>();
-  const order: string[] = [];
-  const push = (ecu: string, bytes: number[]) => {
-    if (!frames.has(ecu)) { frames.set(ecu, []); order.push(ecu); }
-    frames.get(ecu)!.push(...bytes);
-  };
+  const responseId = 0x40 + expectedMode;
+  // Headers on: frames from the same ECU are joined by header.
+  // Headers off: each single-frame line is its own message, and "0:"/"1:" lines form one multi-frame message.
+  const out: Frame[] = [];
+  const byEcu = new Map<string, Frame>();
+  let multi: Frame | undefined;
+  const endMulti = () => { if (multi) out.push(multi); multi = undefined; };
 
   for (const line of lines) {
-    // Lone ISO-TP length line like "00A" (headers off): ignore, the data follows.
-    if (/^[0-9A-F]{3}$/.test(line)) continue;
     const compact = line.replace(/\s+/g, '');
-    // Multi-frame continuation, headers off: "0:4302017101" / "1:74..."
+    // ISO-TP length line like "00A" (headers off): starts a new multi-frame message.
+    if (/^[0-9A-F]{3}$/.test(compact)) { endMulti(); multi = { bytes: [] }; continue; }
     const mf = /^([0-9A-F]):([0-9A-F]+)$/.exec(compact);
-    if (mf) { push('', hexBytes(mf[2])); continue; }
-    if (!/^[0-9A-F]+$/.test(compact)) continue; // echo or junk ("03" echo is hex though, handled below)
+    if (mf) { (multi ??= { bytes: [] }).bytes.push(...hexBytes(mf[2])); continue; }
+    if (!/^[0-9A-F]+$/.test(compact)) continue;
+    endMulti();
 
-    let bytes = hexBytes(compact);
-    let ecu = '';
     // Headers on (11-bit CAN): "7E8 06 43 02 01 71 01 74" -> 3-nibble header then PCI byte.
     if (compact.length % 2 === 1 && /^7E[8-F]/.test(compact)) {
-      ecu = compact.slice(0, 3);
-      bytes = hexBytes(compact.slice(3));
+      const ecu = compact.slice(0, 3);
+      let bytes = hexBytes(compact.slice(3));
       const pci = bytes[0];
-      if (pci >> 4 === 0) bytes = bytes.slice(1, 1 + (pci & 0x0f));           // single frame
-      else if (pci >> 4 === 1) bytes = bytes.slice(2);                          // first frame
-      else if (pci >> 4 === 2) bytes = bytes.slice(1);                          // consecutive frame
+      if (pci >> 4 === 0) bytes = bytes.slice(1, 1 + (pci & 0x0f)); // single frame
+      else if (pci >> 4 === 1) bytes = bytes.slice(2);               // first frame
+      else if (pci >> 4 === 2) bytes = bytes.slice(1);               // consecutive frame
+      const f = byEcu.get(ecu);
+      if (f) f.bytes.push(...bytes);
+      else { const nf = { ecu, bytes }; byEcu.set(ecu, nf); out.push(nf); }
+      continue;
     }
-    // Skip echo of the request itself (e.g. "03" or "0200").
-    if (!ecu && frames.size === 0 && bytes[0] === expectedMode && bytes.length <= 3) continue;
-    push(ecu, bytes);
+    const bytes = hexBytes(compact);
+    // Skip an echo of the request itself (e.g. "03" or "020C00").
+    if (out.length === 0 && bytes[0] === expectedMode && bytes.length <= 3) continue;
+    out.push({ bytes });
   }
+  endMulti();
 
-  return order
-    .map((ecu) => ({ ecu: ecu || undefined, bytes: frames.get(ecu)! }))
+  return out
     .map((f) => {
-      const i = f.bytes.indexOf(parseInt(responseId, 16));
+      const i = f.bytes.indexOf(responseId);
       return { ...f, bytes: i >= 0 ? f.bytes.slice(i) : [] };
     })
     .filter((f) => f.bytes.length > 0);

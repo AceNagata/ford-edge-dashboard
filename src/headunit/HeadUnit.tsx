@@ -3,6 +3,7 @@ import "./headunit.css";
 import { useObd } from "../obd/ObdProvider";
 import { ConnectPanel } from "../components/ConnectPanel";
 import { LiveDashboard } from "../dashboard/Dashboard";
+import { ComfortControl } from "../comfort/ComfortControl";
 // three.js is big, so the 3D view loads separately.
 const CarScene = lazy(() => import("./CarScene").then((m) => ({ default: m.CarScene })));
 import { DOOR_NAMES, LOW_PSI, TIRE_NAMES, UNKNOWN_BODY, lowTires, openDoors, simulateBody, type BodyState } from "./body";
@@ -202,7 +203,7 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
           {screen === "home" && <Home values={values} connected={connected} body={body} player={player} go={go} />}
           {screen === "media" && <Media player={player} />}
           {screen === "phone" && <Phone />}
-          {screen === "climate" && <Climate values={values} connected={connected} simulated={!!sim} />}
+          {screen === "climate" && <Climate values={values} />}
           {screen === "car" && (
             <div className="hu-scroll">
               <ConnectPanel />
@@ -537,22 +538,11 @@ function PackageField({ label, value, onChange }: { label: string; value: string
 
 // ---------------------------------------------------------------- climate
 
-interface ClimatePreview {
-  tempF: number;
-  fan: number;
-  mode: "face" | "bi" | "floor" | "defrost";
-  ac: boolean;
-  recirc: boolean;
-}
-
-function Climate({ values, connected, simulated }: { values: Record<string, number>; connected: boolean; simulated: boolean }) {
+function Climate({ values }: { values: Record<string, number> }) {
   const outside = values["0146"];
   const coolant = values["0105"];
   // Heater output needs warm coolant. 50 °C is a rough guess for "blowing warm".
   const heaterReady = coolant != null ? coolant >= 50 : null;
-  const [p, setP] = useState<ClimatePreview>({ tempF: 72, fan: 3, mode: "face", ac: true, recirc: false });
-  const previewOn = connected && simulated;
-  const set = (patch: Partial<ClimatePreview>) => previewOn && setP((x) => ({ ...x, ...patch }));
 
   return (
     <div className="hu-scroll">
@@ -564,67 +554,7 @@ function Climate({ values, connected, simulated }: { values: Record<string, numb
         </div>
         <p className="hu-note">Heater ready is estimated from coolant temperature (guess: above 122°F / 50°C).</p>
       </section>
-
-      <section className="hu-tile hu-climate">
-        <div className="hu-row spread">
-          <h2>Climate controls</h2>
-          <span className="hu-badge">{previewOn ? "Simulator preview" : "Not connected to the car's climate"}</span>
-        </div>
-        <p className="hu-warn">
-          Use the climate knobs on the dash. These controls don't change anything in the car. Controlling the climate from the screen would need a separate interface on Ford's comfort network
-          (MS-CAN) and decoding the climate panel's messages, which isn't built.
-          {previewOn ? " With the simulator on, you can try the layout here." : ""}
-        </p>
-        <div className={previewOn ? "hu-climate-grid" : "hu-climate-grid off"} aria-disabled={!previewOn}>
-          <div className="hu-ctrl">
-            <span className="hu-label">Temperature</span>
-            <div className="hu-row center">
-              <button className="hu-btn" disabled={!previewOn} onClick={() => set({ tempF: Math.max(60, p.tempF - 1) })} aria-label="Cooler">
-                −
-              </button>
-              <span className="hu-big sm">{p.tempF}°</span>
-              <button className="hu-btn" disabled={!previewOn} onClick={() => set({ tempF: Math.min(85, p.tempF + 1) })} aria-label="Warmer">
-                +
-              </button>
-            </div>
-          </div>
-          <div className="hu-ctrl">
-            <span className="hu-label">Fan</span>
-            <div className="hu-row center">
-              <button className="hu-btn" disabled={!previewOn} onClick={() => set({ fan: Math.max(0, p.fan - 1) })} aria-label="Fan down">
-                −
-              </button>
-              <span className="hu-big sm">{p.fan === 0 ? "Off" : p.fan}</span>
-              <button className="hu-btn" disabled={!previewOn} onClick={() => set({ fan: Math.min(7, p.fan + 1) })} aria-label="Fan up">
-                +
-              </button>
-            </div>
-          </div>
-          <div className="hu-ctrl wide">
-            <span className="hu-label">Airflow</span>
-            <div className="hu-row">
-              {(
-                [
-                  ["face", "Face"],
-                  ["bi", "Face + feet"],
-                  ["floor", "Feet"],
-                  ["defrost", "Defrost"],
-                ] as [ClimatePreview["mode"], string][]
-              ).map(([m, label]) => (
-                <button key={m} className={p.mode === m ? "hu-btn on" : "hu-btn"} disabled={!previewOn} onClick={() => set({ mode: m })}>
-                  {label}
-                </button>
-              ))}
-              <button className={p.ac ? "hu-btn on" : "hu-btn"} disabled={!previewOn} onClick={() => set({ ac: !p.ac })}>
-                A/C
-              </button>
-              <button className={p.recirc ? "hu-btn on" : "hu-btn"} disabled={!previewOn} onClick={() => set({ recirc: !p.recirc })}>
-                Recirculate
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ComfortControl />
     </div>
   );
 }

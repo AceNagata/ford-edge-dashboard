@@ -74,14 +74,14 @@
   border: 1px dashed var(--text-secondary); color: var(--text-secondary); border-radius: 4px; cursor: help;
 }
 
-.findings { margin-bottom: 12px; }
+.dash .findings { margin-bottom: 12px; }
 .findings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .findings li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 13px; line-height: 1.4; }
-.findings .status { font-size: 12px; font-weight: 600; text-transform: capitalize; padding: 2px 6px; border-radius: 6px; align-self: start; text-align: center; }
-.findings .status.good { color: var(--good); }
-.findings .status.info { color: var(--info); }
-.findings .status.warning { background: var(--warning); color: #0b0b0b; }
-.findings .status.critical { background: var(--critical); color: #fff; }
+.findings .dash-status { font-size: 12px; font-weight: 600; text-transform: capitalize; padding: 2px 6px; border-radius: 6px; align-self: start; text-align: center; }
+.findings .dash-status.good { color: var(--good); }
+.findings .dash-status.info { color: var(--info); }
+.findings .dash-status.warning { background: var(--warning); color: #0b0b0b; }
+.findings .dash-status.critical { background: var(--critical); color: #fff; }
 
 .gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .gauge { margin: 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 8px 8px 10px; text-align: center; }
@@ -119,5 +119,5 @@
   .gauge { padding: 4px 4px 8px; }
   .gauge figcaption { font-size: 11px; }
   .findings li { grid-template-columns: 1fr; gap: 2px; }
-  .findings .status { justify-self: start; }
+  .findings .dash-status { justify-self: start; }
 }

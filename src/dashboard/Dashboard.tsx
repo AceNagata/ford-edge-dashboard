@@ -143,7 +143,7 @@ function Findings({ items }: { items: Finding[] }) {
       <ul>
         {[...items].sort((a, b) => order[a.level] - order[b.level]).map((f) => (
           <li key={f.id} className={f.level}>
-            <span className={`status ${f.level}`}>{icon[f.level]} {f.level === 'good' ? 'OK' : f.level}</span>
+            <span className={`dash-status ${f.level}`}>{icon[f.level]} {f.level === 'good' ? 'OK' : f.level}</span>
             <div><strong>{f.title}</strong> {f.guess && <span className="guess" title="Rule of thumb, not a Ford spec">guess</span>}<br /><span className="muted">{f.detail}</span></div>
           </li>
         ))}

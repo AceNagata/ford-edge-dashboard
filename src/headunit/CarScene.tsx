@@ -92,6 +92,9 @@ export function CarScene({
     const dpr = window.devicePixelRatio || 1;
     renderer.setPixelRatio(quality === "saver" ? 1 : Math.min(dpr, quality === "high" ? 2 : 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const shadows = quality === "high";
+    renderer.shadowMap.enabled = shadows;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -100,7 +103,15 @@ export function CarScene({
     scene.environment = envTex;
     const hemi = new THREE.HemisphereLight(0xdfe8ff, 0x1a1f26, 0.6);
     const sun = new THREE.DirectionalLight(0xffffff, 1.4);
-    sun.position.set(4, 8, -3);
+    sun.position.set(3, 9, -4);
+    if (shadows) {
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = sun.shadow.camera.bottom = -4;
+      sun.shadow.camera.right = sun.shadow.camera.top = 4;
+      sun.shadow.radius = 4;
+      sun.shadow.bias = -0.0005;
+    }
     scene.add(hemi, sun);
 
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -143,7 +154,7 @@ export function CarScene({
       sun.intensity = s.theme === "night" ? 0.7 : 1.4;
       controls.autoRotate = s.autoRotate;
       car?.setPaint(s.paint);
-      car?.setLamps(c.lamps);
+      car?.setLamps(c.lamps, s.theme === "night" ? 0.9 : 0.35);
     }
     api.current = {
       setView: (v) => {
@@ -155,7 +166,8 @@ export function CarScene({
     loadModel()
       .then((template) => {
         if (disposed) return;
-        car = rigCar(template.clone(true));
+        car = rigCar(template.clone(true), { physical: quality !== "saver", shadows });
+        road.setReceiveShadow(shadows);
         scene.add(car.root);
         apply();
         setStatus("ready");
@@ -185,12 +197,20 @@ export function CarScene({
     let last = performance.now();
     let lastDraw = 0;
     let distance = 0;
+    let smoothV = 0;
+    let braking = 0;
     let raf = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      distance += (Math.max(0, live.current.speed) / 3.6) * dt; // m
+      const v = Math.max(0, live.current.speed) / 3.6; // m/s
+      distance += v * dt;
+      // Brake lights: on while the car slows faster than ~1.5 m/s² (speed arrives in steps, so smooth it).
+      const prev = smoothV;
+      smoothV += (v - smoothV) * Math.min(1, dt * 3);
+      const decel = dt > 0 ? (prev - smoothV) / dt : 0;
+      braking = decel > 1.5 || (v < 0.3 && live.current.speed > 0) ? 0.4 : Math.max(0, braking - dt);
       if (now - lastDraw < minFrame) return;
       lastDraw = now;
       if (goal) {
@@ -198,7 +218,7 @@ export function CarScene({
         if (cam.position.distanceTo(goal) < 0.01) goal = null;
       }
       controls.update(dt);
-      car?.update(live.current.body, distance, now / 1000);
+      car?.update(live.current.body, distance, now / 1000, braking > 0);
       road.update(distance);
       renderer.render(scene, cam);
     };
@@ -244,19 +264,31 @@ export function CarScene({
 type Mat = THREE.MeshStandardMaterial;
 
 /** Finds the moving parts in the loaded model and gives this copy its own materials. */
-function rigCar(root: THREE.Object3D) {
+function rigCar(root: THREE.Object3D, opts: { physical: boolean; shadows: boolean }) {
   const owned: Mat[] = [];
   const paints: Mat[] = [];
   const lamps: Mat[] = [];
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
-    const mat = (m.material as Mat).clone();
+    const src = m.material as Mat;
+    let mat: Mat;
+    if (opts.physical && (src.name === "paint" || src.name === "glass")) {
+      // Clear-coated paint and glass catch reflections the way the real car does.
+      const phys = new THREE.MeshPhysicalMaterial();
+      THREE.MeshStandardMaterial.prototype.copy.call(phys, src);
+      phys.clearcoat = 1;
+      phys.clearcoatRoughness = src.name === "paint" ? 0.06 : 0.02;
+      if (src.name === "paint") phys.envMapIntensity = 1.2;
+      mat = phys;
+    } else mat = src.clone();
     mat.side = THREE.DoubleSide; // the source model's faces aren't consistently wound
     m.material = mat;
+    m.castShadow = opts.shadows;
     owned.push(mat);
     if (mat.name === "paint") paints.push(mat);
     if (mat.name === "lamp") lamps.push(mat);
+    if (mat.name === "reverse") mat.emissiveIntensity = 0; // no gear data yet
   });
   const matsIn = (o: THREE.Object3D | undefined, name: string) => {
     const out: Mat[] = [];
@@ -277,10 +309,18 @@ function rigCar(root: THREE.Object3D) {
     if (o) doors[d] = o;
   }
   const blinkers = {
-    left: [...matsIn(root.getObjectByName("blinker_fl"), "blinker"), ...matsIn(root.getObjectByName("blinker_rl"), "blinker")],
-    right: [...matsIn(root.getObjectByName("blinker_fr"), "blinker"), ...matsIn(root.getObjectByName("blinker_rr"), "blinker")],
+    left: matsIn(root.getObjectByName("blinker_fl"), "blinker"),
+    right: matsIn(root.getObjectByName("blinker_fr"), "blinker"),
   };
   for (const m of [...blinkers.left, ...blinkers.right]) m.emissiveIntensity = 0;
+  // North American Edges flash the red tail lamp as the rear signal.
+  const tails = { left: matsIn(root.getObjectByName("tail_l"), "taillamp"), right: matsIn(root.getObjectByName("tail_r"), "taillamp") };
+  const chmsl: Mat[] = [];
+  root.traverse((x) => {
+    const m = x as THREE.Mesh;
+    if (m.isMesh && (m.material as Mat).name === "chmsl") chmsl.push(m.material as Mat);
+  });
+  let tailBase = 0.35;
 
   const tires = {} as Record<Corner, Mat[]>;
   const rings = {} as Record<Corner, THREE.Mesh>;
@@ -309,10 +349,11 @@ function rigCar(root: THREE.Object3D) {
     setPaint(hex: string) {
       for (const m of paints) m.color.set(hex);
     },
-    setLamps(strength: number) {
+    setLamps(strength: number, tail: number) {
       for (const m of lamps) m.emissiveIntensity = strength;
+      tailBase = tail;
     },
-    update(b: BodyState, distance: number, t: number) {
+    update(b: BodyState, distance: number, t: number, braking: boolean) {
       const rot = -distance / radius;
       for (const w of wheels) w.rotation.z = rot;
 
@@ -327,6 +368,10 @@ function rigCar(root: THREE.Object3D) {
 
       for (const m of blinkers.left) m.emissiveIntensity = b.blinker.left ? 2.5 : 0;
       for (const m of blinkers.right) m.emissiveIntensity = b.blinker.right ? 2.5 : 0;
+      const tail = (on: boolean) => (on ? 2.2 : braking ? 1.6 : tailBase);
+      for (const m of tails.left) m.emissiveIntensity = tail(b.blinker.left);
+      for (const m of tails.right) m.emissiveIntensity = tail(b.blinker.right);
+      for (const m of chmsl) m.emissiveIntensity = braking ? 2 : 0;
 
       const pulse = 0.5 + 0.5 * Math.sin(t * 5);
       for (const c of CORNERS) {
@@ -347,16 +392,32 @@ function rigCar(root: THREE.Object3D) {
 
 // ---------------------------------------------------------------- road
 
+/** A soft contact shadow under the body plus darker patches under each tire. Drawn once. */
 function buildShadow() {
+  const W = 5.6;
+  const D = 2.8;
   const c = document.createElement("canvas");
-  c.width = c.height = 128;
+  c.width = 448;
+  c.height = 224;
   const g = c.getContext("2d")!;
-  const grad = g.createRadialGradient(64, 64, 8, 64, 64, 64);
-  grad.addColorStop(0, "rgba(0,0,0,0.7)");
-  grad.addColorStop(1, "rgba(0,0,0,0)");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 128, 128);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  const px = c.width / W;
+  const toX = (x: number) => c.width / 2 + x * px;
+  const toY = (z: number) => c.height / 2 + z * px;
+  g.filter = "blur(14px)";
+  g.fillStyle = "rgba(0,0,0,0.55)";
+  g.beginPath();
+  g.roundRect(toX(-2.3), toY(-0.9), 4.6 * px, 1.8 * px, 0.4 * px);
+  g.fill();
+  g.filter = "blur(6px)";
+  g.fillStyle = "rgba(0,0,0,0.75)";
+  for (const x of [1.45, -1.44]) for (const z of [-0.82, 0.82]) {
+    g.beginPath();
+    g.ellipse(toX(x), toY(z), 0.42 * px, 0.16 * px, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.006;
   return m;
@@ -390,6 +451,9 @@ function buildRoad() {
   root.add(dashes);
   return {
     root,
+    setReceiveShadow(on: boolean) {
+      asphalt.receiveShadow = on;
+    },
     setColors(asphaltC: number, edge: number, dash: number) {
       asphaltMat.color.set(asphaltC);
       edgeMat.color.set(edge);

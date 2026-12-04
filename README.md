@@ -87,8 +87,13 @@ node scripts/build-car-model.mjs path/to/26993_Ford_Edge_2008.obj   # writes pub
 
 The OBJ's parts are only numbered, so the script's part map (wheels, doors,
 liftgate, blinker lenses, materials) was worked out from each part's position.
-Guesses: hinge positions, and which lens is the turn signal (front: outer corner
-of the headlamp; rear: lower strip of the tail lamp). The model has no interior.
+Matched to photos of real 2009 Edge SELs: body-colour handles and mirrors, black
+lower cladding, chrome three-bar grille and twin exhaust tips, gunmetal 18"
+wheels, dark tinted glass over a dark cabin (the model has no interior), amber
+front signals in the outer corner of the headlamps, and red rear signals in the
+tail lamps (North American spec). Brake lights come on when the speed drops
+fast. Guesses: hinge positions and which piece of each lamp is the signal.
+"Sharp" quality adds real-time shadows; "Battery saver" drops the clear-coat paint.
 
 **Customize** (in-dash: Style; phone: Customize tab) saves to this browser:
 light / dark / night / auto mode, accent colour, paint colour, camera view,

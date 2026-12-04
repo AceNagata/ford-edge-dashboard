@@ -115,16 +115,12 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M10.5 18.5h3" />
     </>
   ),
-  // The 2009 Edge's wheel: shield-shaped airbag hub with the Ford oval, the two
-  // upright button columns (audio left, speed control right) and the split lower spokes.
+  // Steering wheel: rim, round hub, two side spokes and a lower spoke.
   wheel: (
     <>
       <circle cx="12" cy="12" r="9" />
-      <path d="M9.6 8.4h4.8a1.8 1.8 0 0 1 1.8 1.8v2.4c0 1.6-1.9 2.8-4.2 2.8s-4.2-1.2-4.2-2.8v-2.4a1.8 1.8 0 0 1 1.8-1.8z" />
-      <ellipse cx="12" cy="11.4" rx="1.3" ry=".75" {...solid} />
-      <rect x="4.6" y="8.6" width="2.4" height="6" rx=".9" {...solid} />
-      <rect x="17" y="8.6" width="2.4" height="6" rx=".9" {...solid} />
-      <path d="M3.1 11.6h1.5M19.4 11.6h1.5M10.6 15.4l-1 5.4M13.4 15.4l1 5.4" />
+      <circle cx="12" cy="12" r="2.4" />
+      <path d="M3.4 10.2c2.9-.9 5.6-.9 6.4.4M20.6 10.2c-2.9-.9-5.6-.9-6.4.4M12 14.4V21" />
     </>
   ),
   exit: (

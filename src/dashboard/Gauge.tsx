@@ -1,5 +1,6 @@
 import type { Display } from './pids';
 import { decimals } from './pids';
+import { Icon } from '../components/Icon';
 
 export interface Zone { from: number; to: number; level: 'warning' | 'critical' }
 
@@ -43,7 +44,7 @@ export function Gauge({ label, display, zones = [], help, guessNote }: Props) {
       </svg>
       <figcaption>
         {label}
-        {zoneLevel && <span className={`badge ${zoneLevel}`}>{zoneLevel === 'critical' ? '⚠ High' : '! Check'}</span>}
+        {zoneLevel && <span className={`badge ${zoneLevel}`}>{zoneLevel === 'critical' ? <><Icon name="alert" size={11} /> High</> : 'Check'}</span>}
         {guessNote && <span className="guess" title={guessNote}>guess</span>}
       </figcaption>
     </figure>

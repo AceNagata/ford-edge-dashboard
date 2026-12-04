@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./comfort.css";
+import { Icon } from "../components/Icon";
 import { useObd } from "../obd/ObdProvider";
 import { describeError } from "../obd/connection";
 import { dataHex, idHex, toCandump } from "./frames";
@@ -231,7 +232,7 @@ export function ComfortControl() {
                           {!a.confirmed && <small> (untested)</small>}
                         </button>
                         <button className="small" aria-label={`Delete ${a.label}`} onClick={() => updateActions((l) => l.filter((x) => x.id !== a.id))}>
-                          ✕
+                          <Icon name="close" size={18} />
                         </button>
                       </span>
                     ))}

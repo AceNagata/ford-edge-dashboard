@@ -33,12 +33,12 @@ type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car" | "codes"
 const SCREENS: { id: Screen; label: string; icon: IconName }[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "car", label: "Car", icon: "gauge" },
-  { id: "codes", label: "Codes", icon: "alert" },
+  { id: "codes", label: "Codes", icon: "engine" },
   { id: "climate", label: "Climate", icon: "fan" },
   { id: "media", label: "Media", icon: "music" },
   { id: "phone", label: "Phone", icon: "phone" },
   { id: "wheel", label: "Wheel", icon: "wheel" },
-  { id: "style", label: "Style", icon: "brush" },
+  { id: "style", label: "Style", icon: "palette" },
 ];
 const SCREEN_IDS = SCREENS.map((s) => s.id);
 
@@ -258,7 +258,11 @@ function TopBar({ values, simulated, player, onStatus }: { values: Record<string
     <header className="hu-top">
       <span className="hu-clock">{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
       {outside != null && <span className="hu-chip">Outside {Math.round(tempIn(outside, settings.units))}{tempUnit(settings.units)}</span>}
-      {t && player.state.playing && <span className="hu-chip hu-ellipsis">♫ {trackTitle(t.name)}</span>}
+      {t && player.state.playing && (
+        <span className="hu-chip hu-ellipsis">
+          <Icon name="music" size={16} /> {trackTitle(t.name)}
+        </span>
+      )}
       <span className="hu-spacer" />
       <button className={`chip hu-status tone-${status.tone}`} onClick={onStatus} title="Connection">
         <span className={`status-dot tone-${status.tone}`} aria-hidden />
@@ -304,11 +308,11 @@ function Home({
           {body && <div className="hu-scene-note">Doors, signals and tires are simulated. Low tire means under {LOW_PSI} psi (guess).</div>}
         </div>
         <div className="hu-signals" aria-label="Turn signals">
-          <span className={b.blinker.left ? "hu-arrow on" : "hu-arrow"} aria-label={b.blinker.left ? "Left signal on" : "Left signal off"}>
-            ◀
+          <span className={b.blinker.left ? "hu-arrow on" : "hu-arrow"} role="img" aria-label={b.blinker.left ? "Left signal on" : "Left signal off"}>
+            <Icon name="signalLeft" size={34} />
           </span>
-          <span className={b.blinker.right ? "hu-arrow on" : "hu-arrow"} aria-label={b.blinker.right ? "Right signal on" : "Right signal off"}>
-            ▶
+          <span className={b.blinker.right ? "hu-arrow on" : "hu-arrow"} role="img" aria-label={b.blinker.right ? "Right signal on" : "Right signal off"}>
+            <Icon name="signalRight" size={34} />
           </span>
         </div>
         <div className="hu-alerts">
@@ -336,13 +340,13 @@ function Home({
         <div className="hu-title hu-ellipsis">{t ? trackTitle(t.name) : "No music loaded"}</div>
         <div className="hu-row" onClick={(e) => e.stopPropagation()}>
           <button className="hu-btn" onClick={() => player.skip(-1)} aria-label="Previous">
-            ⏮
+            <Icon name="prev" />
           </button>
           <button className="hu-btn primary" onClick={player.playPause} aria-label={player.state.playing ? "Pause" : "Play"}>
-            {player.state.playing ? "⏸" : "▶"}
+            <Icon name={player.state.playing ? "pause" : "play"} size={26} />
           </button>
           <button className="hu-btn" onClick={() => player.skip(1)} aria-label="Next">
-            ⏭
+            <Icon name="next" />
           </button>
         </div>
       </section>
@@ -357,7 +361,7 @@ function Home({
           Climate
         </button>
         <button className="hu-tile hu-launch" onClick={() => go("codes")}>
-          <Icon name="alert" size={28} className="hu-icon-lg" />
+          <Icon name="engine" size={28} className="hu-icon-lg" />
           Codes
         </button>
       </div>
@@ -415,18 +419,18 @@ function Media({ player }: { player: MediaPlayer }) {
         </div>
         <div className="hu-row center">
           <button className="hu-btn" onClick={() => player.skip(-1)} disabled={!t} aria-label="Previous">
-            ⏮
+            <Icon name="prev" size={26} />
           </button>
           <button className="hu-btn primary big" onClick={player.playPause} disabled={!t} aria-label={state.playing ? "Pause" : "Play"}>
-            {state.playing ? "⏸" : "▶"}
+            <Icon name={state.playing ? "pause" : "play"} size={34} />
           </button>
           <button className="hu-btn" onClick={() => player.skip(1)} disabled={!t} aria-label="Next">
-            ⏭
+            <Icon name="next" size={26} />
           </button>
         </div>
         <div className="hu-row">
           <button className="hu-btn" onClick={player.toggleMute} aria-label={state.muted ? "Unmute" : "Mute"}>
-            {state.muted ? "🔇" : "🔊"}
+            <Icon name={state.muted ? "mute" : "volUp"} size={26} />
           </button>
           <input
             className="hu-vol"
@@ -447,7 +451,7 @@ function Media({ player }: { player: MediaPlayer }) {
         <div className="hu-row spread">
           <div className="hu-label">Songs ({state.tracks.length})</div>
           <button className="hu-btn small" onClick={() => fileRef.current?.click()}>
-            + Add music
+            <Icon name="plus" size={18} /> Add music
           </button>
           <input
             ref={fileRef}
@@ -538,11 +542,11 @@ function Phone() {
         </label>
         {!isValidPackage(pkg) && <p className="hu-warn">That doesn't look like a package name, e.g. com.zjinnova.zlink.</p>}
         <p className="hu-note">
-          Common ones: ZLink (com.zjinnova.zlink), the Android Auto app itself (com.google.android.projection.gearhead). Find the right one under the head unit's Settings → Apps.
+          Common ones: ZLink (com.zjinnova.zlink), the Android Auto app itself (com.google.android.projection.gearhead). Find the right one in the head unit's Settings, under Apps.
         </p>
         <PackageField label="Bluetooth phone app (guess)" value={btPhone} onChange={(v) => { setBtPhone(v); save("btPhonePkg", v.trim()); }} />
         <PackageField label="Bluetooth music app (guess)" value={btMusic} onChange={(v) => { setBtMusic(v); save("btMusicPkg", v.trim()); }} />
-        <p className="hu-note">Many Android head units use com.syu.bt for both. If a button opens the wrong thing, look up the app's name under the unit's Settings → Apps.</p>
+        <p className="hu-note">Many Android head units use com.syu.bt for both. If a button opens the wrong thing, look up the app's name in the unit's Settings, under Apps.</p>
       </section>
     </div>
   );
@@ -616,6 +620,7 @@ function Wheel({ lastPress, onPress }: { lastPress: { action: WheelAction; via: 
         <div className="hu-wheel-grid">
           {WHEEL_ACTIONS.map((w) => (
             <button key={w.action} className={flash === w.action ? "hu-wheel on" : "hu-wheel"} onClick={() => onPress(w.action)}>
+              <Icon name={WHEEL_ICON[w.action]} size={30} className="hu-wheel-icon" />
               <span className="hu-wheel-btn">{w.wheel}</span>
               <span>{w.label}</span>
             </button>
@@ -657,6 +662,17 @@ function Wheel({ lastPress, onPress }: { lastPress: { action: WheelAction; via: 
     </div>
   );
 }
+
+const WHEEL_ICON: Record<WheelAction, IconName> = {
+  volUp: "volUp",
+  volDown: "volDown",
+  mute: "mute",
+  next: "next",
+  prev: "prev",
+  playPause: "play",
+  source: "source",
+  voice: "mic",
+};
 
 const ANDROID_KEY: Record<WheelAction, ReactNode> = {
   volUp: "Volume +",

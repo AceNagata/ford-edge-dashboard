@@ -93,3 +93,5 @@
   .findings li { grid-template-columns: 1fr; gap: 2px; }
   .findings .dash-status { justify-self: start; }
 }
+
+.dash .badge .icon { display: inline-block; vertical-align: -1px; }

@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import "./headunit.css";
 import { useObd } from "../obd/ObdProvider";
 import { ConnectPanel } from "../components/ConnectPanel";
 import { LiveDashboard } from "../dashboard/Dashboard";
+// three.js is big, so the 3D view loads separately.
+const CarScene = lazy(() => import("./CarScene").then((m) => ({ default: m.CarScene })));
+import { DOOR_NAMES, LOW_PSI, TIRE_NAMES, UNKNOWN_BODY, lowTires, openDoors, simulateBody, type BodyState } from "./body";
 import { useMediaPlayer, trackTitle, type MediaPlayer } from "./media";
 import { actionForKey, isTypingTarget, MEDIA_SESSION_MAP, TEST_KEYS, WHEEL_ACTIONS, type WheelAction } from "./wheel";
 import {
@@ -71,6 +74,23 @@ function useLiveValues(active: boolean): Record<string, number> {
   return values;
 }
 
+/** Doors, blinkers and tires. Only the simulator provides these for now (see body.ts). */
+function useBody(simulated: boolean): BodyState | null {
+  const [b, setB] = useState<BodyState | null>(null);
+  useEffect(() => {
+    if (!simulated) {
+      setB(null);
+      return;
+    }
+    const start = Date.now();
+    const tick = () => setB(simulateBody((Date.now() - start) / 1000));
+    tick();
+    const id = setInterval(tick, 100);
+    return () => clearInterval(id);
+  }, [simulated]);
+  return b;
+}
+
 export interface HeadUnitProps {
   onExit: () => void;
 }
@@ -85,6 +105,7 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
   const player = useMediaPlayer();
   const [lastPress, setLastPress] = useState<{ action: WheelAction; via: string; t: number } | null>(null);
   const values = useLiveValues(screen !== "car");
+  const body = useBody(!!sim && snapshot.state === "connected" && screen === "home");
   const screenRef = useRef(screen);
   screenRef.current = screen;
 
@@ -178,7 +199,7 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
       <div className="hu-body">
         <TopBar values={values} connected={connected} simulated={!!sim} player={player} />
         <main className="hu-main">
-          {screen === "home" && <Home values={values} connected={connected} player={player} go={go} />}
+          {screen === "home" && <Home values={values} connected={connected} body={body} player={player} go={go} />}
           {screen === "media" && <Media player={player} />}
           {screen === "phone" && <Phone />}
           {screen === "climate" && <Climate values={values} connected={connected} simulated={!!sim} />}
@@ -229,22 +250,61 @@ function TopBar({ values, connected, simulated, player }: { values: Record<strin
 
 // ---------------------------------------------------------------- home
 
-function Home({ values, connected, player, go }: { values: Record<string, number>; connected: boolean; player: MediaPlayer; go: (s: Screen) => void }) {
+function Home({
+  values,
+  connected,
+  body,
+  player,
+  go,
+}: {
+  values: Record<string, number>;
+  connected: boolean;
+  body: BodyState | null;
+  player: MediaPlayer;
+  go: (s: Screen) => void;
+}) {
   const speed = values["010D"];
   const fmt = (v: number | undefined, f: (x: number) => string) => (v == null ? "—" : f(v));
   const t = player.state.tracks[player.state.index];
+  const b = body ?? UNKNOWN_BODY;
+  const alerts: { text: string; tone: "bad" | "warn" | "info" }[] = [
+    ...lowTires(b).map((c) => ({ text: `Low tire: ${TIRE_NAMES[c]} ${b.tirePsi[c]} psi`, tone: "bad" as const })),
+    ...openDoors(b).map((d) => ({ text: `${DOOR_NAMES[d]} open`, tone: "warn" as const })),
+  ];
   return (
     <div className="hu-home">
-      <section className="hu-tile hu-speed" onClick={() => go("car")} role="button" tabIndex={0}>
-        <div className="hu-big">{fmt(speed, (v) => String(Math.round(kmhToMph(v))))}</div>
-        <div className="hu-label">mph</div>
-        <div className="hu-stats">
+      <section className="hu-tile hu-speed">
+        <Suspense fallback={null}>
+          <CarScene speed={speed ?? 0} body={b} />
+        </Suspense>
+        <div className="hu-speed-overlay">
+          <div className="hu-big">{fmt(speed, (v) => String(Math.round(kmhToMph(v))))}</div>
+          <div className="hu-label">mph</div>
+          {connected && !body && <div className="hu-scene-note">Doors, signals and tires aren't readable from the car yet</div>}
+          {body && <div className="hu-scene-note">Doors, signals and tires are simulated. Low tire means under {LOW_PSI} psi (guess).</div>}
+        </div>
+        <div className="hu-signals" aria-label="Turn signals">
+          <span className={b.blinker.left ? "hu-arrow on" : "hu-arrow"} aria-label={b.blinker.left ? "Left signal on" : "Left signal off"}>
+            ◀
+          </span>
+          <span className={b.blinker.right ? "hu-arrow on" : "hu-arrow"} aria-label={b.blinker.right ? "Right signal on" : "Right signal off"}>
+            ▶
+          </span>
+        </div>
+        <div className="hu-alerts">
+          {alerts.map((a) => (
+            <span key={a.text} className={`hu-alert ${a.tone}`}>
+              {a.text}
+            </span>
+          ))}
+        </div>
+        <div className="hu-stats" onClick={() => go("car")} role="button" tabIndex={0}>
           <Stat label="RPM" value={fmt(values["010C"], (v) => Math.round(v).toLocaleString())} />
           <Stat label="Coolant" value={fmt(values["0105"], (v) => `${Math.round(cToF(v))}°F`)} />
           <Stat label="Fuel" value={fmt(values["012F"], (v) => `${Math.round(v)}%`)} />
           <Stat label="Battery" value={fmt(values["0142"], (v) => `${v.toFixed(1)} V`)} />
         </div>
-        {!connected && <p className="hu-hint">Open Car to connect the adapter or start the simulator.</p>}
+        {!connected && <p className="hu-hint hu-hint-float">Open Car to connect the adapter or start the simulator.</p>}
       </section>
 
       <section className="hu-tile hu-now" onClick={() => go("media")} role="button" tabIndex={0}>

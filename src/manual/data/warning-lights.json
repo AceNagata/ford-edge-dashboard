@@ -1,0 +1,431 @@
+{
+  "lights": [
+    {
+      "id": "service_engine_soon",
+      "name": "Service engine soon (check engine / MIL)",
+      "color": "amber",
+      "severity": "high",
+      "meaning": "Solid after the engine starts: the OBD-II system has found a fault and stored a trouble code. Blinking: the engine is misfiring, which can damage the catalytic converter.",
+      "action": "Solid: get it checked soon and read the codes. Blinking: drive gently (no hard acceleration or braking) and get to a dealer as soon as possible; severe misfire can overheat the exhaust and start a fire.",
+      "bulb_check": "Comes on with ignition ON and normally goes out once the engine cranks. If it blinks 8 times after 15 seconds with the key ON (engine off), the car is not ready for emissions (I/M) testing.",
+      "obd": "Relates to stored DTCs (mode 03) and monitor readiness (mode 01 PID 01).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 12
+        },
+        {
+          "doc": "owner-guide",
+          "page": 13
+        },
+        {
+          "doc": "owner-guide",
+          "page": 304
+        },
+        {
+          "doc": "owner-guide",
+          "page": 305
+        }
+      ]
+    },
+    {
+      "id": "powertrain_malfunction",
+      "name": "Powertrain malfunction / reduced power (wrench)",
+      "color": "amber",
+      "severity": "high",
+      "meaning": "A powertrain or AWD fault has been detected. The engine may run in reduced power.",
+      "action": "Contact a dealer as soon as possible.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "check_fuel_cap",
+      "name": "Check fuel cap",
+      "color": "amber",
+      "severity": "low",
+      "meaning": "The fuel cap may not be installed properly. It can come on several drives after refuelling.",
+      "action": "Pull over safely, remove the cap, line it up and turn clockwise until it clicks. The light can take several drive cycles to go out. Leaving it can turn on the service engine soon light (evap leak codes).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 13
+        },
+        {
+          "doc": "owner-guide",
+          "page": 297
+        }
+      ]
+    },
+    {
+      "id": "brake_system",
+      "name": "Brake system (BRAKE / (!))",
+      "color": "red",
+      "severity": "critical",
+      "meaning": "On with the parking brake applied is normal. On after releasing the parking brake means low brake fluid or a brake system fault.",
+      "action": "Driving with it on is dangerous: braking may be much weaker. Contact a dealer immediately. If it does not light during the bulb check, also have it checked.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 13
+        },
+        {
+          "doc": "owner-guide",
+          "page": 222
+        }
+      ]
+    },
+    {
+      "id": "abs",
+      "name": "Anti-lock brake system (ABS)",
+      "color": "amber",
+      "severity": "medium",
+      "meaning": "Stays on or keeps flashing: an ABS fault has been detected and ABS may be disabled.",
+      "action": "Normal braking still works unless the red BRAKE light is also on. Get it serviced soon.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        },
+        {
+          "doc": "owner-guide",
+          "page": 222
+        }
+      ]
+    },
+    {
+      "id": "airbag",
+      "name": "Airbag readiness",
+      "color": "red",
+      "severity": "high",
+      "meaning": "Fails to come on at key ON, flashes, or stays on: a fault in the airbag/restraint system. A chime sounds if the indicator light itself has failed.",
+      "action": "Contact a dealer as soon as possible; airbags may not deploy.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "safety_belt",
+      "name": "Safety belt",
+      "color": "red",
+      "severity": "info",
+      "meaning": "Reminder to fasten belts; Belt-Minder chime also sounds.",
+      "action": "Fasten belts.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "charging_system",
+      "name": "Charging system (battery)",
+      "color": "red",
+      "severity": "high",
+      "meaning": "The battery is not charging properly. If it stays on with the engine running there may be a charging system (alternator/electrical) fault.",
+      "action": "Contact a dealer as soon as possible. Check live battery voltage: about 13.5 to 14.8 V with the engine running is typical (supplementary, not from the manual).",
+      "obd": "Compare with control module voltage (mode 01 PID 42).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "oil_pressure",
+      "name": "Engine oil pressure",
+      "color": "red",
+      "severity": "critical",
+      "meaning": "Oil pressure has fallen below the normal range.",
+      "action": "Stop safely and switch off the engine. Check the oil level (see Engine oil). Do not keep driving with this light on.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        },
+        {
+          "doc": "owner-guide",
+          "page": 284
+        }
+      ]
+    },
+    {
+      "id": "advancetrac",
+      "name": "AdvanceTrac / traction control (sliding car)",
+      "color": "amber",
+      "severity": "medium",
+      "meaning": "Flashing: AdvanceTrac (traction control, stability control or roll stability control) is actively working, so tyres are losing grip. Steady: the system was switched off with the button, or there is a fault.",
+      "action": "Flashing: slow down. Steady: press the AdvanceTrac off button to turn it back on (it also resets on every engine start). If it stays lit, have it serviced immediately.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 14
+        },
+        {
+          "doc": "owner-guide",
+          "page": 224
+        },
+        {
+          "doc": "owner-guide",
+          "page": 225
+        },
+        {
+          "doc": "owner-guide",
+          "page": 227
+        }
+      ]
+    },
+    {
+      "id": "low_tire_pressure",
+      "name": "Low tire pressure (TPMS)",
+      "color": "amber",
+      "severity": "medium",
+      "meaning": "Solid: one or more tyres are significantly under-inflated, or the temporary spare is fitted. Flashes about 1 minute then stays on: TPMS fault (or spare in use).",
+      "action": "Check and inflate all tyres cold to the door-label pressure. After inflating, drive at least 2 minutes above 20 mph (32 km/h) for the light to go out. Comes on for 3 seconds at key ON as a bulb check.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        },
+        {
+          "doc": "owner-guide",
+          "page": 198
+        },
+        {
+          "doc": "owner-guide",
+          "page": 201
+        },
+        {
+          "doc": "owner-guide",
+          "page": 202
+        }
+      ]
+    },
+    {
+      "id": "low_fuel",
+      "name": "Low fuel",
+      "color": "amber",
+      "severity": "low",
+      "meaning": "Fuel is at or near empty. Message center shows LOW FUEL LEVEL at about 50 miles (80 km) to empty.",
+      "action": "Refuel. Running out can harm powertrain parts and may turn on the service engine soon light.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        },
+        {
+          "doc": "owner-guide",
+          "page": 86
+        },
+        {
+          "doc": "owner-guide",
+          "page": 299
+        }
+      ]
+    },
+    {
+      "id": "speed_control",
+      "name": "Speed control",
+      "color": "green",
+      "severity": "info",
+      "meaning": "Cruise control is engaged.",
+      "action": "None.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "od_off",
+      "name": "O/D OFF",
+      "color": "amber",
+      "severity": "info",
+      "meaning": "Overdrive cancel / Grade Assist is on (transmission uses gears 1 to 5).",
+      "action": "Press the switch on the shifter to return to overdrive. If the light flashes steadily or never lights, see a dealer (transmission fault).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        },
+        {
+          "doc": "owner-guide",
+          "page": 231
+        }
+      ]
+    },
+    {
+      "id": "anti_theft",
+      "name": "Anti-theft (SecuriLock)",
+      "color": "red",
+      "severity": "info",
+      "meaning": "Flashes when the SecuriLock passive anti-theft system is armed. An uncoded key can cause a no-start.",
+      "action": "Use a programmed key.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "door_ajar",
+      "name": "Door ajar",
+      "color": "red",
+      "severity": "info",
+      "meaning": "A door is open with ignition ON.",
+      "action": "Close the door.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "low_washer_fluid",
+      "name": "Low washer fluid",
+      "color": "amber",
+      "severity": "low",
+      "meaning": "Windshield washer fluid is low.",
+      "action": "Top up with fluid meeting WSB-M8B16-A2.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        },
+        {
+          "doc": "owner-guide",
+          "page": 282
+        }
+      ]
+    },
+    {
+      "id": "turn_signal",
+      "name": "Turn signal",
+      "color": "green",
+      "severity": "info",
+      "meaning": "Turn signal or hazards on. Flashing faster than normal means a bulb is burned out.",
+      "action": "Replace the bulb if fast-flashing.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "high_beam",
+      "name": "High beams",
+      "color": "blue",
+      "severity": "info",
+      "meaning": "High beams on.",
+      "action": "None.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    }
+  ],
+  "chimes": [
+    {
+      "name": "Key-in-ignition",
+      "meaning": "Key left in OFF/ACC and driver door opened.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "name": "Headlamps on",
+      "meaning": "Lamps on, key out, driver door opened.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "name": "Parking brake on",
+      "meaning": "Driving with the parking brake set. If it continues after release, see a dealer.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "name": "Overspeed",
+      "meaning": "Vehicle speed at or above 75 mph (120 km/h), if equipped.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "name": "Message center",
+      "meaning": "Sounds when some warnings first appear.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 16
+        }
+      ]
+    }
+  ],
+  "gauges": {
+    "coolant_temperature": {
+      "meaning": "At normal temperature the needle sits in the normal band between H and C. In the red section the engine is overheating: stop as soon as safely possible, switch off and let it cool. Never open the coolant cap hot.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 17
+        }
+      ]
+    },
+    "tachometer": {
+      "meaning": "Engine rpm. Running continuously at the top of the scale may damage the engine.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 18
+        }
+      ]
+    },
+    "fuel": {
+      "meaning": "Approximate fuel left with ignition ON; can vary on grades. The arrow shows the filler side.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 18
+        }
+      ]
+    },
+    "distance_to_empty": {
+      "meaning": "Uses a running average over the last 500 miles (800 km); resets to a factory value if the battery is disconnected. Shows LOW FUEL LEVEL at about 50 miles (80 km).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 86
+        }
+      ]
+    }
+  }
+}

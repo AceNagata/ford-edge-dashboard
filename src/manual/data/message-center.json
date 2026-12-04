@@ -1,0 +1,186 @@
+{
+  "system_check_order": [
+    "DOORS CLOSED",
+    "ENGINE TEMPERATURE",
+    "OIL PRESSURE",
+    "BRAKE FLUID LEVEL",
+    "WASHER FLUID LEVEL",
+    "FUEL LEVEL",
+    "DISTANCE TO EMPTY"
+  ],
+  "system_check_source": {
+    "doc": "owner-guide",
+    "page": 90
+  },
+  "messages": [
+    {
+      "text": "DRIVER DOOR AJAR / PASSENGER DOOR AJAR / REAR LEFT DOOR AJAR / REAR RIGHT DOOR AJAR",
+      "meaning": "That door is not fully closed.",
+      "reset": "Cannot be reset until the door is closed.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "PARK BRAKE ENGAGED",
+      "meaning": "Parking brake set, engine running and vehicle driven over 3 mph (5 km/h). If it stays on after release, see a dealer.",
+      "reset": "Cannot be reset (RELEASE PARK BRAKE shown).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "FUEL LEVEL LOW",
+      "meaning": "Early reminder of low fuel.",
+      "reset": "Returns 10 minutes after reset.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "CHECK BRAKE SYSTEM",
+      "meaning": "Brake system needs service. If it stays or returns, see a dealer.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "BRAKE FLUID LEVEL LOW",
+      "meaning": "Brake fluid is low; inspect the brake system immediately.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "LIFTGATE AJAR",
+      "meaning": "Liftgate not fully latched.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        },
+        {
+          "doc": "owner-guide",
+          "page": 96
+        }
+      ]
+    },
+    {
+      "text": "LOW TIRE PRESSURE",
+      "meaning": "One or more tyres low.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "TIRE PRESSURE MONITOR FAULT",
+      "meaning": "TPMS malfunctioning.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "TIRE PRESSURE SENSOR FAULT",
+      "meaning": "A wheel sensor is faulty, or the spare is in use.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "CHECK COMPASS MOD",
+      "meaning": "Compass module fault.",
+      "reset": "Returns after next key OFF/ON.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    },
+    {
+      "text": "INTKEY COULD NOT PROGRAM",
+      "meaning": "Tried to program a fifth integrated key (max 4).",
+      "reset": "Informational.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 93
+        },
+        {
+          "doc": "owner-guide",
+          "page": 94
+        }
+      ]
+    }
+  ]
+}

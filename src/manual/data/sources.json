@@ -1,0 +1,47 @@
+{
+  "vehicle": "2009 Ford Edge SEL, 3.5L Duratec V6, 6F50 6-speed automatic",
+  "note": "Page numbers are the PDF page numbers, which match the printed page numbers in these PDFs. ford.ca loads the manual list with JavaScript and blocks cloud servers, so the files were downloaded from Ford's own content server (fordservicecontent.com), which is where the ford.ca page links to.",
+  "documents": {
+    "owner-guide": {
+      "title": "2009 Edge Owner's Guide, 3rd Printing (USA)",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09edgog3e.pdf",
+      "pages": 324,
+      "primary": true
+    },
+    "owner-guide-fr": {
+      "title": "2009 Edge Guide du propriétaire (French, Canada), 1st Printing",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09edgog1f.pdf",
+      "pages": 369,
+      "primary": false,
+      "note": "Same content in French; not extracted separately."
+    },
+    "quick-reference": {
+      "title": "2009 Edge Quick Reference Guide, 1st Printing (Aug 2008)",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09edgqg1e.pdf",
+      "pages": 2,
+      "primary": false,
+      "note": "Summary card; everything in it is also in the Owner's Guide."
+    },
+    "maintenance-guide": {
+      "title": "2009 Ford Scheduled Maintenance Guide, 2nd Printing (USA)",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09frdmg2e.pdf",
+      "pages": 49,
+      "primary": true,
+      "note": "Covers all 2009 Ford/Lincoln/Mercury models. The Edge follows 'Normal Schedule Cars & CUVs' (pages 29-41)."
+    },
+    "warranty-guide": {
+      "title": "2009 Ford Warranty Guide, 2nd Printing (USA)",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09frdwa2e.pdf",
+      "pages": 42,
+      "primary": false,
+      "note": "All 2009 coverages have long expired by time or mileage; kept for reference."
+    },
+    "navigation-supplement": {
+      "title": "2009 Navigation System Supplement, 2nd Printing",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09navog2e.pdf",
+      "pages": 377,
+      "primary": false,
+      "note": "Only for vehicles with factory navigation; not extracted."
+    }
+  }
+}

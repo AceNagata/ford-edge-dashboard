@@ -42,7 +42,7 @@ layouts (FFF0, FFE0, 18F0, Vgate iCar Pro) and falls back to auto-detection.
 | `src/obd/pids.ts` | mode 01 PID decoders (metric) and US unit conversion |
 | `src/obd/live.ts` | `LiveDataSource`: polls PIDs, emits `{ pid, value, unit, t }` |
 | `src/obd/ObdProvider.tsx` | React context: `useObd()` |
-| `src/sim/` | fake ELM327 + fake Edge with scenarios (healthy, lean P0171/P0174, misfire, EVAP, key on, ignition off) |
+| `src/sim/` | fake ELM327 + fake Edge with scenarios (healthy, lean P0171/P0174, misfire, worn converter P0420, EVAP, key on, ignition off) |
 | `src/dashboard/` | gauge dashboard (separate work) |
 | `src/dtc/` | trouble code screen (separate work) |
 

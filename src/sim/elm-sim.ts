@@ -37,6 +37,11 @@ const ENCODERS: Record<number, (s: CarState) => number[]> = {
   0x0f: (s) => [clampByte(s.intakeC + 40)],
   0x10: (s) => word(s.mafGs * 100),
   0x11: (s) => [pctByte(s.throttlePct)],
+  0x13: () => [0x33], // B1S1, B1S2, B2S1, B2S2
+  0x14: (s) => [clampByte(s.o2[0] * 200), trimByte(s.stft[0])],
+  0x15: (s) => [clampByte(s.o2[1] * 200), 0xff],
+  0x18: (s) => [clampByte(s.o2[2] * 200), trimByte(s.stft[1])],
+  0x19: (s) => [clampByte(s.o2[3] * 200), 0xff],
   0x1f: (s) => word(s.runTimeS),
   0x21: (s) => word(s.distWithMilKm),
   0x2f: (s) => [pctByte(s.fuelPct)],

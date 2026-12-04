@@ -62,6 +62,8 @@ export interface CarState {
   distSinceClearKm: number;
   distWithMilKm: number;
   lambdaCmd: number;
+  /** O2 sensor volts: [bank 1 sensor 1, bank 1 sensor 2, bank 2 sensor 1, bank 2 sensor 2]. */
+  o2: [number, number, number, number];
 }
 
 export interface FreezeFrame {
@@ -144,6 +146,7 @@ export class SimulatedCar {
       distSinceClearKm: 1243,
       distWithMilKm: this.scenario.stored.length ? 87 : 0,
       lambdaCmd: 1,
+      o2: [0.45, 0.45, 0.45, 0.45], // cold sensors sit near 0.45 V
     };
   }
 
@@ -172,6 +175,7 @@ export class SimulatedCar {
       Object.assign(s, { rpm: 0, speedKmh: 0, loadPct: 0, mafGs: 0, timingDeg: 0, pedalPct: 0, throttlePct: 11 + r() * 0.3 });
       s.voltage = 12.4 + r() * 0.03;
       s.stft = [0, 0];
+      s.o2 = [0.45, 0.45, 0.45, 0.45].map((v) => v + r() * 0.01) as CarState["o2"];
       return;
     }
 
@@ -217,6 +221,24 @@ export class SimulatedCar {
     const biasNow = bias * (s.speedKmh < 3 ? 1 : 0.45); // vacuum leaks matter most at idle
     s.ltft = [1.6 + biasNow * 0.8, -0.8 + biasNow * 0.8];
     s.stft = [r() * 3 + biasNow * 0.25, r() * 3 + biasNow * 0.25];
+
+    // Oxygen sensors. Warm and in closed loop, the front sensors flip between
+    // rich (~0.8 V) and lean (~0.1 V) about once a second; the rear ones sit
+    // steady because a healthy converter evens things out. Rough model.
+    const closedLoop = s.coolantC > 60 && accel >= -2 && accel <= 3;
+    const fuelCut = accel < -2;
+    const front = (phaseOffset: number) => {
+      if (fuelCut) return 0.04 + this.rand() * 0.03;
+      if (!closedLoop) return accel > 3 ? 0.85 + r() * 0.03 : 0.45 + r() * 0.02;
+      const wave = Math.sin(2 * Math.PI * (elapsed * 1.0 + phaseOffset));
+      const leanShift = bias ? 0.65 : 0; // lean fault: mostly reads lean
+      return wave > leanShift ? 0.78 + r() * 0.08 : 0.12 + r() * 0.06;
+    };
+    const b1s1 = front(0);
+    const b2s1 = front(0.37);
+    const rear = () => (fuelCut ? 0.1 + this.rand() * 0.05 : closedLoop ? 0.68 + r() * 0.05 : 0.45 + r() * 0.02);
+    const b1s2 = this.scenario.catWornBank1 && closedLoop ? b1s1 * 0.92 + r() * 0.03 : rear();
+    s.o2 = [b1s1, b1s2, b2s1, rear()];
 
     s.voltage = 14.25 + r() * 0.08;
     s.fuelPct = Math.max(3, s.fuelPct - dt * 0.002);

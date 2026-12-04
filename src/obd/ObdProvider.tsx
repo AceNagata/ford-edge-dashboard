@@ -58,7 +58,15 @@ export function ObdProvider({ children }: { children: ReactNode }) {
       await teardown();
       const conn = new ObdConnection(transport);
       const source = new LiveDataSource(conn);
-      unsubs.current.push(conn.subscribe(setSnapshot));
+      unsubs.current.push(
+        conn.subscribe((snap) => {
+          setSnapshot(snap);
+          // Poll live data whenever the car answers: on connect, and again after
+          // "Try again" once the key is turned on. Stop when the link drops.
+          if (snap.state === "connected" && snap.info?.carResponding) source.start();
+          else if (snap.state !== "connected") void source.stop();
+        }),
+      );
       unsubs.current.push(conn.onLog((e) => logBuffer.current.push(e)));
       setConnection(conn);
       setLive(source);
@@ -66,9 +74,8 @@ export function ObdProvider({ children }: { children: ReactNode }) {
       try {
         await conn.connect();
       } catch {
-        return; // snapshot already carries the friendly message
+        /* snapshot already carries the friendly message */
       }
-      if (conn.state.info?.carResponding) source.start();
     },
     [teardown],
   );

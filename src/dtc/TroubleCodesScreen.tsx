@@ -1,4 +1,6 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FRIENDLY_ERRORS } from '../obd/connection';
+import { detectElmError } from '../obd/parse';
 import { CONFIDENCE_LABEL } from './codes';
 import { explain } from './explain';
 import { DtcService, type DtcReport } from './service';
@@ -28,6 +30,18 @@ const KIND_HELP: Record<Dtc['kind'], string> = {
 interface Props {
   /** From the connection layer. Undefined while not connected. */
   sendCommand?: SendCommand;
+  /** Read the codes as soon as a connection is available (once per connection). */
+  autoRead?: boolean;
+}
+
+/** Turns adapter and decoder errors into the same plain wording the rest of the app uses. */
+export function friendlyDtcError(e: unknown): string {
+  const raw = e instanceof Error ? e.message : String(e);
+  const code = detectElmError(raw.replace(/^Adapter error:\s*/i, ''));
+  if (code && code !== 'NO_DATA') return FRIENDLY_ERRORS[code];
+  if (/timed? ?out|stopped answering/i.test(raw)) return FRIENDLY_ERRORS.TIMEOUT;
+  if (/lost|disconnected/i.test(raw)) return 'Lost the connection to the adapter. Reconnect and try again.';
+  return raw;
 }
 
 type Status = 'idle' | 'reading' | 'clearing' | 'error';
@@ -54,7 +68,7 @@ function toRows(report: DtcReport): Row[] {
   );
 }
 
-export function TroubleCodesScreen({ sendCommand }: Props) {
+export function TroubleCodesScreen({ sendCommand, autoRead = false }: Props) {
   const service = useMemo(() => (sendCommand ? new DtcService(sendCommand) : undefined), [sendCommand]);
   const [report, setReport] = useState<DtcReport>();
   const [status, setStatus] = useState<Status>('idle');
@@ -70,10 +84,18 @@ export function TroubleCodesScreen({ sendCommand }: Props) {
       setReport(await service.readAll());
       setStatus('idle');
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyDtcError(e));
       setStatus('error');
     }
   }, [service]);
+
+  // Read once on arrival, so opening the screen answers "any codes?" without a tap.
+  const autoReadFor = useRef<DtcService | undefined>(undefined);
+  useEffect(() => {
+    if (!autoRead || !service || autoReadFor.current === service) return;
+    autoReadFor.current = service;
+    void scan();
+  }, [autoRead, service, scan]);
 
   const clear = useCallback(async () => {
     if (!service) return;
@@ -90,7 +112,7 @@ export function TroubleCodesScreen({ sendCommand }: Props) {
       setReport(await service.readAll());
       setStatus('idle');
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyDtcError(e));
       setStatus('error');
     }
   }, [service]);
@@ -120,8 +142,9 @@ export function TroubleCodesScreen({ sendCommand }: Props) {
         </div>
       </header>
 
-      {!service && <p className="dtc-empty">Connect to the car (or the simulator) to read codes.</p>}
-      {error && <p className="dtc-error" role="alert">Could not talk to the car: {error}</p>}
+      {!service && <p className="dtc-empty">Connect to the car and turn the key to ON to read codes. The simulator works too.</p>}
+      {status === 'reading' && !report && <p className="dtc-empty dtc-loading" role="status">Asking the engine and transmission computers…</p>}
+      {error && <p className="dtc-error" role="alert"><strong>Couldn't read the codes.</strong> {error}</p>}
       {notice && <p className="dtc-notice" role="status">{notice}</p>}
 
       {report && (

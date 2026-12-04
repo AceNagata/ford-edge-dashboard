@@ -27,6 +27,8 @@ export class LiveDataSource {
   private running = false;
   private loop: Promise<void> | null = null;
   private latest = new Map<string, LiveSample>();
+  /** Bumped on every start(), so an older loop that is still finishing exits. */
+  private generation = 0;
   /** Extra pause between full rounds, to leave room for other requests. */
   roundDelayMs = 0;
 
@@ -71,8 +73,10 @@ export class LiveDataSource {
 
   start() {
     if (this.running) return;
+    // Polling stops itself after repeated failures; let a later start() retry.
     this.running = true;
-    this.loop = this.run();
+    const gen = ++this.generation;
+    this.loop = this.run(gen);
   }
 
   async stop() {
@@ -81,7 +85,8 @@ export class LiveDataSource {
     this.loop = null;
   }
 
-  private async run() {
+  private async run(gen: number) {
+    const live = () => this.running && this.generation === gen;
     let supported: Set<string> | null = null;
     try {
       const list = await this.connection.getSupportedPids();
@@ -90,14 +95,14 @@ export class LiveDataSource {
       supported = null; // poll everything and let NO DATA sort it out
     }
     let failures = 0;
-    while (this.running) {
+    while (live()) {
       const pids = this.pids.filter((p) => !supported || supported.has(p));
       if (pids.length === 0) {
         await sleep(250);
         continue;
       }
       for (const pid of pids) {
-        if (!this.running) return;
+        if (!live()) return;
         const def = PID_BY_ID[pid];
         try {
           const msgs = await this.connection.query(pid, 2000);
@@ -113,7 +118,7 @@ export class LiveDataSource {
         } catch {
           failures++;
           if (this.connection.state.state !== "connected" || failures > 10) {
-            this.running = false;
+            if (this.generation === gen) this.running = false;
             return;
           }
           await sleep(200);

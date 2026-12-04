@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./comfort.css";
+import { Icon } from "../components/Icon";
 import { useObd } from "../obd/ObdProvider";
 import { describeError } from "../obd/connection";
 import { dataHex, idHex, toCandump } from "./frames";
@@ -231,7 +232,7 @@ export function ComfortControl() {
                           {!a.confirmed && <small> (untested)</small>}
                         </button>
                         <button className="small" aria-label={`Delete ${a.label}`} onClick={() => updateActions((l) => l.filter((x) => x.id !== a.id))}>
-                          ✕
+                          <Icon name="close" size={18} />
                         </button>
                       </span>
                     ))}
@@ -351,7 +352,7 @@ function SimPanel({ bus }: { bus: SimComfortBus }) {
       </div>
       <div className="cc-display" aria-live="polite">
         <span className="cc-temp">{c.tempF}°F</span>
-        <span>Fan {c.fan === 0 ? "off" : c.fan}</span>
+        <span className="cc-fan"><Icon name="fan" size={18} />Fan {c.fan === 0 ? "off" : c.fan}</span>
         <span>{SIM_MODES[c.mode]}</span>
         {c.ac && <span>A/C</span>}
         {c.recirc && <span>Recirc</span>}

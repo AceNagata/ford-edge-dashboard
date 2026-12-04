@@ -11,7 +11,8 @@ const CarScene = lazy(() => import("../headunit/CarScene").then((m) => ({ defaul
 export function PhoneCarCard() {
   const { live, sim, snapshot } = useObd();
   const { settings: s, theme } = useSettings();
-  const connected = snapshot.state === "connected";
+  // Only animate the simulated doors and tires while the fake car is "awake".
+  const connected = snapshot.state === "connected" && !!snapshot.info?.carResponding;
   const [speed, setSpeed] = useState<number | undefined>(undefined);
   const [body, setBody] = useState<BodyState>(UNKNOWN_BODY);
 

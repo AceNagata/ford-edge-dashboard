@@ -17,8 +17,8 @@ export const WHEEL_ACTIONS: { action: WheelAction; label: string; wheel: string 
   // only if the car has SYNC). Check against the real car.
   { action: "volUp", label: "Volume up", wheel: "VOL +" },
   { action: "volDown", label: "Volume down", wheel: "VOL −" },
-  { action: "next", label: "Next track", wheel: "SEEK ›" },
-  { action: "prev", label: "Previous track", wheel: "SEEK ‹" },
+  { action: "next", label: "Next track", wheel: "SEEK up" },
+  { action: "prev", label: "Previous track", wheel: "SEEK down" },
   { action: "source", label: "Switch screen / source", wheel: "MEDIA" },
   { action: "playPause", label: "Play / pause", wheel: "MEDIA (hold)" },
   { action: "mute", label: "Mute", wheel: "(learned)" },

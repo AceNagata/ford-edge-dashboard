@@ -1,0 +1,624 @@
+{
+  "passenger_panel": {
+    "location": "Behind a trim panel on the left side of the driver's footwell near the parking brake. Slide the release lever right and pull the panel out; puller tool is on the cover.",
+    "sources": [
+      {
+        "doc": "owner-guide",
+        "page": 245
+      },
+      {
+        "doc": "owner-guide",
+        "page": 246
+      },
+      {
+        "doc": "owner-guide",
+        "page": 247
+      },
+      {
+        "doc": "owner-guide",
+        "page": 248
+      }
+    ],
+    "fuses": [
+      {
+        "n": 1,
+        "rating": "30A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 2,
+        "rating": "15A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 3,
+        "rating": "15A",
+        "circuits": "SYNC"
+      },
+      {
+        "n": 4,
+        "rating": "30A",
+        "circuits": "Driver front smart window"
+      },
+      {
+        "n": 5,
+        "rating": "10A",
+        "circuits": "Keypad illumination, 2nd row seat, TPMS, brake shift interlock (BSI), smart junction box (SJB)"
+      },
+      {
+        "n": 6,
+        "rating": "20A",
+        "circuits": "Turn signals"
+      },
+      {
+        "n": 7,
+        "rating": "10A",
+        "circuits": "Low beam headlamp (left)"
+      },
+      {
+        "n": 8,
+        "rating": "10A",
+        "circuits": "Low beam headlamp (right)"
+      },
+      {
+        "n": 9,
+        "rating": "15A",
+        "circuits": "Interior lights, cargo lamps"
+      },
+      {
+        "n": 10,
+        "rating": "15A",
+        "circuits": "Backlighting, puddle lamps, ambient lighting"
+      },
+      {
+        "n": 11,
+        "rating": "10A",
+        "circuits": "All wheel drive"
+      },
+      {
+        "n": 12,
+        "rating": "7.5A",
+        "circuits": "Power mirror switch, driver seat memory, driver seat module keep-alive power"
+      },
+      {
+        "n": 13,
+        "rating": "5A",
+        "circuits": "Satellite radio"
+      },
+      {
+        "n": 14,
+        "rating": "10A",
+        "circuits": "Power liftgate module"
+      },
+      {
+        "n": 15,
+        "rating": "10A",
+        "circuits": "Climate control"
+      },
+      {
+        "n": 16,
+        "rating": "15A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 17,
+        "rating": "20A",
+        "circuits": "All power lock motors, liftgate release"
+      },
+      {
+        "n": 18,
+        "rating": "20A",
+        "circuits": "Heated seats, four-channel (Audiophile) amp"
+      },
+      {
+        "n": 19,
+        "rating": "25A",
+        "circuits": "Rear wiper"
+      },
+      {
+        "n": 20,
+        "rating": "15A",
+        "circuits": "Datalink (OBD-II port power)"
+      },
+      {
+        "n": 21,
+        "rating": "15A",
+        "circuits": "Fog lamps"
+      },
+      {
+        "n": 22,
+        "rating": "15A",
+        "circuits": "Park lamps"
+      },
+      {
+        "n": 23,
+        "rating": "15A",
+        "circuits": "High beam headlamps"
+      },
+      {
+        "n": 24,
+        "rating": "20A",
+        "circuits": "Horn relay"
+      },
+      {
+        "n": 25,
+        "rating": "10A",
+        "circuits": "Demand lamps"
+      },
+      {
+        "n": 26,
+        "rating": "10A",
+        "circuits": "Instrument panel cluster"
+      },
+      {
+        "n": 27,
+        "rating": "20A",
+        "circuits": "Ignition switch"
+      },
+      {
+        "n": 28,
+        "rating": "5A",
+        "circuits": "Radio"
+      },
+      {
+        "n": 29,
+        "rating": "5A",
+        "circuits": "Instrument panel cluster"
+      },
+      {
+        "n": 30,
+        "rating": "5A",
+        "circuits": "Overdrive cancel switch"
+      },
+      {
+        "n": 31,
+        "rating": "10A",
+        "circuits": "Auto-dimming rear view mirror"
+      },
+      {
+        "n": 32,
+        "rating": "10A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 33,
+        "rating": "10A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 34,
+        "rating": "5A",
+        "circuits": "Steering angle sensor"
+      },
+      {
+        "n": 35,
+        "rating": "10A",
+        "circuits": "Rear park assist, AWD, heated seat module"
+      },
+      {
+        "n": 36,
+        "rating": "5A",
+        "circuits": "PATS transceiver (anti-theft key reader)"
+      },
+      {
+        "n": 37,
+        "rating": "10A",
+        "circuits": "Climate control"
+      },
+      {
+        "n": 38,
+        "rating": "20A",
+        "circuits": "Subwoofer/amp (Audiophile radio)"
+      },
+      {
+        "n": 39,
+        "rating": "20A",
+        "circuits": "Radio"
+      },
+      {
+        "n": 40,
+        "rating": "20A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 41,
+        "rating": "15A",
+        "circuits": "Delayed accessory (radio, lock switch illumination, ambient lighting)"
+      },
+      {
+        "n": 42,
+        "rating": "10A",
+        "circuits": "Not used (spare)"
+      },
+      {
+        "n": 43,
+        "rating": "10A",
+        "circuits": "Rear wiper logic"
+      },
+      {
+        "n": 44,
+        "rating": "10A",
+        "circuits": "Customer accessory feed"
+      },
+      {
+        "n": 45,
+        "rating": "5A",
+        "circuits": "Front wiper logic, climate control relay feed"
+      },
+      {
+        "n": 46,
+        "rating": "7.5A",
+        "circuits": "Occupant classification sensor (OCS), passenger airbag deactivation indicator (PADI)"
+      },
+      {
+        "n": 47,
+        "rating": "30A circuit breaker",
+        "circuits": "Power windows"
+      },
+      {
+        "n": 48,
+        "rating": "—",
+        "circuits": "Delayed accessory relay"
+      }
+    ]
+  },
+  "engine_power_distribution_box": {
+    "location": "Engine compartment. Disconnect the battery before servicing high-current fuses. '*' in the manual = mini fuse, '**' = cartridge fuse.",
+    "sources": [
+      {
+        "doc": "owner-guide",
+        "page": 248
+      },
+      {
+        "doc": "owner-guide",
+        "page": 249
+      },
+      {
+        "doc": "owner-guide",
+        "page": 250
+      }
+    ],
+    "fuses": [
+      {
+        "n": 1,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 2,
+        "rating": "—",
+        "circuits": "Blower motor relay"
+      },
+      {
+        "n": 3,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 4,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 5,
+        "rating": "40A cartridge (with trailer tow) / 60A cartridge (without)",
+        "circuits": "Cooling fan"
+      },
+      {
+        "n": 6,
+        "rating": "40A cartridge",
+        "circuits": "Cooling fan (trailer tow only)"
+      },
+      {
+        "n": 7,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 8,
+        "rating": "10A mini",
+        "circuits": "Alternator"
+      },
+      {
+        "n": 9,
+        "rating": "20A mini",
+        "circuits": "Trailer tow parking lamps"
+      },
+      {
+        "n": 10,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 11,
+        "rating": "—",
+        "circuits": "Trailer tow parking lamp relay"
+      },
+      {
+        "n": 12,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 13,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 14,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 15,
+        "rating": "40A cartridge",
+        "circuits": "ABS pump motor"
+      },
+      {
+        "n": 16,
+        "rating": "30A cartridge",
+        "circuits": "Front heated seats"
+      },
+      {
+        "n": 17,
+        "rating": "20A cartridge",
+        "circuits": "Cigar lighter / power point"
+      },
+      {
+        "n": 18,
+        "rating": "20A cartridge",
+        "circuits": "Panoramic moon roof"
+      },
+      {
+        "n": 19,
+        "rating": "—",
+        "circuits": "Fuel pump diode"
+      },
+      {
+        "n": 20,
+        "rating": "—",
+        "circuits": "Powertrain control module (PCM) relay"
+      },
+      {
+        "n": 21,
+        "rating": "7.5A mini",
+        "circuits": "PCM keep-alive power"
+      },
+      {
+        "n": 22,
+        "rating": "—",
+        "circuits": "Trailer tow left stop/turn lamp relay"
+      },
+      {
+        "n": 23,
+        "rating": "—",
+        "circuits": "One-touch integrated start diode"
+      },
+      {
+        "n": 24,
+        "rating": "10A mini",
+        "circuits": "Trailer tow left stop/turn lamp"
+      },
+      {
+        "n": 25,
+        "rating": "—",
+        "circuits": "Rear seat release relay"
+      },
+      {
+        "n": 26,
+        "rating": "—",
+        "circuits": "Fuel pump relay"
+      },
+      {
+        "n": 27,
+        "rating": "10A mini",
+        "circuits": "Rear seat release"
+      },
+      {
+        "n": 28,
+        "rating": "15A mini",
+        "circuits": "Heated mirror"
+      },
+      {
+        "n": 29,
+        "rating": "—",
+        "circuits": "Heated mirror relay"
+      },
+      {
+        "n": 30,
+        "rating": "15A mini",
+        "circuits": "VPWR 1 – PCM"
+      },
+      {
+        "n": 31,
+        "rating": "10A mini",
+        "circuits": "VPWR 3 – PCM"
+      },
+      {
+        "n": 32,
+        "rating": "10A mini",
+        "circuits": "VPWR 2 – PCM"
+      },
+      {
+        "n": 33,
+        "rating": "15A mini",
+        "circuits": "VPWR 4 – PCM"
+      },
+      {
+        "n": 34,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 35,
+        "rating": "10A mini",
+        "circuits": "A/C clutch"
+      },
+      {
+        "n": 36,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 37,
+        "rating": "—",
+        "circuits": "A/C clutch relay"
+      },
+      {
+        "n": 38,
+        "rating": "—",
+        "circuits": "Rear window defroster relay"
+      },
+      {
+        "n": 39,
+        "rating": "40A cartridge",
+        "circuits": "Rear window defroster"
+      },
+      {
+        "n": 40,
+        "rating": "—",
+        "circuits": "Not used"
+      },
+      {
+        "n": 41,
+        "rating": "30A cartridge",
+        "circuits": "Starter"
+      },
+      {
+        "n": 42,
+        "rating": "—",
+        "circuits": "Starter relay"
+      },
+      {
+        "n": 43,
+        "rating": "—",
+        "circuits": "Backup lamp relay"
+      },
+      {
+        "n": 44,
+        "rating": "10A mini",
+        "circuits": "Backup lamps"
+      },
+      {
+        "n": 45,
+        "rating": "—",
+        "circuits": "Not used"
+      }
+    ]
+  },
+  "color_code": {
+    "2A": "grey",
+    "3A": "violet",
+    "4A": "pink",
+    "5A": "tan",
+    "7.5A": "brown",
+    "10A": "red",
+    "15A": "blue",
+    "20A": "yellow",
+    "25A": "natural",
+    "30A": "green (mini/standard), pink (cartridge)",
+    "40A": "orange (maxi), green (cartridge)",
+    "50A": "red",
+    "60A": "blue (maxi), yellow (cartridge)",
+    "sources": [
+      {
+        "doc": "owner-guide",
+        "page": 245
+      }
+    ]
+  },
+  "diagnostic_tips": [
+    {
+      "symptom": "OBD adapter gets no power / will not connect",
+      "check": "Passenger panel fuse 20 (15A, Datalink)",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 247
+        }
+      ]
+    },
+    {
+      "symptom": "Cannot shift out of Park with brake pressed",
+      "check": "Brake lamps and fuse 5 (10A, BSI). Manual override slot on console.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 228
+        },
+        {
+          "doc": "owner-guide",
+          "page": 229
+        },
+        {
+          "doc": "owner-guide",
+          "page": 246
+        }
+      ]
+    },
+    {
+      "symptom": "Engine cranks but will not start after a jolt/accident",
+      "check": "Fuel pump shut-off (inertia) switch behind a panel on the left side of the cargo area: check for leaks, press the reset button.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 244
+        }
+      ]
+    },
+    {
+      "symptom": "No crank",
+      "check": "Engine box fuse 41 (30A starter), starter relay 42; PATS fuse 36 if anti-theft light flashes.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 248
+        },
+        {
+          "doc": "owner-guide",
+          "page": 250
+        }
+      ]
+    },
+    {
+      "symptom": "Engine overheating at idle / fan not running",
+      "check": "Engine box fuse 5 (cooling fan, 60A or 40A with trailer tow) and 6.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 249
+        }
+      ]
+    },
+    {
+      "symptom": "ABS light on",
+      "check": "Engine box fuse 15 (40A ABS pump motor).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 249
+        }
+      ]
+    },
+    {
+      "symptom": "A/C blows warm",
+      "check": "Engine box fuse 35 (10A A/C clutch) and relay 37.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 250
+        }
+      ]
+    },
+    {
+      "symptom": "Charging light on",
+      "check": "Engine box fuse 8 (10A alternator).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 249
+        }
+      ]
+    }
+  ]
+}

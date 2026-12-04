@@ -1,0 +1,473 @@
+{
+  "schedule_name": "Normal Schedule Cars & CUVs (2009 Edge is listed here)",
+  "units_note": "The USA guide lists miles; km values are converted and rounded.",
+  "oil_change_max": {
+    "normal": "7,500 miles (12,000 km) or 6 months, whichever first",
+    "special_conditions": "5,000 miles (8,000 km), 6 months, or 200 engine hours, whichever first",
+    "sources": [
+      {
+        "doc": "maintenance-guide",
+        "page": 5
+      }
+    ]
+  },
+  "coolant": {
+    "rule": "First change at 6 years or 105,000 miles (169,000 km), then every 3 years or 45,000 miles (72,000 km).",
+    "conflict": "The maintenance guide names Motorcraft Premium Gold coolant, but the Edge Owner's Guide (page 312) specifies Motorcraft Specialty Green (VC-10-A, WSS-M97B55-A). Use the type already in the car (the Owner's Guide says not to mix types). Check the reservoir colour.",
+    "sources": [
+      {
+        "doc": "maintenance-guide",
+        "page": 5
+      },
+      {
+        "doc": "maintenance-guide",
+        "page": 37
+      },
+      {
+        "doc": "maintenance-guide",
+        "page": 41
+      },
+      {
+        "doc": "maintenance-guide",
+        "page": 49
+      },
+      {
+        "doc": "owner-guide",
+        "page": 290
+      },
+      {
+        "doc": "owner-guide",
+        "page": 312
+      }
+    ]
+  },
+  "intervals": [
+    {
+      "miles": 7500,
+      "km": 12100,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 15000,
+      "km": 24100,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)"
+      ]
+    },
+    {
+      "miles": 22500,
+      "km": 36200,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 30000,
+      "km": 48300,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Replace engine air filter",
+        "Replace climate-controlled seat filter (if equipped)"
+      ]
+    },
+    {
+      "miles": 37500,
+      "km": 60400,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 45000,
+      "km": 72400,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)"
+      ]
+    },
+    {
+      "miles": 52500,
+      "km": 84500,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 60000,
+      "km": 96600,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Replace engine air filter",
+        "Replace climate-controlled seat filter (if equipped)"
+      ]
+    },
+    {
+      "miles": 67500,
+      "km": 108600,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 75000,
+      "km": 120700,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)"
+      ]
+    },
+    {
+      "miles": 82500,
+      "km": 132800,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 90000,
+      "km": 144800,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Replace engine air filter",
+        "Replace climate-controlled seat filter (if equipped)",
+        "Replace spark plugs",
+        "Inspect drive belt(s)"
+      ]
+    },
+    {
+      "miles": 97500,
+      "km": 156900,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 105000,
+      "km": 169000,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Change engine coolant (first change; see coolant note)",
+        "Replace PCV valve"
+      ]
+    },
+    {
+      "miles": 112500,
+      "km": 181100,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 120000,
+      "km": 193100,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Replace engine air filter",
+        "Replace climate-controlled seat filter (if equipped)",
+        "Inspect drive belt(s)"
+      ]
+    },
+    {
+      "miles": 127500,
+      "km": 205200,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 135000,
+      "km": 217300,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)"
+      ]
+    },
+    {
+      "miles": 142500,
+      "km": 229300,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts"
+      ]
+    },
+    {
+      "miles": 150000,
+      "km": 241400,
+      "items": [
+        "Change engine oil and replace oil filter",
+        "Rotate tires, inspect wear, measure tread depth; inspect wheels and related parts",
+        "Replace cabin air filter (if equipped)",
+        "Inspect and lubricate steering linkage, ball joints, suspension, tie rod ends",
+        "Inspect engine cooling system and hoses",
+        "Inspect brake pads, rotors, brake lines and hoses, parking brake",
+        "Inspect half shaft boots",
+        "Inspect exhaust system and heat shields",
+        "Inspect automatic transmission fluid level (Edge has an underhood dipstick)",
+        "Replace engine air filter",
+        "Replace climate-controlled seat filter (if equipped)",
+        "Change engine coolant",
+        "Change automatic transmission fluid (6F50 has no serviceable filter)",
+        "Replace drive belt(s) if not replaced in the last 100,000 miles (160,000 km)"
+      ]
+    }
+  ],
+  "intervals_sources": [
+    {
+      "doc": "maintenance-guide",
+      "page": 29
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 30
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 31
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 32
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 33
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 34
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 35
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 36
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 37
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 38
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 39
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 40
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 41
+    }
+  ],
+  "owner_checks": {
+    "monthly": [
+      "All interior and exterior lights",
+      "Tyre wear and pressure, including spare",
+      "Engine oil level",
+      "Washer fluid level"
+    ],
+    "every_6_months": [
+      "Belts and seat latches",
+      "Power steering fluid level",
+      "Washer spray and wipers",
+      "Parking brake",
+      "Lubricate hinges, latches and locks",
+      "Door weatherstrips",
+      "Body and door drain holes",
+      "Warning lamps (brake, ABS, airbag, belt) work",
+      "Coolant level and strength",
+      "Battery connections"
+    ],
+    "sources": [
+      {
+        "doc": "maintenance-guide",
+        "page": 8
+      }
+    ]
+  },
+  "multi_point_inspection": [
+    "Top up brake, coolant, transmission, power steering and washer fluids",
+    "Tyres and pressures",
+    "Exhaust leaks/damage",
+    "Battery performance",
+    "Horn, lamps, signals, hazards",
+    "Radiator, cooler, heater and A/C hoses",
+    "Washer and wipers",
+    "Windshield damage",
+    "Oil and fluid leaks",
+    "Engine air filter",
+    "Half shaft boots",
+    "Shocks, struts, suspension",
+    "Steering and linkage",
+    "Accessory drive belt"
+  ],
+  "multi_point_sources": [
+    {
+      "doc": "maintenance-guide",
+      "page": 13
+    }
+  ],
+  "special_operating_conditions": [
+    {
+      "condition": "Towing a trailer or using a car-top carrier",
+      "items": [
+        "Every 5,000 miles: rotate/inspect tyres",
+        "Every 5,000 miles or 6 months: oil and filter",
+        "Every 30,000 miles: change automatic transaxle fluid"
+      ]
+    },
+    {
+      "condition": "Extensive idling or low-speed driving for long distances",
+      "items": [
+        "Every 5,000 miles: inspect brakes, rotate tyres",
+        "Every 5,000 miles, 6 months or 200 hours: oil and filter",
+        "Every 30,000 miles: change automatic transaxle fluid",
+        "Every 60,000 miles: replace spark plugs",
+        "As required: cabin air filter"
+      ]
+    },
+    {
+      "condition": "Dusty conditions / unpaved roads",
+      "items": [
+        "Every 5,000 miles: rotate tyres",
+        "Every 5,000 miles or 6 months: oil and filter",
+        "Every 30,000 miles: change automatic transaxle fluid",
+        "As required: engine and cabin air filters"
+      ]
+    },
+    {
+      "condition": "Off-road operation",
+      "items": [
+        "Every 5,000 miles or 6 months: oil and filter, rotate tyres",
+        "Every 30,000 miles: change automatic transaxle fluid",
+        "As required: cabin air filter"
+      ]
+    }
+  ],
+  "special_sources": [
+    {
+      "doc": "maintenance-guide",
+      "page": 42
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 43
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 44
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 45
+    },
+    {
+      "doc": "maintenance-guide",
+      "page": 46
+    }
+  ],
+  "axles_note": {
+    "text": "Axles/PTUs with synthetic lubricant are lubricated for life; change only if leaking, serviced, or submerged in water.",
+    "sources": [
+      {
+        "doc": "maintenance-guide",
+        "page": 48
+      }
+    ]
+  },
+  "fluid_discoloration_note": {
+    "text": "Fluid discoloration alone is normal and does not mean a change is needed; discoloured fluid that also shows overheating or contamination should be inspected.",
+    "sources": [
+      {
+        "doc": "maintenance-guide",
+        "page": 6
+      }
+    ]
+  }
+}

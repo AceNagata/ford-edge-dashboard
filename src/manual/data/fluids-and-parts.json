@@ -1,0 +1,309 @@
+{
+  "fluids": [
+    {
+      "item": "Engine oil",
+      "capacity": {
+        "us": "5.5 quarts",
+        "metric_l": 5.2
+      },
+      "spec": "SAE 5W-20 meeting Ford WSS-M2C930-A with API certification mark",
+      "ford_product": "Motorcraft SAE 5W-20 Premium Synthetic Blend (XO-5W20-QSP, US) / Super Premium (CXO-5W20-LSP12, Canada)",
+      "notes": "Synthetic not required. Do not use oil additives. Check level after 15 minutes engine off on level ground; do not overfill.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 284
+        },
+        {
+          "doc": "owner-guide",
+          "page": 286
+        },
+        {
+          "doc": "owner-guide",
+          "page": 311
+        },
+        {
+          "doc": "owner-guide",
+          "page": 313
+        }
+      ]
+    },
+    {
+      "item": "Oil filter",
+      "spec": "Motorcraft FL-400-S or FL-500-S",
+      "notes": "Oil filters are not interchangeable; non-spec filters can cause start-up noise or knock.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 286
+        },
+        {
+          "doc": "owner-guide",
+          "page": 287
+        },
+        {
+          "doc": "owner-guide",
+          "page": 310
+        }
+      ]
+    },
+    {
+      "item": "Engine coolant",
+      "capacity": {
+        "us": "11.7 quarts",
+        "metric_l": 11.09
+      },
+      "capacity_trailer_tow": {
+        "us": "12.83 quarts",
+        "metric_l": 12.14
+      },
+      "spec": "Ford WSS-M97B55-A",
+      "ford_product": "Motorcraft Specialty Green Engine Coolant (VC-10-A US / CVC-10-A Canada)",
+      "notes": "50/50 with distilled water (freeze protection -34°F/-36°C, boil protection 265°F/129°C). Keep between 40% and 60%. Do not mix coolant types; add the type originally in the car. Adding more than 1 quart (1 L) a month suggests a leak.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 289
+        },
+        {
+          "doc": "owner-guide",
+          "page": 290
+        },
+        {
+          "doc": "owner-guide",
+          "page": 292
+        },
+        {
+          "doc": "owner-guide",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "item": "Automatic transmission fluid (6F50)",
+      "capacity": {
+        "us": "10.0 quarts (approx. dry fill)",
+        "metric_l": 9.5
+      },
+      "spec": "MERCON V or MERCON LV — check the dipstick for which one",
+      "ford_product": "Motorcraft MERCON V (XT-5-QM) or MERCON LV (XT-10-QLV)",
+      "notes": "Check hot (about 149°F/65°C, after about 20 miles/30 km), engine running in Park, after moving through all gears. Level must be in the cross-hatch. Add in 1/2 pint (250 ml) steps. Do not drive if in the add range or not showing. No additives.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 306
+        },
+        {
+          "doc": "owner-guide",
+          "page": 307
+        },
+        {
+          "doc": "owner-guide",
+          "page": 308
+        },
+        {
+          "doc": "owner-guide",
+          "page": 312
+        },
+        {
+          "doc": "owner-guide",
+          "page": 313
+        }
+      ]
+    },
+    {
+      "item": "Power steering fluid",
+      "capacity": {
+        "us": "Between MIN and MAX on reservoir"
+      },
+      "spec": "MERCON V",
+      "ford_product": "Motorcraft MERCON V ATF (XT-5-QM)",
+      "notes": "Check at operating temperature after turning lock to lock a few times, engine off.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 305
+        },
+        {
+          "doc": "owner-guide",
+          "page": 306
+        },
+        {
+          "doc": "owner-guide",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "item": "Brake fluid",
+      "capacity": {
+        "us": "Between MIN and MAX on reservoir"
+      },
+      "spec": "DOT 3, Ford WSS-M6C62-A or WSS-M6C65-A1",
+      "ford_product": "Motorcraft High Performance DOT 3 (PM-1-C)",
+      "notes": "Level drops slowly as pads wear. Outside MIN/MAX: seek service immediately.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 306
+        },
+        {
+          "doc": "owner-guide",
+          "page": 311
+        }
+      ]
+    },
+    {
+      "item": "Rear differential fluid (AWD)",
+      "capacity": {
+        "us": "2.4 pints",
+        "metric_l": 1.15
+      },
+      "spec": "SAE 80W-90, WSP-M2C197-A",
+      "ford_product": "Motorcraft SAE 80W-90 Premium Rear Axle Lubricant (XY-80W90-QL)",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "item": "Power transfer unit fluid (AWD)",
+      "capacity": {
+        "us": "12 ounces",
+        "metric_l": 0.35
+      },
+      "spec": "SAE 75W-140 synthetic, WSL-M2C192-A",
+      "ford_product": "Motorcraft SAE 75W-140 Synthetic Rear Axle Lubricant (XY-75W140-QL)",
+      "notes": "See a dealer for checking or filling.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 312
+        },
+        {
+          "doc": "owner-guide",
+          "page": 313
+        }
+      ]
+    },
+    {
+      "item": "Windshield washer fluid",
+      "capacity": {
+        "us": "4.75 quarts",
+        "metric_l": 4.5
+      },
+      "spec": "WSB-M8B16-A2",
+      "ford_product": "Motorcraft Premium Windshield Washer Concentrate (ZC-32-A)",
+      "notes": "Use antifreeze washer fluid below 40°F (5°C). Never put washer fluid in the coolant reservoir.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 282
+        },
+        {
+          "doc": "owner-guide",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "item": "Fuel tank (FWD)",
+      "capacity": {
+        "us": "19.2 gallons",
+        "metric_l": 72.7
+      },
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 313
+        }
+      ]
+    },
+    {
+      "item": "Fuel tank (AWD)",
+      "capacity": {
+        "us": "20.8 gallons",
+        "metric_l": 78.7
+      },
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 313
+        }
+      ]
+    },
+    {
+      "item": "Fuel",
+      "spec": "Regular unleaded, 87 octane (R+M)/2, up to 10% ethanol. No E85, no metallic additives.",
+      "notes": "Premium is not recommended and can make driveability problems worse. Light occasional knock is normal; heavy knock is not. Fuel filter is lifetime (in tank), no service needed.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 294
+        },
+        {
+          "doc": "owner-guide",
+          "page": 298
+        },
+        {
+          "doc": "owner-guide",
+          "page": 299
+        }
+      ]
+    },
+    {
+      "item": "Lubricants",
+      "notes": "Door weatherstrips: silicone spray XL-6. Latches/hinges/seat tracks: multi-purpose grease XG-4 or XL-5. Lock cylinders: penetrating lubricant XL-1.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 311
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "item": "Engine air filter",
+      "part": "Motorcraft FA-1884",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 310
+        }
+      ]
+    },
+    {
+      "item": "Battery",
+      "part": "Motorcraft BXT-36R",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 310
+        }
+      ]
+    },
+    {
+      "item": "Oil filter",
+      "part": "Motorcraft FL-400-S; FL-500-S",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 310
+        }
+      ]
+    },
+    {
+      "item": "PCV valve / spark plugs",
+      "part": "Dealer item; must meet Ford spec (Motorcraft or equivalent)",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 310
+        }
+      ]
+    }
+  ]
+}

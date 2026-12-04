@@ -1,0 +1,286 @@
+{
+  "procedures": [
+    {
+      "id": "obd_temporary_faults",
+      "title": "When the check engine light may be temporary",
+      "text": "Running out of fuel, poor fuel or water in fuel, a loose fuel cap, or driving through deep water can light the service engine soon light. Fix the cause; after 3 driving cycles (cold start plus mixed city/highway driving) without the fault, the light should stay off. If it stays on, have it serviced soon.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 304
+        }
+      ]
+    },
+    {
+      "id": "im_readiness",
+      "title": "Checking emissions (I/M) readiness",
+      "text": "Key ON for 15 seconds without cranking: if the service engine soon light blinks 8 times the car is not ready for testing; solid means ready. After battery disconnection or engine/transmission service, readiness resets. Drive cycle: let the car sit 8+ hours, start, then 15 minutes of steady highway driving followed by 20 minutes of stop-and-go with at least four 30-second idles, without switching off. Repeat if still not ready.",
+      "obd": "Readiness monitors are in mode 01 PID 01.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 12
+        },
+        {
+          "doc": "owner-guide",
+          "page": 305
+        }
+      ]
+    },
+    {
+      "id": "fail_safe_cooling",
+      "title": "Fail-safe cooling (engine overheating)",
+      "text": "If coolant is lost and the engine overheats, the temperature gauge goes to red and the service engine soon light comes on. At a preset temperature the engine switches to alternating-cylinder operation to cool itself: power is limited, A/C is disabled, the engine runs rough and cannot hold high speed. If heating continues the engine shuts down completely and steering/braking get heavier. Pull off, switch off, let it cool, top up coolant if low (never open the cap hot), then get to a dealer.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 293
+        },
+        {
+          "doc": "owner-guide",
+          "page": 294
+        }
+      ]
+    },
+    {
+      "id": "battery_relearn",
+      "title": "After a battery disconnect or replacement",
+      "text": "The engine must relearn idle and fuel trim: park, brake set, P, accessories off, start and warm to operating temperature, idle 1 minute, A/C on and idle 1 minute, then in D with foot on brake idle 1 minute, then drive. It may take 10 miles (16 km) or more. The transmission also relearns shift feel (firm or soft shifts are normal). Clock and radio need resetting. Distance-to-empty average also resets.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 86
+        },
+        {
+          "doc": "owner-guide",
+          "page": 230
+        },
+        {
+          "doc": "owner-guide",
+          "page": 288
+        },
+        {
+          "doc": "owner-guide",
+          "page": 289
+        },
+        {
+          "doc": "owner-guide",
+          "page": 258
+        }
+      ]
+    },
+    {
+      "id": "check_engine_oil",
+      "title": "Checking engine oil",
+      "text": "Level ground, engine off 15 minutes, park brake on, pull dipstick, wipe, reinsert fully, read. Within the range: do not add. Below: add 5W-20. Above the top mark: overfilled, have some removed (can damage engine).",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 284
+        },
+        {
+          "doc": "owner-guide",
+          "page": 285
+        },
+        {
+          "doc": "owner-guide",
+          "page": 286
+        }
+      ]
+    },
+    {
+      "id": "check_coolant",
+      "title": "Checking coolant",
+      "text": "Engine cold. Level at FULL COLD or within the COLD FILL RANGE on the reservoir. Concentration 50/50 (test with hydrometer). Add only when cool; release pressure slowly with a cloth over the cap.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 289
+        },
+        {
+          "doc": "owner-guide",
+          "page": 290
+        },
+        {
+          "doc": "owner-guide",
+          "page": 291
+        }
+      ]
+    },
+    {
+      "id": "check_transmission_fluid",
+      "title": "Checking transmission fluid",
+      "text": "Drive about 20 miles (30 km) to reach about 149°F (65°C). Level ground, park brake, foot on brake, run through all gears, then Park with engine running. Wipe and reinsert the dipstick; level should be in the cross-hatch. If you've been towing or driving hard in heat, wait about 30 minutes for it to cool first. Overfilling can cause shift problems; high level can also be caused by overheating.",
+      "obd": "Transmission fluid temperature is a Ford mode 22 PID, not standard OBD-II.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 306
+        },
+        {
+          "doc": "owner-guide",
+          "page": 307
+        },
+        {
+          "doc": "owner-guide",
+          "page": 308
+        }
+      ]
+    },
+    {
+      "id": "power_steering",
+      "title": "Power steering noise or heavy steering",
+      "text": "Check fluid level first (between MIN and MAX, warm engine). Don't hold the wheel at full lock more than a few seconds. Wander or pull: check tyre pressure, uneven wear, worn suspension/steering parts, alignment.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 228
+        },
+        {
+          "doc": "owner-guide",
+          "page": 305
+        },
+        {
+          "doc": "owner-guide",
+          "page": 306
+        }
+      ]
+    },
+    {
+      "id": "brakes_noise",
+      "title": "Brake noise and vibration",
+      "text": "Occasional noise is normal. Metal-on-metal grinding or a continuous squeal suggests worn linings; steering wheel shudder when braking should be inspected. ABS pump noise and pedal pulsation during hard stops are normal.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 221
+        }
+      ]
+    },
+    {
+      "id": "advancetrac_self_check",
+      "title": "Noise just after starting off",
+      "text": "During the AdvanceTrac self-check some drivers notice slight brake movement or a rumble/grinding noise after startup and when first driving off. This is normal.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 225
+        }
+      ]
+    },
+    {
+      "id": "hard_start",
+      "title": "Engine won't start",
+      "text": "Don't press the accelerator when starting. If it fails, key off, wait 10 seconds, try again. If still no start, hold the accelerator to the floor while cranking (clears a flooded engine). After running out of fuel, cycle the key OFF/ON several times; about 1 gallon (3.8 L) is normally enough to restart. After an accident, reset the fuel pump shut-off switch (left side of cargo area). Push-starting is not possible.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 218
+        },
+        {
+          "doc": "owner-guide",
+          "page": 219
+        },
+        {
+          "doc": "owner-guide",
+          "page": 244
+        },
+        {
+          "doc": "owner-guide",
+          "page": 258
+        },
+        {
+          "doc": "owner-guide",
+          "page": 299
+        }
+      ]
+    },
+    {
+      "id": "jump_start",
+      "title": "Jump starting",
+      "text": "12 V only; don't disconnect the dead car's battery. Heater fan on in both cars. Connect: + to dead battery +, other + to booster +, − to booster −, final − to bare engine metal on the dead car away from the battery. Start booster, run at moderately raised speed, start dead car, run both 3 minutes, remove cables in reverse order. Let it idle several minutes to relearn idle.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 258
+        },
+        {
+          "doc": "owner-guide",
+          "page": 259
+        },
+        {
+          "doc": "owner-guide",
+          "page": 260
+        },
+        {
+          "doc": "owner-guide",
+          "page": 261
+        },
+        {
+          "doc": "owner-guide",
+          "page": 262
+        }
+      ]
+    },
+    {
+      "id": "fuel_quality",
+      "title": "Rough idle, hesitation or hard starting",
+      "text": "Try a different brand of regular 87 unleaded. Premium can make these problems worse. Don't use aftermarket fuel additives.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 298
+        },
+        {
+          "doc": "owner-guide",
+          "page": 299
+        }
+      ]
+    },
+    {
+      "id": "tpms_reset",
+      "title": "Low tyre pressure light won't go out",
+      "text": "Inflate to the door-label pressure, then drive at least 2 minutes above 20 mph (32 km/h). The sensor is inside each wheel opposite the valve stem; replacement wheels/tyres can stop TPMS working.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 199
+        },
+        {
+          "doc": "owner-guide",
+          "page": 201
+        }
+      ]
+    },
+    {
+      "id": "power_liftgate_reset",
+      "title": "Power liftgate misbehaving",
+      "text": "After low/dead battery, battery disconnect or manual close: disconnect battery 20 seconds, reconnect, manually close and latch, then power-open with the key fob or dash button. A single chime on close means not in Park, low battery voltage, or moving over 3 mph.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 96
+        },
+        {
+          "doc": "owner-guide",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "brake_shift_interlock",
+      "title": "Shifter stuck in Park",
+      "text": "With the brake pressed and key ON the shifter should leave Park. If not: park brake on, key out, pry the cover off the interlock access hole on the console, press down with a screwdriver while moving to Neutral. Likely a blown fuse or brake lamp fault.",
+      "sources": [
+        {
+          "doc": "owner-guide",
+          "page": 228
+        },
+        {
+          "doc": "owner-guide",
+          "page": 229
+        }
+      ]
+    }
+  ]
+}

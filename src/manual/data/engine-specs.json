@@ -1,0 +1,61 @@
+{
+  "engine": "3.5L DOHC V6 (Duratec 35)",
+  "displacement_cu_in": 214,
+  "required_fuel": "87 octane",
+  "firing_order": "1-4-2-5-3-6",
+  "spark_plug_gap": {
+    "in": "0.050-0.057",
+    "mm": "1.29-1.45"
+  },
+  "ignition": "Coil on plug",
+  "compression_ratio": "10.3:1",
+  "transmission": "6F50 6-speed automatic (code J on the door-pillar label)",
+  "drivebelts": "Short belt on first pulley groove (closest to engine); long belt on second groove.",
+  "sources": [
+    {
+      "doc": "owner-guide",
+      "page": 314
+    },
+    {
+      "doc": "owner-guide",
+      "page": 316
+    }
+  ],
+  "wheel_lug_torque": {
+    "lb_ft": 100,
+    "nm": 135,
+    "socket": "3/4 in (19 mm)",
+    "stud": "1/2 x 20",
+    "note": "Retighten within 100 miles (160 km) after any wheel disturbance.",
+    "sources": [
+      {
+        "doc": "owner-guide",
+        "page": 257
+      }
+    ]
+  },
+  "towing": {
+    "note": "Class I: 0-2000 lb (0-907 kg) trailer, 200 lb tongue. Class II (trailer tow package): 0-3500 lb (0-1588 kg), 350 lb tongue. Max GCWR FWD 7250/8420 lb, AWD 7450/8620 lb (Class I/II). Tongue weight 10-15% of trailer.",
+    "sources": [
+      {
+        "doc": "owner-guide",
+        "page": 212
+      },
+      {
+        "doc": "owner-guide",
+        "page": 214
+      }
+    ]
+  },
+  "flat_towing": "FWD: all four wheels down or front wheels on a dolly. AWD: all four down or all four up; never a front-wheel dolly (damages AWD). Four-down: forward only, Neutral, key in accessory, max 65 mph (105 km/h), run engine 5 minutes each day and at each fuel stop.",
+  "flat_towing_sources": [
+    {
+      "doc": "owner-guide",
+      "page": 214
+    },
+    {
+      "doc": "owner-guide",
+      "page": 215
+    }
+  ]
+}

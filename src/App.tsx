@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ConnectPanel } from "./components/ConnectPanel";
 import { StatusBar } from "./components/StatusBar";
-import { LiveTable } from "./components/LiveTable";
+import { LiveDashboard } from "./dashboard/Dashboard";
 import { AdapterConsole } from "./components/AdapterConsole";
 import { useObd } from "./obd/ObdProvider";
 
@@ -41,7 +41,7 @@ export function App() {
       </nav>
 
       <main>
-        {tab === "live" && <LiveTable />}
+        {tab === "live" && <LiveDashboard />}
         {tab === "codes" && (
           <section className="card muted">
             <p>The trouble code reader with plain-English explanations is being built separately and will appear here.</p>

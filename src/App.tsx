@@ -23,8 +23,9 @@ function rememberHeadUnit(on: boolean) {
   }
 }
 import { TroubleCodesScreen } from "./dtc/TroubleCodesScreen";
+import { ComfortControl } from "./comfort/ComfortControl";
 
-type Tab = "live" | "codes" | "adapter";
+type Tab = "live" | "codes" | "comfort" | "adapter";
 
 /**
  * App shell. The gauge dashboard (src/dashboard/) and the trouble-code screen
@@ -60,6 +61,7 @@ export function App() {
           [
             ["live", "Live data"],
             ["codes", "Trouble codes"],
+            ["comfort", "Climate control (beta)"],
             ["adapter", "Adapter"],
           ] as [Tab, string][]
         ).map(([id, label]) => (
@@ -74,6 +76,7 @@ export function App() {
         {tab === "codes" && (
           <TroubleCodesScreen sendCommand={connection && connected ? connection.sendCommand : undefined} />
         )}
+        {tab === "comfort" && <ComfortControl />}
         {tab === "adapter" && <AdapterConsole />}
       </main>
     </div>

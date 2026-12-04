@@ -94,3 +94,49 @@ describe("LiveDataSource", () => {
     expect(rpm.value).toBeGreaterThan(500);
   });
 });
+
+describe("simulated oxygen sensors", () => {
+  /** Sample the warm car's O2 sensors over a few simulated seconds. */
+  function sampleO2(scenario: ScenarioId) {
+    let t = 0;
+    const sim = new SimulatedElm327({ scenario, latencyMs: 0, now: () => t });
+    const car = sim.car;
+    car.state.coolantC = 90;
+    const out: number[][] = [];
+    // Stay inside the idle part of the drive loop (0-12 s).
+    for (t = 1000; t < 11000; t += 50) {
+      car.update(t);
+      car.state.coolantC = 90;
+      out.push([...car.state.o2]);
+    }
+    return out;
+  }
+  const crossings = (xs: number[]) => xs.slice(1).filter((v, i) => (v > 0.45) !== (xs[i] > 0.45)).length;
+
+  it("front sensors switch, rear sensors stay steady when healthy", () => {
+    const o2 = sampleO2("healthy");
+    expect(crossings(o2.map((x) => x[0]))).toBeGreaterThan(10);
+    expect(crossings(o2.map((x) => x[1]))).toBe(0);
+    expect(Math.min(...o2.map((x) => x[1]))).toBeGreaterThan(0.6);
+  });
+
+  it("lean scenario reads mostly lean up front", () => {
+    const front = sampleO2("lean").map((x) => x[0]);
+    expect(front.filter((v) => v < 0.3).length / front.length).toBeGreaterThan(0.7);
+  });
+
+  it("worn converter makes bank 1 rear copy the front", () => {
+    const o2 = sampleO2("cat");
+    expect(crossings(o2.map((x) => x[1]))).toBeGreaterThan(10);
+    expect(crossings(o2.map((x) => x[3]))).toBe(0);
+  });
+
+  it("answers the O2 PIDs over the wire", async () => {
+    const conn = new ObdConnection(fastSim());
+    await conn.connect();
+    expect(await conn.getSupportedPids()).toEqual(expect.arrayContaining(["0113", "0114", "0115", "0118", "0119"]));
+    const [m] = await conn.query("0115");
+    expect(m.length).toBe(4);
+    expect(m[3]).toBe(0xff);
+  });
+});

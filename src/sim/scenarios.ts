@@ -5,7 +5,7 @@
  * at what those faults look like, good enough for testing the screens.
  */
 
-export type ScenarioId = "healthy" | "lean" | "misfire" | "evap" | "keyOn" | "ignitionOff";
+export type ScenarioId = "healthy" | "lean" | "misfire" | "cat" | "evap" | "keyOn" | "ignitionOff";
 
 export interface Scenario {
   id: ScenarioId;
@@ -22,6 +22,8 @@ export interface Scenario {
   leanBias?: number;
   /** RPM wobble at idle, in rpm. */
   roughIdle?: number;
+  /** Catalytic converter worn out on bank 1: the downstream O2 sensor copies the upstream one. */
+  catWornBank1?: boolean;
 }
 
 export const SCENARIOS: Scenario[] = [
@@ -53,6 +55,16 @@ export const SCENARIOS: Scenario[] = [
     engineRunning: true,
     ecuAwake: true,
     roughIdle: 90,
+  },
+  {
+    id: "cat",
+    label: "Worn catalytic converter (P0420)",
+    description: "Check engine light on. Bank 1's rear oxygen sensor switches like the front one, a sign the converter no longer stores oxygen.",
+    stored: ["P0420"],
+    pending: [],
+    engineRunning: true,
+    ecuAwake: true,
+    catWornBank1: true,
   },
   {
     id: "evap",

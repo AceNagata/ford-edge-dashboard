@@ -38,6 +38,14 @@ export const PIDS: PidDef[] = [
   { pid: "010F", name: "Intake air temperature", short: "IAT", unit: "°C", bytes: 1, decode: (d) => d[0] - 40 },
   { pid: "0110", name: "Mass air flow", short: "MAF", unit: "g/s", bytes: 2, decode: (d) => word(d) / 100 },
   { pid: "0111", name: "Throttle position", short: "Throttle", unit: "%", bytes: 1, decode: (d) => pct(d[0]) },
+  // O2 sensors present (PID 13): bitmap, bank 1 sensors 1-4 in bits 0-3, bank 2 in bits 4-7.
+  { pid: "0113", name: "Oxygen sensors present", short: "O2 present", unit: "bitmap", bytes: 1, decode: (d) => d[0] },
+  // Narrowband O2 sensors. Byte A = volts * 200. Byte B (fuel trim, 0xFF = not used) is ignored here.
+  // Sensor 1 sits before the catalytic converter, sensor 2 after it.
+  { pid: "0114", name: "O2 sensor bank 1, sensor 1 (upstream)", short: "O2 B1S1", unit: "V", bytes: 2, decode: (d) => d[0] / 200 },
+  { pid: "0115", name: "O2 sensor bank 1, sensor 2 (downstream)", short: "O2 B1S2", unit: "V", bytes: 2, decode: (d) => d[0] / 200 },
+  { pid: "0118", name: "O2 sensor bank 2, sensor 1 (upstream)", short: "O2 B2S1", unit: "V", bytes: 2, decode: (d) => d[0] / 200 },
+  { pid: "0119", name: "O2 sensor bank 2, sensor 2 (downstream)", short: "O2 B2S2", unit: "V", bytes: 2, decode: (d) => d[0] / 200 },
   { pid: "011F", name: "Time since engine start", short: "Run time", unit: "s", bytes: 2, decode: word },
   { pid: "0121", name: "Distance driven with check engine light on", short: "Dist MIL", unit: "km", bytes: 2, decode: word },
   { pid: "012F", name: "Fuel level", short: "Fuel", unit: "%", bytes: 1, decode: (d) => pct(d[0]) },

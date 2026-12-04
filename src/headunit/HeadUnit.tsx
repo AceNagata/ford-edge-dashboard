@@ -58,7 +58,7 @@ function save(key: string, v: string) {
 }
 
 /** Latest value per PID from the current live source, while `active`. */
-function useLiveValues(active: boolean): Record<string, number> {
+export function useLiveValues(active: boolean): Record<string, number> {
   const { live } = useObd();
   const [values, setValues] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -81,7 +81,7 @@ function useLiveValues(active: boolean): Record<string, number> {
 }
 
 /** Doors, blinkers and tires. Only the simulator provides these for now (see body.ts). */
-function useBody(simulated: boolean): BodyState | null {
+export function useBody(simulated: boolean): BodyState | null {
   const [b, setB] = useState<BodyState | null>(null);
   useEffect(() => {
     if (!simulated) {
@@ -225,7 +225,7 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
 
 // ---------------------------------------------------------------- top bar
 
-function useClock() {
+export function useClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 10_000);
@@ -361,7 +361,7 @@ function fmtTime(s: number) {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 }
 
-function Media({ player }: { player: MediaPlayer }) {
+export function Media({ player }: { player: MediaPlayer }) {
   const { state } = player;
   const t = state.tracks[state.index];
   const fileRef = useRef<HTMLInputElement>(null);
@@ -453,7 +453,7 @@ function Media({ player }: { player: MediaPlayer }) {
 
 // ---------------------------------------------------------------- phone projection
 
-function Phone() {
+export function Phone() {
   const [pkg, setPkg] = useState(() => load("projectionPkg") ?? DEFAULT_PROJECTION_PACKAGE);
   const url = intentUrl(pkg);
   const android = isAndroid();
@@ -543,7 +543,7 @@ function PackageField({ label, value, onChange }: { label: string; value: string
 
 // ---------------------------------------------------------------- climate
 
-function Climate({ values }: { values: Record<string, number> }) {
+export function Climate({ values }: { values: Record<string, number> }) {
   const outside = values["0146"];
   const coolant = values["0105"];
   const { settings } = useSettings();
@@ -568,7 +568,7 @@ function Climate({ values }: { values: Record<string, number> }) {
 
 // ---------------------------------------------------------------- steering wheel
 
-function Wheel({ lastPress, onPress }: { lastPress: { action: WheelAction; via: string; t: number } | null; onPress: (a: WheelAction) => void }) {
+export function Wheel({ lastPress, onPress }: { lastPress: { action: WheelAction; via: string; t: number } | null; onPress: (a: WheelAction) => void }) {
   const [flash, setFlash] = useState<WheelAction | null>(null);
   useEffect(() => {
     if (!lastPress) return;

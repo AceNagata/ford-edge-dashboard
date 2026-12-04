@@ -4,7 +4,7 @@ import { StatusBar } from "./components/StatusBar";
 import { LiveDashboard } from "./dashboard/Dashboard";
 import { AdapterConsole } from "./components/AdapterConsole";
 import { useObd } from "./obd/ObdProvider";
-import { HeadUnit } from "./headunit/HeadUnit";
+import { InDash } from "./portrait/InDash";
 
 function initialHeadUnit(): boolean {
   if (new URLSearchParams(location.search).has("headunit")) return true;
@@ -45,7 +45,7 @@ export function App() {
     rememberHeadUnit(on);
   };
 
-  if (headUnit) return <HeadUnit onExit={() => toggleHeadUnit(false)} />;
+  if (headUnit) return <InDash onExit={() => toggleHeadUnit(false)} />;
 
   return (
     <div className="app">

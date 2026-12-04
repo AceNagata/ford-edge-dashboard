@@ -53,10 +53,17 @@ export function CustomizePanel({ compact = false }: { compact?: boolean }) {
         </Group>
 
         <Group title="Layout">
-          <Field label="In-dash: car on the">
+          <Field label="In-dash screen shape">
+            <Seg value={s.screenShape} onChange={(screenShape) => update({ screenShape })} options={[["auto", "Auto"], ["landscape", "Wide"], ["portrait", "Tall"]]} />
+          </Field>
+          <Field label="Tall screen layout">
+            <Seg value={s.portraitLayout} onChange={(portraitLayout) => update({ portraitLayout })} options={[["car-top", "Car on top"], ["feed", "Card feed"], ["phone-top", "Phone on top"]]} />
+          </Field>
+          <p className="cz-hint">Auto uses the tall layout when the screen is taller than it is wide, like a vertical head unit or a phone held upright.</p>
+          <Field label="Wide screen: car on the">
             <Seg value={s.carSide} onChange={(carSide) => update({ carSide })} options={[["left", "Left"], ["right", "Right"]]} />
           </Field>
-          <Field label="In-dash: car size">
+          <Field label="Wide screen: car size">
             <Seg value={s.carSize} onChange={(carSize) => update({ carSize })} options={[["balanced", "Balanced"], ["large", "Large"]]} />
           </Field>
           <Toggle label="Phone layout: show the 3D car" on={s.showCarOnPhone} onChange={(showCarOnPhone) => update({ showCarOnPhone })} />

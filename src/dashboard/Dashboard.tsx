@@ -7,14 +7,35 @@ import { DASHBOARD_PIDS, PIDS, toDisplay, type UnitSystem } from './pids';
 import { Gauge, type Zone } from './Gauge';
 import { LineChart, type Series } from './LineChart';
 import { analyze, type Finding } from './health';
+import { useSettings } from '../settings/SettingsProvider';
+import { Icon } from '../components/Icon';
 
 const WINDOW_MS = 60_000;
 const FRAME_MS = 100;
 
 /** Live tab: the dashboard fed by the app's current connection (car or simulator). */
 export function LiveDashboard() {
-  const { live, sim } = useObd();
-  if (!live) return <div className="dash"><section className="card"><p className="muted">Connect to the car (or start the simulator) to see live gauges.</p></section></div>;
+  const { live, sim, snapshot } = useObd();
+  const responding = snapshot.state === 'connected' && !!snapshot.info?.carResponding;
+  // Keep showing the last readings after a dropped link, marked as old (see the stale banner).
+  if (!live || (!responding && snapshot.state !== 'error')) {
+    const waiting = snapshot.state === 'connected' || snapshot.state === 'connecting';
+    return (
+      <div className="dash">
+        <section className="card dash-empty">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+            <path d="M4 17a8 8 0 1 1 16 0 M12 17l4-5" />
+          </svg>
+          <h3>{waiting ? 'Waiting for the car' : 'No live data yet'}</h3>
+          <p className="muted">
+            {waiting
+              ? 'Gauges appear as soon as the engine computer answers. Turn the key to ON if you haven\'t.'
+              : 'Connect the adapter above, or try the simulator, to see engine speed, temperatures, fuel trims and oxygen sensors live.'}
+          </p>
+        </section>
+      </div>
+    );
+  }
   return <Dashboard source={live} simulated={!!sim} />;
 }
 
@@ -27,7 +48,12 @@ interface Props {
 export function Dashboard({ source, simulated }: Props) {
   const buf = useMemo(() => new SampleBuffer(WINDOW_MS), []);
   const [now, setNow] = useState(Date.now());
-  const [units, setUnits] = useState<UnitSystem>(() => (load('units') as UnitSystem) ?? 'us');
+  // Units live in Customize so every screen agrees; the toggle here changes the same setting.
+  const { settings, update } = useSettings();
+  const units: UnitSystem = settings.units;
+  const setUnits = (u: UnitSystem) => update({ units: u });
+  const { snapshot } = useObd();
+  const lost = snapshot.state !== 'connected';
   const [supported, setSupported] = useState<Set<string> | null>(null);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -46,7 +72,6 @@ export function Dashboard({ source, simulated }: Props) {
     return () => { alive = false; off(); clearInterval(timer); };
   }, [source, buf]);
 
-  useEffect(() => save('units', units), [units]);
 
   const shown = (pid: string) => !supported || supported.has(pid);
   const disp = (pid: string) => {
@@ -58,6 +83,8 @@ export function Dashboard({ source, simulated }: Props) {
   });
 
   const findings = analyze(buf);
+  const lastAt = Math.max(0, ...DASHBOARD_PIDS.map((p) => buf.get(p).at(-1)?.t ?? 0));
+  const staleFor = lastAt ? Math.round((now - lastAt) / 1000) : 0;
   const usTemp = (c: number) => (units === 'us' ? (c * 9) / 5 + 32 : c);
 
   const gauges: { pid: string; zones?: Zone[] }[] = [
@@ -87,6 +114,17 @@ export function Dashboard({ source, simulated }: Props) {
         </div>
         <button onClick={() => setPaused((p) => !p)}>{paused ? 'Resume' : 'Pause'}</button>
       </div>
+
+      {(lost || (!paused && staleFor >= 5)) && (
+        <div className="callout warn dash-stale" role="status">
+          <Icon name="alert" />
+          <p>
+            {lost
+              ? 'The adapter is disconnected. These are the last readings. Reconnect to resume.'
+              : `No new readings for ${staleFor} seconds. The adapter may be busy, out of range, or the key was turned off.`}
+          </p>
+        </div>
+      )}
 
       <Findings items={findings} />
 
@@ -134,16 +172,16 @@ export function Dashboard({ source, simulated }: Props) {
 }
 
 function Findings({ items }: { items: Finding[] }) {
-  if (!items.length) return <section className="findings card"><p className="muted">Waiting for data from the engine…</p></section>;
+  if (!items.length) return <section className="findings card"><p className="muted dash-loading">Reading the engine…</p></section>;
   const order = { critical: 0, warning: 1, info: 2, good: 3 };
-  const icon = { critical: '⛔', warning: '⚠️', info: 'ℹ️', good: '✓' };
+  const label = { critical: 'Act now', warning: 'Check', info: 'Note', good: 'OK' };
   return (
     <section className="findings card" aria-live="polite">
       <h3>What the data says</h3>
       <ul>
         {[...items].sort((a, b) => order[a.level] - order[b.level]).map((f) => (
           <li key={f.id} className={f.level}>
-            <span className={`dash-status ${f.level}`}>{icon[f.level]} {f.level === 'good' ? 'OK' : f.level}</span>
+            <span className={`dash-status ${f.level}`}>{label[f.level]}</span>
             <div><strong>{f.title}</strong> {f.guess && <span className="guess" title="Rule of thumb, not a Ford spec">guess</span>}<br /><span className="muted">{f.detail}</span></div>
           </li>
         ))}
@@ -154,5 +192,3 @@ function Findings({ items }: { items: Finding[] }) {
 }
 
 const convert = (pts: { t: number; v: number }[], k: number) => (k === 1 ? pts : pts.map((p) => ({ t: p.t, v: p.v * k })));
-function load(k: string) { try { return localStorage.getItem('dash.' + k); } catch { return null; } }
-function save(k: string, v: string) { try { localStorage.setItem('dash.' + k, v); } catch { /* ignore */ } }

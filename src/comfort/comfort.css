@@ -1,12 +1,12 @@
 .cc h2, .cc h3 { margin: 0 0 8px; }
-.cc-safety { border-color: var(--warn, #f0b44c); }
+.cc-safety { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); background: color-mix(in srgb, var(--warn-bg) 60%, var(--card)); }
 .cc-rules { margin: 8px 0 0; padding-left: 20px; }
 .cc-rules li { margin: 2px 0; }
 .cc button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .cc-check, .cc-arm { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; cursor: pointer; }
 .cc-arm { align-items: center; font-weight: 600; margin: 0; }
 .cc-check input, .cc-arm input { width: 22px; height: 22px; flex: none; }
-.cc-error { color: #e5484d; }
+.cc-error { color: var(--bad); }
 .cc-notice { margin: 10px 0; font-weight: 600; }
 .cc-group { margin: 10px 0; }
 .cc-label { display: block; color: var(--muted); font-size: 0.85em; margin-bottom: 6px; }
@@ -21,12 +21,16 @@
 .cc-bytes { display: block; }
 .cc-actions { white-space: nowrap; }
 .cc-actions button { margin: 0 4px 4px 0; }
-.cc-file { position: relative; overflow: hidden; display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.cc-file { position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 36px; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 4px 12px; cursor: pointer; font-size: 0.875rem; }
 .cc-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .cc-badge { font-size: 0.8em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.cc-display { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; padding: 10px 12px; border-radius: 10px; background: #0a1a12; color: #7dffb0; font-family: ui-monospace, monospace; }
+.cc-display { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; padding: 12px 14px; border-radius: var(--radius-s); background: #0a1a12; color: #7dffb0; font-family: ui-monospace, monospace; }
 .cc-temp { font-size: 1.8em; font-weight: 700; }
 @media (max-width: 560px) {
   .cc-table thead { display: none; }
   .cc-table tr, .cc-table td { display: block; }
 }
+
+.cc .card h3 { font-size: 1rem; }
+.cc .row > input { min-width: 160px; }
+.cc select { width: auto; }

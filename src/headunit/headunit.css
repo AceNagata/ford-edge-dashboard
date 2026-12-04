@@ -25,6 +25,7 @@
   --text: var(--hu-text);
   --muted: var(--hu-muted);
   --line: var(--hu-line);
+  --card-2: var(--hu-panel-2);
   --accent: var(--hu-accent);
   --accent-text: var(--hu-accent-text);
 }
@@ -44,8 +45,9 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-height: 72px;
+  min-height: 60px;
   padding: 6px 2px;
+  justify-content: center;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -53,6 +55,8 @@
   font-size: 0.8rem;
 }
 .hu-nav.on { background: var(--hu-panel-2); color: var(--hu-text); box-shadow: inset 3px 0 0 var(--hu-accent); }
+.hu-nav.on .icon { color: var(--hu-accent); }
+.hu-nav { transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
 .hu-icon { font-size: 1.6rem; line-height: 1; }
 .hu-exit { margin-top: auto; }
 .hu-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -108,13 +112,17 @@
 .big-link { padding: 0 28px; }
 
 /* Home */
-.hu-home { height: 100%; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr auto auto; gap: 12px; }
-.hu-speed { grid-row: 1 / span 3; display: flex; flex-direction: column; justify-content: center; cursor: pointer; }
+.hu-home { height: 100%; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr auto; gap: 12px; }
+.hu-speed { grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: center; cursor: pointer; }
 .hu-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin-top: 20px; }
 .hu-stat { display: flex; flex-direction: column; }
 .hu-val { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hu-now { cursor: pointer; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.hu-launch { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 600; min-height: 72px; cursor: pointer; }
+.hu-launches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hu-launch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; font-weight: 600; min-height: 96px; cursor: pointer; text-align: center; padding: 12px 6px; }
+.hu-status { border: 0; background: var(--hu-panel-2); min-height: 36px; cursor: pointer; }
+.hu-connect-cta { position: absolute; left: 18px; top: 150px; gap: 8px; }
+.hu-scroll .dtc { padding: 0; }
 .hu-icon-lg { font-size: 1.8rem; color: var(--hu-accent); }
 
 /* Media */

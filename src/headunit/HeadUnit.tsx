@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import "./headunit.css";
 import { useObd } from "../obd/ObdProvider";
 import { ConnectPanel } from "../components/ConnectPanel";
@@ -8,6 +8,10 @@ import { CustomizePanel } from "../settings/CustomizePanel";
 import { SpeedReadout } from "../settings/SpeedReadout";
 import { useSettings } from "../settings/SettingsProvider";
 import { tempIn, tempUnit } from "../settings/settings";
+import { TroubleCodesScreen } from "../dtc/TroubleCodesScreen";
+import { StatusBar } from "../components/StatusBar";
+import { Icon, type IconName } from "../components/Icon";
+import { connectionStatus } from "../components/connectionStatus";
 // three.js is big, so the 3D view loads separately.
 const CarScene = lazy(() => import("./CarScene").then((m) => ({ default: m.CarScene })));
 import { DOOR_NAMES, LOW_PSI, TIRE_NAMES, UNKNOWN_BODY, lowTires, openDoors, simulateBody, type BodyState } from "./body";
@@ -24,17 +28,19 @@ import {
   isValidPackage,
 } from "./projection";
 
-type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car" | "style";
+type Screen = "home" | "media" | "climate" | "phone" | "wheel" | "car" | "codes" | "style";
 
-const SCREENS: { id: Screen; label: string; icon: string }[] = [
-  { id: "home", label: "Home", icon: "⌂" },
-  { id: "media", label: "Media", icon: "♫" },
-  { id: "phone", label: "Phone", icon: "◱" },
-  { id: "climate", label: "Climate", icon: "❄" },
-  { id: "car", label: "Car", icon: "⏱" },
-  { id: "wheel", label: "Wheel", icon: "◎" },
-  { id: "style", label: "Style", icon: "✎" },
+const SCREENS: { id: Screen; label: string; icon: IconName }[] = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "car", label: "Car", icon: "gauge" },
+  { id: "codes", label: "Codes", icon: "alert" },
+  { id: "climate", label: "Climate", icon: "fan" },
+  { id: "media", label: "Media", icon: "music" },
+  { id: "phone", label: "Phone", icon: "phone" },
+  { id: "wheel", label: "Wheel", icon: "wheel" },
+  { id: "style", label: "Style", icon: "brush" },
 ];
+const SCREEN_IDS = SCREENS.map((s) => s.id);
 
 /** Screens the MEDIA wheel button cycles through. */
 const SOURCE_CYCLE: Screen[] = ["home", "media", "phone"];
@@ -106,12 +112,15 @@ export interface HeadUnitProps {
  * (built for 1024×600 and 1280×720 Android head units).
  */
 export function HeadUnit({ onExit }: HeadUnitProps) {
-  const { snapshot, sim } = useObd();
-  const [screen, setScreen] = useState<Screen>(() => (load("screen") as Screen) ?? "home");
+  const { snapshot, sim, connection } = useObd();
+  const [screen, setScreen] = useState<Screen>(() => {
+    const saved = load("screen") as Screen | null;
+    return saved && SCREEN_IDS.includes(saved) ? saved : "home";
+  });
   const player = useMediaPlayer();
   const [lastPress, setLastPress] = useState<{ action: WheelAction; via: string; t: number } | null>(null);
   const values = useLiveValues(screen !== "car");
-  const body = useBody(!!sim && snapshot.state === "connected" && screen === "home");
+  const body = useBody(!!sim && snapshot.state === "connected" && !!snapshot.info?.carResponding && screen === "home");
   const screenRef = useRef(screen);
   screenRef.current = screen;
 
@@ -187,23 +196,19 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
     <div className="hu">
       <nav className="hu-rail" aria-label="Screens">
         {SCREENS.map((s) => (
-          <button key={s.id} className={screen === s.id ? "hu-nav on" : "hu-nav"} aria-current={screen === s.id} onClick={() => go(s.id)}>
-            <span className="hu-icon" aria-hidden>
-              {s.icon}
-            </span>
+          <button key={s.id} className={screen === s.id ? "hu-nav on" : "hu-nav"} aria-current={screen === s.id ? "page" : undefined} onClick={() => go(s.id)}>
+            <Icon name={s.icon} size={26} />
             {s.label}
           </button>
         ))}
         <button className="hu-nav hu-exit" onClick={onExit} title="Back to the phone layout">
-          <span className="hu-icon" aria-hidden>
-            ⇱
-          </span>
+          <Icon name="exit" size={24} />
           Exit
         </button>
       </nav>
 
       <div className="hu-body">
-        <TopBar values={values} connected={connected} simulated={!!sim} player={player} />
+        <TopBar values={values} simulated={!!sim} player={player} onStatus={() => go("car")} />
         <main className="hu-main">
           {screen === "home" && <Home values={values} connected={connected} body={body} player={player} go={go} />}
           {screen === "media" && <Media player={player} />}
@@ -212,7 +217,14 @@ export function HeadUnit({ onExit }: HeadUnitProps) {
           {screen === "car" && (
             <div className="hu-scroll">
               <ConnectPanel />
+              {connected && <StatusBar onOpenCodes={() => go("codes")} />}
               <LiveDashboard />
+            </div>
+          )}
+          {screen === "codes" && (
+            <div className="hu-scroll">
+              {!(connected && snapshot.info?.carResponding) && <ConnectPanel />}
+              <TroubleCodesScreen autoRead sendCommand={connection && connected && snapshot.info?.carResponding ? connection.sendCommand : undefined} />
             </div>
           )}
           {screen === "style" && <CustomizePanel />}
@@ -235,8 +247,10 @@ function useClock() {
 }
 
 
-function TopBar({ values, connected, simulated, player }: { values: Record<string, number>; connected: boolean; simulated: boolean; player: MediaPlayer }) {
+function TopBar({ values, simulated, player, onStatus }: { values: Record<string, number>; simulated: boolean; player: MediaPlayer; onStatus: () => void }) {
   const now = useClock();
+  const { snapshot } = useObd();
+  const status = connectionStatus(snapshot, simulated);
   const { settings } = useSettings();
   const outside = values["0146"];
   const t = player.state.tracks[player.state.index];
@@ -246,10 +260,10 @@ function TopBar({ values, connected, simulated, player }: { values: Record<strin
       {outside != null && <span className="hu-chip">Outside {Math.round(tempIn(outside, settings.units))}{tempUnit(settings.units)}</span>}
       {t && player.state.playing && <span className="hu-chip hu-ellipsis">♫ {trackTitle(t.name)}</span>}
       <span className="hu-spacer" />
-      <span className={connected ? "hu-chip ok" : "hu-chip"}>
-        <span className="hu-dot" aria-hidden />
-        {connected ? (simulated ? "Simulator" : "Car connected") : "Not connected"}
-      </span>
+      <button className={`chip hu-status tone-${status.tone}`} onClick={onStatus} title="Connection">
+        <span className={`status-dot tone-${status.tone}`} aria-hidden />
+        {status.label}
+      </button>
     </header>
   );
 }
@@ -304,16 +318,20 @@ function Home({
             </span>
           ))}
         </div>
-        <div className="hu-stats" onClick={() => go("car")} role="button" tabIndex={0}>
+        <div className="hu-stats" onClick={() => go("car")} onKeyDown={activate(() => go("car"))} role="button" tabIndex={0} aria-label="Open live data">
           <Stat label="RPM" value={fmt(values["010C"], (v) => Math.round(v).toLocaleString())} />
           <Stat label="Coolant" value={fmt(values["0105"], (v) => `${Math.round(tempIn(v, st.units))}${tempUnit(st.units)}`)} />
           <Stat label="Fuel" value={fmt(values["012F"], (v) => `${Math.round(v)}%`)} />
           <Stat label="Battery" value={fmt(values["0142"], (v) => `${v.toFixed(1)} V`)} />
         </div>
-        {!connected && <p className="hu-hint hu-hint-float">Open Car to connect the adapter or start the simulator.</p>}
+        {!connected && (
+          <button className="hu-btn primary hu-connect-cta" onClick={() => go("car")}>
+            <Icon name="bluetooth" size={20} /> Connect
+          </button>
+        )}
       </section>
 
-      <section className="hu-tile hu-now" onClick={() => go("media")} role="button" tabIndex={0}>
+      <section className="hu-tile hu-now" onClick={() => go("media")} onKeyDown={activate(() => go("media"))} role="button" tabIndex={0} aria-label="Open media">
         <div className="hu-label">Now playing</div>
         <div className="hu-title hu-ellipsis">{t ? trackTitle(t.name) : "No music loaded"}</div>
         <div className="hu-row" onClick={(e) => e.stopPropagation()}>
@@ -329,21 +347,31 @@ function Home({
         </div>
       </section>
 
-      <button className="hu-tile hu-launch" onClick={() => go("phone")}>
-        <span className="hu-icon-lg" aria-hidden>
-          ◱
-        </span>
-        CarPlay / Android Auto
-      </button>
-      <button className="hu-tile hu-launch" onClick={() => go("climate")}>
-        <span className="hu-icon-lg" aria-hidden>
-          ❄
-        </span>
-        Climate
-      </button>
+      <div className="hu-launches">
+        <button className="hu-tile hu-launch" onClick={() => go("phone")}>
+          <Icon name="phone" size={28} className="hu-icon-lg" />
+          CarPlay / AA
+        </button>
+        <button className="hu-tile hu-launch" onClick={() => go("climate")}>
+          <Icon name="fan" size={28} className="hu-icon-lg" />
+          Climate
+        </button>
+        <button className="hu-tile hu-launch" onClick={() => go("codes")}>
+          <Icon name="alert" size={28} className="hu-icon-lg" />
+          Codes
+        </button>
+      </div>
     </div>
   );
 }
+
+/** Enter or Space on a div that acts as a button. */
+const activate = (fn: () => void) => (e: ReactKeyboardEvent) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fn();
+  }
+};
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (

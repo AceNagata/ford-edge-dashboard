@@ -19,7 +19,7 @@ export function SpeedReadout({ kmh, units, style }: { kmh: number | undefined; u
           <circle className="speed-fill" cx="60" cy="60" r={r} strokeDasharray={`${len * frac} 999`} transform="rotate(150 60 60)" />
         </svg>
         <div className="speed-dial-text">
-          <div className="hu-big">{text}</div>
+          <div className={v == null ? "hu-big empty" : "hu-big"}>{text}</div>
           <div className="hu-label">{unit}</div>
         </div>
       </div>
@@ -27,7 +27,7 @@ export function SpeedReadout({ kmh, units, style }: { kmh: number | undefined; u
   }
   return (
     <div className={`speed speed-is-${style}`} aria-label={`Speed ${text} ${unit}`}>
-      <div className="hu-big">{text}</div>
+      <div className={v == null ? "hu-big empty" : "hu-big"}>{text}</div>
       <div className="hu-label">{unit}</div>
       {style === "bar" && (
         <div className="speed-bar" aria-hidden>

@@ -4,26 +4,58 @@
   --text: #15181d;
   --muted: #5d6673;
   --line: #dde1e7;
-  --accent: #1f5fd1;
-  --accent-text: #ffffff;
+  --accent-default: #1f5fd1;
   --good: #1d7a3e;
   --bad: #c0352b;
   --bad-bg: #fdecea;
-  color-scheme: light dark;
+  color-scheme: light;
 }
+/* Before the saved theme is applied (and for "Auto"), follow the system. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #111418;
     --card: #1a1f26;
     --text: #e8ebef;
     --muted: #98a2b0;
     --line: #2c333d;
-    --accent: #4d8cff;
-    --accent-text: #0b1220;
+    --accent-default: #4d8cff;
+  --accent-text-default: #0b1220;
     --good: #4cc274;
     --bad: #ff6b5e;
     --bad-bg: #3a1d1b;
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #111418;
+  --card: #1a1f26;
+  --text: #e8ebef;
+  --muted: #98a2b0;
+  --line: #2c333d;
+  --accent-default: #4d8cff;
+  --accent-text-default: #0b1220;
+  --good: #4cc274;
+  --bad: #ff6b5e;
+  --bad-bg: #3a1d1b;
+  color-scheme: dark;
+}
+/* Night: near-black, dim warm text, nothing bright to dazzle at night. */
+:root[data-theme="night"] {
+  --bg: #000000;
+  --card: #0b0b0c;
+  --text: #cdbfb2;
+  --muted: #7a6f66;
+  --line: #1f1c1a;
+  --accent-default: #e0703a;
+  --accent-text-default: #140a04;
+  --good: #6fae7c;
+  --bad: #e0605a;
+  --bad-bg: #2a1311;
+  color-scheme: dark;
+}
+:root {
+  --accent: var(--user-accent, var(--accent-default));
+  --accent-text: var(--user-accent-text, var(--accent-text-default, #ffffff));
 }
 * { box-sizing: border-box; }
 body {

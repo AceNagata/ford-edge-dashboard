@@ -115,12 +115,12 @@ const ICONS: Record<IconName, ReactElement> = {
       <path d="M10.5 18.5h3" />
     </>
   ),
-  // Flat-bottom steering wheel: rim with a softened flat base, round hub, three spokes.
+  // Steering wheel: round rim, round hub, side spokes that dip slightly to the hub, lower spoke.
   wheel: (
     <>
-      <path d="M9 20.4h6c1.2 0 2.3-.6 3.1-1.8A9 9 0 1 0 5.9 18.6c.8 1.2 1.9 1.8 3.1 1.8z" />
-      <circle cx="12" cy="12" r="2.4" />
-      <path d="M3 12h6.6M14.4 12H21M12 14.4v6" />
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="2.3" />
+      <path d="M3.3 11.3l6.4.4M20.7 11.3l-6.4.4M12 14.3V21" />
     </>
   ),
   exit: (

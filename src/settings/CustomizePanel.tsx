@@ -57,7 +57,7 @@ export function CustomizePanel({ compact = false }: { compact?: boolean }) {
             <Seg value={s.screenShape} onChange={(screenShape) => update({ screenShape })} options={[["auto", "Auto"], ["landscape", "Wide"], ["portrait", "Tall"]]} />
           </Field>
           <Field label="Tall screen layout">
-            <Seg value={s.portraitLayout} onChange={(portraitLayout) => update({ portraitLayout })} options={[["car-top", "Car on top"], ["feed", "Card feed"], ["phone-top", "Phone on top"]]} />
+            <Seg value={s.portraitLayout} onChange={(portraitLayout) => update({ portraitLayout })} options={[["feed", "Card feed"], ["phone-top", "Phone on top"], ["car-top", "Car on top"]]} />
           </Field>
           <p className="cz-hint">Auto uses the tall layout when the screen is taller than it is wide, like a vertical head unit or a phone held upright.</p>
           <Field label="Wide screen: car on the">

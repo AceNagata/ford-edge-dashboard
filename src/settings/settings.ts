@@ -82,7 +82,7 @@ export const DEFAULTS: Settings = {
   carSize: "balanced",
   showCarOnPhone: true,
   screenShape: "auto",
-  portraitLayout: "car-top",
+  portraitLayout: "feed",
 };
 
 const KEY = "ui.settings";

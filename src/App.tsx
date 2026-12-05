@@ -4,7 +4,7 @@ import { StatusBar } from "./components/StatusBar";
 import { LiveDashboard } from "./dashboard/Dashboard";
 import { AdapterConsole } from "./components/AdapterConsole";
 import { useObd } from "./obd/ObdProvider";
-import { HeadUnit } from "./headunit/HeadUnit";
+import { InDash } from "./portrait/InDash";
 import { TroubleCodesScreen } from "./dtc/TroubleCodesScreen";
 import { ComfortControl } from "./comfort/ComfortControl";
 import { CustomizePanel } from "./settings/CustomizePanel";
@@ -86,7 +86,7 @@ export function App() {
     tabRefs.current[next]?.focus();
   };
 
-  if (headUnit) return <HeadUnit onExit={() => toggleHeadUnit(false)} />;
+  if (headUnit) return <InDash onExit={() => toggleHeadUnit(false)} />;
 
   return (
     <div className="app">

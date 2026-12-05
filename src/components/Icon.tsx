@@ -37,7 +37,10 @@ export type IconName =
   | "key"
   | "check"
   | "battery"
-  | "refresh";
+  | "refresh"
+  | "minus"
+  | "seat"
+  | "recirc";
 
 const solid = { fill: "currentColor", stroke: "none" } as const;
 
@@ -210,6 +213,24 @@ const ICONS: Record<IconName, ReactElement> = {
     <>
       <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
       <path d="M19.5 4.5v4.2h-4.2" />
+    </>
+  ),
+  minus: <path d="M5 12h14" />,
+  // Heated seat: seat side view with two heat waves, like the panel button.
+  seat: (
+    <>
+      <path d="M7 3.5v8.5a2 2 0 0 0 2 2h6.5l2 6" />
+      <path d="M7 14l-1 6" />
+      <path d="M12 4c-1 1.5 1 2.5 0 4M16 4c-1 1.5 1 2.5 0 4" />
+    </>
+  ),
+  // Recirculate: air turning back on itself inside the cabin.
+  recirc: (
+    <>
+      <path d="M5 12a7 7 0 0 1 11.8-5.1l1.7 1.6" />
+      <path d="M18.5 4v4.5H14" />
+      <path d="M19 12a7 7 0 0 1-11.8 5.1l-1.7-1.6" />
+      <path d="M5.5 20v-4.5H10" />
     </>
   ),
 };

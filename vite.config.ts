@@ -5,6 +5,10 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "./",
   plugins: [react()],
+  build: {
+    // three.js (the 3D car) is ~600 kB but loads lazily after the first screen, so it doesn't slow startup.
+    chunkSizeWarningLimit: 700,
+  },
   test: {
     environment: "node",
   },

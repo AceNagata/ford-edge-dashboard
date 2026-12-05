@@ -56,3 +56,5 @@
 .phone-car-note { position: absolute; right: 12px; bottom: 10px; font-size: 0.75rem; color: var(--muted); pointer-events: none; }
 .cz-preview .hu-scene { position: absolute; inset: 0; }
 .phone-car-speed .speed-bar { width: 120px; }
+
+.speed .hu-big.empty { opacity: 0.35; }

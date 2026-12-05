@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import "./customize.css";
+import { Icon } from "../components/Icon";
 import { useSettings } from "./SettingsProvider";
 import { ACCENTS, CAMERA_VIEWS, PAINTS, type Settings } from "./settings";
 import { SpeedReadout } from "./SpeedReadout";
@@ -121,7 +122,7 @@ function Swatches({ value, options, onChange }: { value: string; options: { name
         <button key={o.hex} role="radio" aria-checked={value === o.hex} aria-label={o.name} title={o.name} className={value === o.hex ? "cz-swatch on" : "cz-swatch"} style={{ background: o.hex }} onClick={() => onChange(o.hex)} />
       ))}
       <label className={custom ? "cz-swatch cz-custom on" : "cz-swatch cz-custom"} title="Pick any colour" style={custom ? { background: value } : undefined}>
-        <span aria-hidden>+</span>
+        <Icon name="plus" size={20} />
         <input type="color" value={value} onChange={(e) => onChange(e.target.value)} aria-label="Pick any colour" />
       </label>
     </div>

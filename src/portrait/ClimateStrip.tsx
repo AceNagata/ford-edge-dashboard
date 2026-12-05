@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useObd } from "../obd/ObdProvider";
 import { useSettings } from "../settings/SettingsProvider";
 import { loadActions } from "../comfort/store";
-import { PIcon } from "./icons";
+import { Icon } from "../components/Icon";
 import { SEAT_WORDS, SLOT_LABELS, linkedAction, loadClimate, passengerTemp, press, saveClimate, showTemp, type ClimateSlot, type ClimateState, type SeatHeat } from "./climate";
 
 /**
@@ -52,18 +52,18 @@ export function ClimateStrip({ onOpenClimate }: { onOpenClimate: () => void }) {
         <Toggle on={s.dual} label="DUAL" onClick={() => tap("dual")} />
         <Toggle on={s.ac} label="A/C" onClick={() => tap("ac")} />
         <button className={s.recirc ? "pc-key on" : "pc-key"} aria-pressed={s.recirc} aria-label="Recirculate" onClick={() => tap("recirc")}>
-          <PIcon name="recirc" />
+          <Icon name="recirc" />
         </button>
         <div className="pc-fan">
           <button className="pc-icon-btn" aria-label="Fan down" onClick={() => tap("fan-down")}>
-            <PIcon name="minus" />
+            <Icon name="minus" />
           </button>
           <span className="pc-fan-val">
-            <PIcon name="fan" size={20} />
+            <Icon name="fan" size={20} />
             {s.auto ? "Auto" : s.fan}
           </span>
           <button className="pc-icon-btn" aria-label="Fan up" onClick={() => tap("fan-up")}>
-            <PIcon name="plus" />
+            <Icon name="plus" />
           </button>
         </div>
       </div>
@@ -103,17 +103,17 @@ function Side(props: { title: string; temp: string; seat: SeatHeat; dim?: boolea
       <span className="pc-title">{title}</span>
       <div className="pc-temp-row">
         <button className="pc-temp-btn cool" aria-label={`${who} cooler`} onClick={props.onCooler}>
-          <PIcon name="minus" />
+          <Icon name="minus" />
         </button>
         <span className="pc-temp" aria-label={`${who} set to ${temp}`}>
           {temp}
         </span>
         <button className="pc-temp-btn warm" aria-label={`${who} warmer`} onClick={props.onWarmer}>
-          <PIcon name="plus" />
+          <Icon name="plus" />
         </button>
       </div>
       <button className={seat ? "pc-seat on" : "pc-seat"} onClick={props.onSeat} aria-label={`${who} heated seat: ${SEAT_WORDS[seat]}`}>
-        <PIcon name="seat" />
+        <Icon name="seat" />
         <span>{SEAT_WORDS[seat]}</span>
         <span className="pc-dots" aria-hidden>
           <span className={seat === 1 || seat === 2 ? "on" : ""} />

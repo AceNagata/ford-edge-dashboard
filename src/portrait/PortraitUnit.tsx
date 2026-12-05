@@ -16,21 +16,21 @@ import { actionForKey, isTypingTarget, MEDIA_SESSION_MAP, type WheelAction } fro
 import { DEFAULT_PROJECTION_PACKAGE, intentUrl, isAndroid } from "../headunit/projection";
 import { ClimateStrip } from "./ClimateStrip";
 import { SLOT_LABELS } from "./climate";
-import { PIcon, type PIconName } from "./icons";
+import { Icon, type IconName } from "../components/Icon";
 
 const CarScene = lazy(() => import("../headunit/CarScene").then((m) => ({ default: m.CarScene })));
 
 export type PScreen = "home" | "car" | "codes" | "media" | "phone" | "climate" | "wheel" | "style";
 
-const SCREENS: { id: PScreen; label: string; icon: PIconName }[] = [
+const SCREENS: { id: PScreen; label: string; icon: IconName }[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "car", label: "Gauges", icon: "gauge" },
-  { id: "codes", label: "Codes", icon: "codes" },
+  { id: "codes", label: "Codes", icon: "engine" },
   { id: "media", label: "Media", icon: "music" },
   { id: "phone", label: "Phone", icon: "phone" },
-  { id: "climate", label: "Climate", icon: "climate" },
+  { id: "climate", label: "Climate", icon: "fan" },
   { id: "wheel", label: "Wheel", icon: "wheel" },
-  { id: "style", label: "Style", icon: "style" },
+  { id: "style", label: "Style", icon: "palette" },
 ];
 
 const SOURCE_CYCLE: PScreen[] = ["home", "media", "phone"];
@@ -259,7 +259,7 @@ function StatusBar({ values, connected, simulated, onExit }: { values: Record<st
         {connected ? (simulated ? "Simulator" : "Car connected") : "Not connected"}
       </span>
       <button className="pu-exit" onClick={onExit} aria-label="Exit in-dash mode" title="Back to the phone layout">
-        <PIcon name="exit" />
+        <Icon name="exit" />
       </button>
     </header>
   );
@@ -270,7 +270,7 @@ function Nav({ screen, go }: { screen: PScreen; go: (s: PScreen) => void }) {
     <nav className="pu-nav" aria-label="Screens">
       {SCREENS.map((s) => (
         <button key={s.id} className={screen === s.id ? "pu-tab on" : "pu-tab"} aria-current={screen === s.id} onClick={() => go(s.id)}>
-          <PIcon name={s.icon} size={22} />
+          <Icon name={s.icon} size={22} />
           <span>{s.label}</span>
         </button>
       ))}

@@ -86,9 +86,9 @@
 .pc-temp-btn.cool { color: #6ea8ff; }
 .pc-temp-btn.warm { color: #ff8a6e; }
 .pc-seat { height: 56px; border: 0; border-radius: 14px; background: var(--hu-panel-2); color: var(--hu-text); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
-.pc-seat.on { background: #3a2416; color: #ffb27a; }
+.pc-seat.on { background: color-mix(in srgb, #ff8a3d 22%, var(--hu-panel-2)); color: color-mix(in srgb, #ff8a3d 70%, var(--hu-text)); }
 .pc-dots { display: inline-flex; gap: 4px; }
-.pc-dots span { width: 8px; height: 8px; border-radius: 4px; background: #3a414b; }
+.pc-dots span { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--hu-text) 22%, transparent); }
 .pc-dots span.on { background: #ff8a3d; }
 .pc-mid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: end; }
 .pc-key { height: 52px; border: 0; border-radius: 12px; background: var(--hu-panel-2); color: var(--hu-text); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
